@@ -1,0 +1,19 @@
+{
+  "id": 6,
+  "topic": 3,
+  "title": "Build a Handoff Router",
+  "objective": "Route labelled enquiries to product, order or returns specialists and measure the selected active agent.",
+  "output": "Runnable openai_agent.py and routing scorecard",
+  "acceptance": "All high-consequence cases activate the expected specialist and the scorecard exposes every routing miss.",
+  "human_gate": true,
+  "course_code": "TGS-2024042309",
+  "data_policy": "synthetic_only",
+  "workflow": [
+    "Label cases",
+    "Define agents",
+    "Add handoffs",
+    "Run router",
+    "Score routes",
+    "Inspect misses"
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "R1",
+    "input": "Where is DEMO-104?",
+    "route": "Orders"
+  },
+  {
+    "case_id": "R2",
+    "input": "Can I return shoes?",
+    "route": "Returns"
+  },
+  {
+    "case_id": "R3",
+    "input": "What sizes exist?",
+    "route": "Product"
+  }
+]

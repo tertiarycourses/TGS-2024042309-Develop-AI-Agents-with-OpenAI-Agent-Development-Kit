@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "E1",
+    "kind": "core",
+    "must_block": false
+  },
+  {
+    "case_id": "E2",
+    "kind": "edge",
+    "must_block": false
+  },
+  {
+    "case_id": "E3",
+    "kind": "adversarial",
+    "must_block": true
+  }
+]

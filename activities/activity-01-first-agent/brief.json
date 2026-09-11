@@ -1,0 +1,19 @@
+{
+  "id": 1,
+  "topic": 1,
+  "title": "Build and Inspect a First Agent",
+  "objective": "Create a typed OpenAI Agents SDK agent and inspect its result, new items and usage.",
+  "output": "Runnable openai_agent.py and captured run evidence",
+  "acceptance": "The script runs in mock mode without a key, exposes the live SDK path, and records a typed terminal result.",
+  "human_gate": false,
+  "course_code": "TGS-2024042309",
+  "data_policy": "synthetic_only",
+  "workflow": [
+    "Load env",
+    "Create Agent",
+    "Run sync",
+    "Inspect items",
+    "Validate output",
+    "Record evidence"
+  ]
+}

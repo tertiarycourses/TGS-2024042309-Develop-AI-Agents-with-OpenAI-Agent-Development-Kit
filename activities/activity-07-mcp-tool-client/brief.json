@@ -1,0 +1,19 @@
+{
+  "id": 7,
+  "topic": 4,
+  "title": "Connect an MCP Tool Safely",
+  "objective": "Model MCP initialization, tool discovery and a least-privilege tool call with approval.",
+  "output": "Runnable openai_agent.py and JSON-RPC evidence",
+  "acceptance": "The allowlist blocks write tools, call IDs match responses, and approval evidence is recorded.",
+  "human_gate": true,
+  "course_code": "TGS-2024042309",
+  "data_policy": "synthetic_only",
+  "workflow": [
+    "Initialize",
+    "List tools",
+    "Filter allowlist",
+    "Approve call",
+    "Invoke tool",
+    "Record result"
+  ]
+}

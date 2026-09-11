@@ -1,0 +1,19 @@
+{
+  "id": 10,
+  "topic": 5,
+  "title": "Evaluate and Improve the Agent",
+  "objective": "Run a frozen evaluation set, diagnose failures and choose prompt, RAG or fine-tuning improvements.",
+  "output": "Runnable openai_agent.py, scorecard and release decision",
+  "acceptance": "The scorecard reports quality, latency, cost proxy and safety, with no regression after one scoped change.",
+  "human_gate": true,
+  "course_code": "TGS-2024042309",
+  "data_policy": "synthetic_only",
+  "workflow": [
+    "Load eval set",
+    "Run baseline",
+    "Score metrics",
+    "Classify failures",
+    "Apply one change",
+    "Decide release"
+  ]
+}

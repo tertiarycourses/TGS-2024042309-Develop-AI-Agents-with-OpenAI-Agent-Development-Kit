@@ -1,0 +1,1370 @@
+{
+  "course": "Develop AI Agents with OpenAI Agent Development Kit",
+  "code": "TGS-2024042309",
+  "version": "v7.0",
+  "slide_count": 227,
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Develop AI Agents with OpenAI Agent Development Kit",
+      "section": "Course opening",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 2,
+      "title": "Digital attendance via TRAQOM",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 3,
+      "title": "Trainer profile \u00b7 General",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 4,
+      "title": "Dr Alfred Ang",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 5,
+      "title": "Learner introduction",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 6,
+      "title": "Working agreements",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 7,
+      "title": "Course facts and competency context",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 8,
+      "title": "Day 1 lesson plan",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 9,
+      "title": "Day 2 lesson plan",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 10,
+      "title": "Learning outcomes",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 11,
+      "title": "Briefing for assessment",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 12,
+      "title": "Assessment and funding",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 13,
+      "title": "Assessment flow",
+      "section": "Course administration",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 14,
+      "title": "Download course material",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 15,
+      "title": "Practice exam portal",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 16,
+      "title": "Access the activities",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 17,
+      "title": "OpenAI API and Agents SDK Runtime",
+      "section": "Topic 1",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 18,
+      "title": "01 \u00b7 Select an agent runtime: execution path",
+      "section": "Topic 1",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 19,
+      "title": "01 \u00b7 Select an agent runtime: contract and control",
+      "section": "Topic 1",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 20,
+      "title": "01 \u00b7 Select an agent runtime: evidence and decision",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 21,
+      "title": "02 \u00b7 Responses API request contract: execution path",
+      "section": "Topic 1",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 22,
+      "title": "02 \u00b7 Responses API request contract: contract and control",
+      "section": "Topic 1",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 23,
+      "title": "02 \u00b7 Responses API request contract: evidence and decision",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 24,
+      "title": "03 \u00b7 Agents SDK execution loop: execution path",
+      "section": "Topic 1",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 25,
+      "title": "03 \u00b7 Agents SDK execution loop: contract and control",
+      "section": "Topic 1",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 26,
+      "title": "03 \u00b7 Agents SDK execution loop: evidence and decision",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 27,
+      "title": "04 \u00b7 Agent instructions and context: execution path",
+      "section": "Topic 1",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 28,
+      "title": "04 \u00b7 Agent instructions and context: contract and control",
+      "section": "Topic 1",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 29,
+      "title": "04 \u00b7 Agent instructions and context: evidence and decision",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 30,
+      "title": "05 \u00b7 Function tool schema generation: execution path",
+      "section": "Topic 1",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 31,
+      "title": "05 \u00b7 Function tool schema generation: contract and control",
+      "section": "Topic 1",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 32,
+      "title": "05 \u00b7 Function tool schema generation: evidence and decision",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 33,
+      "title": "06 \u00b7 Structured output contract: execution path",
+      "section": "Topic 1",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 34,
+      "title": "06 \u00b7 Structured output contract: contract and control",
+      "section": "Topic 1",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 35,
+      "title": "06 \u00b7 Structured output contract: evidence and decision",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 36,
+      "title": "07 \u00b7 Async, sync and streaming runners: execution path",
+      "section": "Topic 1",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 37,
+      "title": "07 \u00b7 Async, sync and streaming runners: contract and control",
+      "section": "Topic 1",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 38,
+      "title": "07 \u00b7 Async, sync and streaming runners: evidence and decision",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 39,
+      "title": "08 \u00b7 Sessions and conversation state: execution path",
+      "section": "Topic 1",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 40,
+      "title": "08 \u00b7 Sessions and conversation state: contract and control",
+      "section": "Topic 1",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 41,
+      "title": "08 \u00b7 Sessions and conversation state: evidence and decision",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 42,
+      "title": "09 \u00b7 Agent error and retry policy: execution path",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 43,
+      "title": "09 \u00b7 Agent error and retry policy: contract and control",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 44,
+      "title": "09 \u00b7 Agent error and retry policy: evidence and decision",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 45,
+      "title": "Runtime boundary: Agents API, Agents SDK and Responses API",
+      "section": "Topic 1",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 46,
+      "title": "Run state: input, item, result and session",
+      "section": "Topic 1",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 47,
+      "title": "Evidence chain: request to trace",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 48,
+      "title": "Failure taxonomy: schema, tool, budget and policy",
+      "section": "Topic 1",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 49,
+      "title": "Schema validation improves usable outputs",
+      "section": "Topic 1",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 50,
+      "title": "Tool budgets cap runaway loops",
+      "section": "Topic 1",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 51,
+      "title": "Retries trade latency for recovery",
+      "section": "Topic 1",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 52,
+      "title": "Activity 01 \u00b7 Build and Inspect a First Agent",
+      "section": "Activity 01",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 53,
+      "title": "Activity 01 \u00b7 agent workflow contract",
+      "section": "Activity 01",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 54,
+      "title": "Activity 01 \u00b7 evidence and failure gates",
+      "section": "Activity 01",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 55,
+      "title": "Activity 02 \u00b7 Add a Function Tool and Session",
+      "section": "Activity 02",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 56,
+      "title": "Activity 02 \u00b7 agent workflow contract",
+      "section": "Activity 02",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 57,
+      "title": "Activity 02 \u00b7 evidence and failure gates",
+      "section": "Activity 02",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 58,
+      "title": "Topic 1 technical checkpoint",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 59,
+      "title": "Topic 1 transfer challenge",
+      "section": "Topic 1",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 60,
+      "title": "Retrieval-Augmented Generation Agents",
+      "section": "Topic 2",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 61,
+      "title": "01 \u00b7 Embedding vector contract: execution path",
+      "section": "Topic 2",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 62,
+      "title": "01 \u00b7 Embedding vector contract: contract and control",
+      "section": "Topic 2",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 63,
+      "title": "01 \u00b7 Embedding vector contract: evidence and decision",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 64,
+      "title": "02 \u00b7 Cosine similarity: execution path",
+      "section": "Topic 2",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 65,
+      "title": "02 \u00b7 Cosine similarity: contract and control",
+      "section": "Topic 2",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 66,
+      "title": "02 \u00b7 Cosine similarity: evidence and decision",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 67,
+      "title": "03 \u00b7 Chunking and metadata: execution path",
+      "section": "Topic 2",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 68,
+      "title": "03 \u00b7 Chunking and metadata: contract and control",
+      "section": "Topic 2",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 69,
+      "title": "03 \u00b7 Chunking and metadata: evidence and decision",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 70,
+      "title": "04 \u00b7 Vector store lifecycle: execution path",
+      "section": "Topic 2",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 71,
+      "title": "04 \u00b7 Vector store lifecycle: contract and control",
+      "section": "Topic 2",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 72,
+      "title": "04 \u00b7 Vector store lifecycle: evidence and decision",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 73,
+      "title": "05 \u00b7 File search tool: execution path",
+      "section": "Topic 2",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 74,
+      "title": "05 \u00b7 File search tool: contract and control",
+      "section": "Topic 2",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 75,
+      "title": "05 \u00b7 File search tool: evidence and decision",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 76,
+      "title": "06 \u00b7 Grounding and claim ledger: execution path",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 77,
+      "title": "06 \u00b7 Grounding and claim ledger: contract and control",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 78,
+      "title": "06 \u00b7 Grounding and claim ledger: evidence and decision",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 79,
+      "title": "07 \u00b7 RAG evaluation set: execution path",
+      "section": "Topic 2",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 80,
+      "title": "07 \u00b7 RAG evaluation set: contract and control",
+      "section": "Topic 2",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 81,
+      "title": "07 \u00b7 RAG evaluation set: evidence and decision",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 82,
+      "title": "08 \u00b7 Retrieval security boundary: execution path",
+      "section": "Topic 2",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 83,
+      "title": "08 \u00b7 Retrieval security boundary: contract and control",
+      "section": "Topic 2",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 84,
+      "title": "08 \u00b7 Retrieval security boundary: evidence and decision",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 85,
+      "title": "RAG boundary: source, index, retriever and agent",
+      "section": "Topic 2",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 86,
+      "title": "Retrieval state: ingest to cited answer",
+      "section": "Topic 2",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 87,
+      "title": "Evidence chain: chunk to claim",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 88,
+      "title": "Failure taxonomy: chunking, ranking, staleness and injection",
+      "section": "Topic 2",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 89,
+      "title": "Chunk overlap trades recall for index cost",
+      "section": "Topic 2",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 90,
+      "title": "Top-k changes context precision",
+      "section": "Topic 2",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 91,
+      "title": "Citation checks reduce unsupported claims",
+      "section": "Topic 2",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 92,
+      "title": "Activity 03 \u00b7 Build Embedding Similarity Search",
+      "section": "Activity 03",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 93,
+      "title": "Activity 03 \u00b7 agent workflow contract",
+      "section": "Activity 03",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 94,
+      "title": "Activity 03 \u00b7 evidence and failure gates",
+      "section": "Activity 03",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 95,
+      "title": "Activity 04 \u00b7 Create a Cited RAG Agent",
+      "section": "Activity 04",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 96,
+      "title": "Activity 04 \u00b7 agent workflow contract",
+      "section": "Activity 04",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 97,
+      "title": "Activity 04 \u00b7 evidence and failure gates",
+      "section": "Activity 04",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 98,
+      "title": "Topic 2 technical checkpoint",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 99,
+      "title": "Topic 2 transfer challenge",
+      "section": "Topic 2",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 100,
+      "title": "Multi-Agent Orchestration",
+      "section": "Topic 3",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 101,
+      "title": "01 \u00b7 Sequential pipeline: execution path",
+      "section": "Topic 3",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 102,
+      "title": "01 \u00b7 Sequential pipeline: contract and control",
+      "section": "Topic 3",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 103,
+      "title": "01 \u00b7 Sequential pipeline: evidence and decision",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 104,
+      "title": "02 \u00b7 Parallel fan-out and join: execution path",
+      "section": "Topic 3",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 105,
+      "title": "02 \u00b7 Parallel fan-out and join: contract and control",
+      "section": "Topic 3",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 106,
+      "title": "02 \u00b7 Parallel fan-out and join: evidence and decision",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 107,
+      "title": "03 \u00b7 Manager agent pattern: execution path",
+      "section": "Topic 3",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 108,
+      "title": "03 \u00b7 Manager agent pattern: contract and control",
+      "section": "Topic 3",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 109,
+      "title": "03 \u00b7 Manager agent pattern: evidence and decision",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 110,
+      "title": "04 \u00b7 Handoff semantics: execution path",
+      "section": "Topic 3",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 111,
+      "title": "04 \u00b7 Handoff semantics: contract and control",
+      "section": "Topic 3",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 112,
+      "title": "04 \u00b7 Handoff semantics: evidence and decision",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 113,
+      "title": "05 \u00b7 Agents as tools: execution path",
+      "section": "Topic 3",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 114,
+      "title": "05 \u00b7 Agents as tools: contract and control",
+      "section": "Topic 3",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 115,
+      "title": "05 \u00b7 Agents as tools: evidence and decision",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 116,
+      "title": "06 \u00b7 Context engineering: execution path",
+      "section": "Topic 3",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 117,
+      "title": "06 \u00b7 Context engineering: contract and control",
+      "section": "Topic 3",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 118,
+      "title": "06 \u00b7 Context engineering: evidence and decision",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 119,
+      "title": "07 \u00b7 Routing evaluation: execution path",
+      "section": "Topic 3",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 120,
+      "title": "07 \u00b7 Routing evaluation: contract and control",
+      "section": "Topic 3",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 121,
+      "title": "07 \u00b7 Routing evaluation: evidence and decision",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 122,
+      "title": "08 \u00b7 Orchestration stop conditions: execution path",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 123,
+      "title": "08 \u00b7 Orchestration stop conditions: contract and control",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 124,
+      "title": "08 \u00b7 Orchestration stop conditions: evidence and decision",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 125,
+      "title": "Orchestration boundary: manager, specialists and tools",
+      "section": "Topic 3",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 126,
+      "title": "Workflow state: queued, running, handed off and complete",
+      "section": "Topic 3",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 127,
+      "title": "Evidence chain: task to specialist result",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 128,
+      "title": "Failure taxonomy: duplication, drift, deadlock and context loss",
+      "section": "Topic 3",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 129,
+      "title": "More roles increase coordination overhead",
+      "section": "Topic 3",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 130,
+      "title": "Typed handoffs reduce downstream repair",
+      "section": "Topic 3",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 131,
+      "title": "Parallelism lowers latency only for independent work",
+      "section": "Topic 3",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 132,
+      "title": "Activity 05 \u00b7 Implement Sequential Agents",
+      "section": "Activity 05",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 133,
+      "title": "Activity 05 \u00b7 agent workflow contract",
+      "section": "Activity 05",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 134,
+      "title": "Activity 05 \u00b7 evidence and failure gates",
+      "section": "Activity 05",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 135,
+      "title": "Activity 06 \u00b7 Build a Handoff Router",
+      "section": "Activity 06",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 136,
+      "title": "Activity 06 \u00b7 agent workflow contract",
+      "section": "Activity 06",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 137,
+      "title": "Activity 06 \u00b7 evidence and failure gates",
+      "section": "Activity 06",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 138,
+      "title": "Topic 3 technical checkpoint",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 139,
+      "title": "Topic 3 transfer challenge",
+      "section": "Topic 3",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 140,
+      "title": "Tools, MCP and Product Integration",
+      "section": "Topic 4",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 141,
+      "title": "01 \u00b7 Tool-calling state machine: execution path",
+      "section": "Topic 4",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 142,
+      "title": "01 \u00b7 Tool-calling state machine: contract and control",
+      "section": "Topic 4",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 143,
+      "title": "01 \u00b7 Tool-calling state machine: evidence and decision",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 144,
+      "title": "02 \u00b7 Hosted tools boundary: execution path",
+      "section": "Topic 4",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 145,
+      "title": "02 \u00b7 Hosted tools boundary: contract and control",
+      "section": "Topic 4",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 146,
+      "title": "02 \u00b7 Hosted tools boundary: evidence and decision",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 147,
+      "title": "03 \u00b7 MCP client-server architecture: execution path",
+      "section": "Topic 4",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 148,
+      "title": "03 \u00b7 MCP client-server architecture: contract and control",
+      "section": "Topic 4",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 149,
+      "title": "03 \u00b7 MCP client-server architecture: evidence and decision",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 150,
+      "title": "04 \u00b7 MCP transports: execution path",
+      "section": "Topic 4",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 151,
+      "title": "04 \u00b7 MCP transports: contract and control",
+      "section": "Topic 4",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 152,
+      "title": "04 \u00b7 MCP transports: evidence and decision",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 153,
+      "title": "05 \u00b7 MCP approval and filtering: execution path",
+      "section": "Topic 4",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 154,
+      "title": "05 \u00b7 MCP approval and filtering: contract and control",
+      "section": "Topic 4",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 155,
+      "title": "05 \u00b7 MCP approval and filtering: evidence and decision",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 156,
+      "title": "06 \u00b7 Apps SDK component bridge: execution path",
+      "section": "Topic 4",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 157,
+      "title": "06 \u00b7 Apps SDK component bridge: contract and control",
+      "section": "Topic 4",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 158,
+      "title": "06 \u00b7 Apps SDK component bridge: evidence and decision",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 159,
+      "title": "07 \u00b7 Realtime voice agent loop: execution path",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 160,
+      "title": "07 \u00b7 Realtime voice agent loop: contract and control",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 161,
+      "title": "07 \u00b7 Realtime voice agent loop: evidence and decision",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 162,
+      "title": "08 \u00b7 Tool threat model: execution path",
+      "section": "Topic 4",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 163,
+      "title": "08 \u00b7 Tool threat model: contract and control",
+      "section": "Topic 4",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 164,
+      "title": "08 \u00b7 Tool threat model: evidence and decision",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 165,
+      "title": "Tool boundary: model intent and application execution",
+      "section": "Topic 4",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 166,
+      "title": "MCP state: initialize, list, call and return",
+      "section": "Topic 4",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 167,
+      "title": "Evidence chain: call id to side effect",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 168,
+      "title": "Failure taxonomy: auth, schema, trust and permission",
+      "section": "Topic 4",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 169,
+      "title": "Least privilege reduces blast radius",
+      "section": "Topic 4",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 170,
+      "title": "Approval should rise with consequence",
+      "section": "Topic 4",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 171,
+      "title": "Schema specificity improves tool selection",
+      "section": "Topic 4",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 172,
+      "title": "Activity 07 \u00b7 Connect an MCP Tool Safely",
+      "section": "Activity 07",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 173,
+      "title": "Activity 07 \u00b7 agent workflow contract",
+      "section": "Activity 07",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 174,
+      "title": "Activity 07 \u00b7 evidence and failure gates",
+      "section": "Activity 07",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 175,
+      "title": "Activity 08 \u00b7 Use an Agent as a Tool",
+      "section": "Activity 08",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 176,
+      "title": "Activity 08 \u00b7 agent workflow contract",
+      "section": "Activity 08",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 177,
+      "title": "Activity 08 \u00b7 evidence and failure gates",
+      "section": "Activity 08",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 178,
+      "title": "Topic 4 technical checkpoint",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 179,
+      "title": "Topic 4 transfer challenge",
+      "section": "Topic 4",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 180,
+      "title": "Guardrails, Tracing, Evaluation and Improvement",
+      "section": "Topic 5",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 181,
+      "title": "01 \u00b7 Input guardrail tripwire: execution path",
+      "section": "Topic 5",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 182,
+      "title": "01 \u00b7 Input guardrail tripwire: contract and control",
+      "section": "Topic 5",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 183,
+      "title": "01 \u00b7 Input guardrail tripwire: evidence and decision",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 184,
+      "title": "02 \u00b7 Output guardrail: execution path",
+      "section": "Topic 5",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 185,
+      "title": "02 \u00b7 Output guardrail: contract and control",
+      "section": "Topic 5",
+      "anchor": "CODE"
+    },
+    {
+      "slide": 186,
+      "title": "02 \u00b7 Output guardrail: evidence and decision",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 187,
+      "title": "03 \u00b7 Tracing spans and metadata: execution path",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 188,
+      "title": "03 \u00b7 Tracing spans and metadata: contract and control",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 189,
+      "title": "03 \u00b7 Tracing spans and metadata: evidence and decision",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 190,
+      "title": "04 \u00b7 Evaluation dataset: execution path",
+      "section": "Topic 5",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 191,
+      "title": "04 \u00b7 Evaluation dataset: contract and control",
+      "section": "Topic 5",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 192,
+      "title": "04 \u00b7 Evaluation dataset: evidence and decision",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 193,
+      "title": "05 \u00b7 Agent performance scorecard: execution path",
+      "section": "Topic 5",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 194,
+      "title": "05 \u00b7 Agent performance scorecard: contract and control",
+      "section": "Topic 5",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 195,
+      "title": "05 \u00b7 Agent performance scorecard: evidence and decision",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 196,
+      "title": "06 \u00b7 Failure taxonomy: execution path",
+      "section": "Topic 5",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 197,
+      "title": "06 \u00b7 Failure taxonomy: contract and control",
+      "section": "Topic 5",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 198,
+      "title": "06 \u00b7 Failure taxonomy: evidence and decision",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 199,
+      "title": "07 \u00b7 RAG versus fine-tuning decision: execution path",
+      "section": "Topic 5",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 200,
+      "title": "07 \u00b7 RAG versus fine-tuning decision: contract and control",
+      "section": "Topic 5",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 201,
+      "title": "07 \u00b7 RAG versus fine-tuning decision: evidence and decision",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 202,
+      "title": "08 \u00b7 Fine-tuning and release gate: execution path",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 203,
+      "title": "08 \u00b7 Fine-tuning and release gate: contract and control",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 204,
+      "title": "08 \u00b7 Fine-tuning and release gate: evidence and decision",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 205,
+      "title": "Assurance boundary: guardrail, evaluator and owner",
+      "section": "Topic 5",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 206,
+      "title": "Improvement state: baseline, diagnose, change and regress",
+      "section": "Topic 5",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 207,
+      "title": "Evidence chain: trace to release decision",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 208,
+      "title": "Failure taxonomy: unsafe, ungrounded, costly and drifting",
+      "section": "Topic 5",
+      "anchor": "MODEL"
+    },
+    {
+      "slide": 209,
+      "title": "Layered controls raise unsafe-input catch rate",
+      "section": "Topic 5",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 210,
+      "title": "Trace coverage shortens diagnosis",
+      "section": "Topic 5",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 211,
+      "title": "Frozen evals expose regressions",
+      "section": "Topic 5",
+      "anchor": "FORMULA"
+    },
+    {
+      "slide": 212,
+      "title": "Activity 09 \u00b7 Implement Guardrails and Tracing",
+      "section": "Activity 09",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 213,
+      "title": "Activity 09 \u00b7 agent workflow contract",
+      "section": "Activity 09",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 214,
+      "title": "Activity 09 \u00b7 evidence and failure gates",
+      "section": "Activity 09",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 215,
+      "title": "Activity 10 \u00b7 Evaluate and Improve the Agent",
+      "section": "Activity 10",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 216,
+      "title": "Activity 10 \u00b7 agent workflow contract",
+      "section": "Activity 10",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 217,
+      "title": "Activity 10 \u00b7 evidence and failure gates",
+      "section": "Activity 10",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 218,
+      "title": "Topic 5 technical checkpoint",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 219,
+      "title": "Topic 5 transfer challenge",
+      "section": "Topic 5",
+      "anchor": "EVIDENCE"
+    },
+    {
+      "slide": 220,
+      "title": "Course achievement map",
+      "section": "Course closing",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 221,
+      "title": "Access the learning platform",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 222,
+      "title": "Agent controls that must remain intact",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 223,
+      "title": "References and further study",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 224,
+      "title": "Assessment reminder",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 225,
+      "title": "Assessment flow",
+      "section": "Course administration",
+      "anchor": "ARCH"
+    },
+    {
+      "slide": 226,
+      "title": "Digital attendance is mandatory",
+      "section": "Course administration",
+      "anchor": "CONFIG"
+    },
+    {
+      "slide": 227,
+      "title": "Thank you",
+      "section": "Course closing",
+      "anchor": "EVIDENCE"
+    }
+  ]
+}

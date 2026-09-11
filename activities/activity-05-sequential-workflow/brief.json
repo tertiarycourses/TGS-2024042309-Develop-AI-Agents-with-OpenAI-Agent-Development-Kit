@@ -1,0 +1,19 @@
+{
+  "id": 5,
+  "topic": 3,
+  "title": "Implement Sequential Agents",
+  "objective": "Pass a typed research result into a response-writing agent and validate each stage.",
+  "output": "Runnable openai_agent.py and stage trace",
+  "acceptance": "The downstream stage receives a validated object and stops when required evidence is absent.",
+  "human_gate": false,
+  "course_code": "TGS-2024042309",
+  "data_policy": "synthetic_only",
+  "workflow": [
+    "Plan stages",
+    "Run researcher",
+    "Validate result",
+    "Run writer",
+    "Check output",
+    "Save trace"
+  ]
+}

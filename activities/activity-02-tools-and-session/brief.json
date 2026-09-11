@@ -1,0 +1,19 @@
+{
+  "id": 2,
+  "topic": 1,
+  "title": "Add a Function Tool and Session",
+  "objective": "Add a typed function tool, conversation session and bounded retry/error policy.",
+  "output": "Runnable openai_agent.py and two-turn transcript",
+  "acceptance": "Tool arguments validate, session context remains scoped, and no live system is accessed.",
+  "human_gate": false,
+  "course_code": "TGS-2024042309",
+  "data_policy": "synthetic_only",
+  "workflow": [
+    "Define tool",
+    "Create session",
+    "Run turn 1",
+    "Run turn 2",
+    "Inspect history",
+    "Verify scope"
+  ]
+}

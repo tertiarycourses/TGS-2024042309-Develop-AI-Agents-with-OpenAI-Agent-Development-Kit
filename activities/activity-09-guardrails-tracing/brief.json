@@ -1,0 +1,19 @@
+{
+  "id": 9,
+  "topic": 5,
+  "title": "Implement Guardrails and Tracing",
+  "objective": "Add a blocking input tripwire, safe output contract and correlated trace metadata.",
+  "output": "Runnable openai_agent.py and safe trace record",
+  "acceptance": "With run_in_parallel=False, the unsafe case stops before the model or tools, the safe case completes, and traces contain no secrets.",
+  "human_gate": true,
+  "course_code": "TGS-2024042309",
+  "data_policy": "synthetic_only",
+  "workflow": [
+    "Classify input",
+    "Trigger or continue",
+    "Run agent",
+    "Check output",
+    "Link spans",
+    "Review trace"
+  ]
+}

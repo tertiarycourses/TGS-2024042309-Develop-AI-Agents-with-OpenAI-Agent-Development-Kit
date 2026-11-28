@@ -1,0 +1,16 @@
+Reference run of solution/ on 28 Nov 2026.
+No OpenAI API key was available to the course team that day, so gpt-6-luna (and, in Lab 2, text-embedding-3-small)
+was replaced by an offline stand-in model. Tool calls, MCP traffic, hook decisions and test checks are real runs of
+this code; the reply wording and similarity scores are the stand-in's. A live run words replies differently.
+--------------------------------------------------------------------------------------------------------------------
+
+$ uv run check_data.py
+
+training.jsonl: 97 examples, about 9,723 tokens per epoch
+validation.jsonl: 37 examples, about 3,935 tokens per epoch
+eval_questions.json: 15 held-out questions, 0 also in the training data
+OK: ready to fine-tune
+
+$ uv run fine_tune.py, policy_bot.py, compare.py
+
+(need the live API and a real fine-tuning job: not run offline)

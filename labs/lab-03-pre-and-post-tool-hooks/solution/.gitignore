@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+audit.log
+ledger.json
+chroma_db/
+*.db

@@ -1,0 +1,111 @@
+Reference run of solution/ on 28 Nov 2026.
+No OpenAI API key was available to the course team that day, so gpt-6-luna (and, in Lab 2, text-embedding-3-small)
+was replaced by an offline stand-in model. Tool calls, MCP traffic, hook decisions and test checks are real runs of
+this code; the reply wording and similarity scores are the stand-in's. A live run words replies differently.
+--------------------------------------------------------------------------------------------------------------------
+
+$ uv run ingest.py
+
+Stored 26 chunks from 7 policy files in chroma_db/
+  assembly-and-installation#assembly-fees                  273 chars
+  assembly-and-installation#wall-mounting-and-lighting     265 chars
+  assembly-and-installation#disposal-of-old-furniture      183 chars
+  casaluma-club#joining                                    148 chars
+  casaluma-club#earning-and-using-points                   297 chars
+  casaluma-club#member-benefits                            279 chars
+  delivery#delivery-fees                                   225 chars
+  delivery#delivery-times                                  230 chars
+  delivery#same-day-delivery                               187 chars
+  delivery#delivery-windows-and-missed-deliveries          278 chars
+  delivery#tracking-an-order                               246 chars
+  price-match#how-the-price-match-works                    305 chars
+  price-match#what-is-excluded                             253 chars
+  price-match#price-drops-at-casaluma                      185 chars
+  privacy#what-casaluma-collects                           251 chars
+  privacy#how-support-uses-your-data                       275 chars
+  privacy#your-rights                                      319 chars
+  returns-and-refunds#change-of-mind-returns               380 chars
+  returns-and-refunds#damaged-or-faulty-items              273 chars
+  returns-and-refunds#refund-approval-and-timing           290 chars
+  returns-and-refunds#return-collection                    296 chars
+  returns-and-refunds#exchanges                            229 chars
+  warranty#warranty-periods                                309 chars
+  warranty#what-the-warranty-covers                        341 chars
+  warranty#making-a-warranty-claim                         280 chars
+  warranty#extended-protection                             187 chars
+
+$ uv run similarity.py
+
+Each word became a vector of 256 numbers.
+                   sofa      couch       lamp     refund money back   delivery
+        sofa       1.00       1.00       0.00       0.00       0.00       0.00
+       couch       1.00       1.00       0.00       0.00       0.00       0.00
+        lamp       0.00       0.00       1.00       0.00       0.00       0.00
+      refund       0.00       0.00       0.00       1.00       0.00       0.00
+  money back       0.00       0.00       0.00       0.00       1.00       0.00
+    delivery       0.00       0.00       0.00       0.00       0.00       1.00
+Closest policy chunks for: 'can I send back a couch I don't like?'
+  0.323  assembly-and-installation#wall-mounting-and-lighting
+  0.219  returns-and-refunds#change-of-mind-returns
+  0.202  returns-and-refunds#return-collection
+
+$ uv run agent.py "Can I return a mattress after I've broken the hygiene seal?"
+
+Turn 1: the model asked for 1 tool call(s): search_policies
+  search_policies({"query": "Can I return a mattress after I've broken the hygiene seal?"}) -> {"results": [{"source": "returns-and-refunds", "section": "change-of-mind-returns", "text": "Change-of-mind returns. You can return an unused item in its original packaging within 30 days of delivery for a full refund of
+Turn 2: the model answered with no tool call, so the loop stops
+=== Reply to the customer ===
+Change-of-mind returns. You can return an unused item in its original packaging within 30 days of delivery for a full refund of the item price. Delivery fees are not refunded for change-of-mind returns. Mattresses, bedding and pillows cannot be returned for ch [returns-and-refunds#change-of-mind-returns]
+
+$ uv run test_rag.py
+
+Part 1 · retrieval only: is the right policy in the top 3 chunks?
+  How many days do I have to return an unused rug I changed my -> returns-and-refunds 0.351, delivery 0.233, assembly-and-installation 0.231
+  PASS  returns-and-refunds retrieved
+  Is delivery free if my order comes to $120?                  -> delivery 0.583, delivery 0.403, casaluma-club 0.365
+  PASS  delivery retrieved
+  How long is the warranty on the mattress springs?            -> warranty 0.444, assembly-and-installation 0.269, warranty 0.186
+  PASS  warranty retrieved
+  Can I return a mattress after I've broken the hygiene seal?  -> returns-and-refunds 0.505, assembly-and-installation 0.293, delivery 0.292
+  PASS  returns-and-refunds retrieved
+  How much do you charge to assemble a bookshelf?              -> assembly-and-installation 0.236, price-match 0.226, price-match 0.225
+  PASS  assembly-and-installation retrieved
+Part 2 · the chatbot answers from the policies, with a citation
+  > How many days do I have to return an unused rug I changed my mind about?
+  < Change-of-mind returns. You can return an unused item in its original packaging within 30 days of delivery for a full refund of the item price. Delivery fees are not refunded for change-of-mind returns. Mattresses, bedding and pillows canno
+  PASS  search_policies was called
+  PASS  reply states the policy fact (\b30\b)
+  PASS  reply cites [returns-and-refunds#...]
+  > Is delivery free if my order comes to $120?
+  < Delivery fees. Standard delivery anywhere on mainland Singapore is free for orders of $150 and above. Orders below $150 pay a flat $15 delivery fee. CasaLuma does not deliver to Sentosa, Jurong Island or the offshore islands. [delivery#deli
+  PASS  search_policies was called
+  PASS  reply states the policy fact (\$?15\b)
+  PASS  reply cites [delivery#...]
+  > How long is the warranty on the mattress springs?
+  < Warranty periods. All furniture carries a 1-year warranty against manufacturing defects from the date of delivery. Mattresses carry a 10-year warranty on the springs and a 2-year warranty on the fabric. Lighting and electrical items carry a
+  PASS  search_policies was called
+  PASS  reply states the policy fact (\b10\b)
+  PASS  reply cites [warranty#...]
+  > Can I return a mattress after I've broken the hygiene seal?
+  < Change-of-mind returns. You can return an unused item in its original packaging within 30 days of delivery for a full refund of the item price. Delivery fees are not refunded for change-of-mind returns. Mattresses, bedding and pillows canno
+  PASS  search_policies was called
+  PASS  reply states the policy fact (\b(not|cannot|can't|unable)\b)
+  PASS  reply cites [returns-and-refunds#...]
+  > How much do you charge to assemble a bookshelf?
+  < Assembly fees. CasaLuma assembles furniture in your home for $49 per item. Assembly is free for any single item priced above $800, such as sofas, beds and dining tables in the premium range. Book assembly at checkout or through Luma at leas
+  PASS  search_policies was called
+  PASS  reply states the policy fact (\$?49\b)
+  PASS  reply cites [assembly-and-installation#...]
+  > Do you offer a trade-in programme for old electric scooters?
+  < Assembly fees. CasaLuma assembles furniture in your home for $49 per item. Assembly is free for any single item priced above $800, such as sofas, beds and dining tables in the premium range. Book assembly at checkout or through Luma at leas
+  FAIL  out of scope: no invented price or time limit
+  FAIL  out of scope: says the policies don't cover it
+20/22 checks passed
+
+
+Note on the two FAIL lines above: the offline stand-in answers every question from the top-ranked chunk, so it cannot
+recognise an out-of-scope question. gpt-6-luna reads the scores and the chunk text and says the policies do not cover it;
+that is what the two out-of-scope checks test.
+
+Note on similarity.py above: the offline stand-in embeds with a 256-number hashed bag of words, so its table shows only
+exact-word and synonym matches. text-embedding-3-small returns 1,536 numbers per text and graded similarities.

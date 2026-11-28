@@ -1,0 +1,29 @@
+{
+  "_note": "CasaLuma Home's simulated backend. Fictional shop, fictional customers. Some order dates are Unix timestamps and some statuses are numeric codes on purpose: the post-tool hook in Lab 3 cleans them before the model reads them.",
+  "shop": {"name": "CasaLuma Home", "tagline": "Home and living, delivered across Singapore", "currency": "SGD"},
+  "customers": {
+    "C-2001": {"customer_id": "C-2001", "name": "Mei Lin Tan", "email": "meilin@example.com", "tier": "standard"},
+    "C-2002": {"customer_id": "C-2002", "name": "Arjun Rao", "email": "arjun@example.com", "tier": "club"},
+    "C-2003": {"customer_id": "C-2003", "name": "Siti Aminah", "email": "siti@example.com", "tier": "standard"},
+    "C-2004": {"customer_id": "C-2004", "name": "Daniel Lim", "email": "daniel@example.com", "tier": "club"}
+  },
+  "orders": {
+    "ORD-7101": {"order_id": "ORD-7101", "customer_id": "C-2001", "item": "Ceramic table lamp", "amount": 120.0, "placed_at": 1790812800, "status": 3, "damage_photo": true, "eta": "2026-10-06"},
+    "ORD-7102": {"order_id": "ORD-7102", "customer_id": "C-2002", "item": "Three-seater fabric sofa", "amount": 780.0, "placed_at": "2026-10-20T10:00:00Z", "status": "delivered", "damage_photo": true, "eta": "2026-10-25"},
+    "ORD-7103": {"order_id": "ORD-7103", "customer_id": "C-2003", "item": "Linen curtain set", "amount": 95.0, "placed_at": 1792800000, "status": 3, "damage_photo": false, "eta": "2026-10-29"},
+    "ORD-7104": {"order_id": "ORD-7104", "customer_id": "C-2001", "item": "Bamboo bookshelf", "amount": 60.0, "placed_at": 1793318400, "status": 2, "damage_photo": false, "eta": "2026-11-18"},
+    "ORD-7105": {"order_id": "ORD-7105", "customer_id": "C-2004", "item": "Oak dining table", "amount": 1250.0, "placed_at": 1794268800, "status": 1, "damage_photo": false, "eta": "2026-12-04"},
+    "ORD-7106": {"order_id": "ORD-7106", "customer_id": "C-2004", "item": "Wool area rug", "amount": 340.0, "placed_at": "2026-11-02T08:30:00Z", "status": "delivered", "damage_photo": true, "eta": "2026-11-06"}
+  },
+  "status_codes": {"1": "pending", "2": "shipped", "3": "delivered"},
+  "products": [
+    {"sku": "LMP-01", "name": "Ceramic table lamp", "price": 120.0, "category": "Lighting", "colour": "#E9C9A8"},
+    {"sku": "SOF-03", "name": "Three-seater fabric sofa", "price": 780.0, "category": "Living room", "colour": "#9DB5A8"},
+    {"sku": "CUR-02", "name": "Linen curtain set", "price": 95.0, "category": "Soft furnishing", "colour": "#D8CFC0"},
+    {"sku": "BKS-05", "name": "Bamboo bookshelf", "price": 60.0, "category": "Storage", "colour": "#C9A66B"},
+    {"sku": "TBL-08", "name": "Oak dining table", "price": 1250.0, "category": "Dining", "colour": "#A97B50"},
+    {"sku": "RUG-04", "name": "Wool area rug", "price": 340.0, "category": "Soft furnishing", "colour": "#B9877A"},
+    {"sku": "MAT-10", "name": "Queen pocket-spring mattress", "price": 890.0, "category": "Bedroom", "colour": "#BFC8D6"},
+    {"sku": "CHR-06", "name": "Rattan accent chair", "price": 210.0, "category": "Living room", "colour": "#D6B98C"}
+  ]
+}

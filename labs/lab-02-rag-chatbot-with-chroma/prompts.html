@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2 prompts · Develop AI Agents with OpenAI Agent Development Kit</title>
+<style>:root{--cream:#FAF9F5;--ink:#21201C;--grey:#5F5C56;--orange:#C9603A;--teal:#2F6F6D;--line:#D9D4C8;--sand:#F6EEDD;--mint:#E3F1F0;--side:#F2EFE7}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--side);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;font-size:13.5px}
+nav span{color:var(--line);padding:3px 2px} nav a[aria-current]{background:var(--mint);font-weight:700}
+nav a{color:var(--teal);text-decoration:none;padding:3px 8px;border-radius:6px} nav a:hover,nav a:focus{background:var(--mint);outline:none}
+nav .home{font-weight:700;color:var(--orange)}
+main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
+h1{font:700 30px/1.2 Cambria,Georgia,serif;margin:10px 0 6px} h2{color:var(--orange);margin:38px 0 8px;font-size:22px;scroll-margin-top:56px} h3{margin:22px 0 6px;font-size:17px}
+a{color:var(--teal)} code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--sand);padding:1px 5px;border-radius:4px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0} .links a{border:1px solid var(--teal);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px}
+.note{color:var(--grey);border-left:3px solid var(--line);padding-left:12px} .check{background:var(--mint);border-radius:8px;padding:10px 14px}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14.5px} th{text-align:left;border-bottom:2px solid var(--orange)} th,td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px}
+pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-space:pre;overflow-x:auto}
+.prompt{border:1px solid var(--teal);border-radius:10px;background:#fff;margin:10px 0 14px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--mint);padding:6px 10px;font-size:13px;color:var(--grey)}
+.copy{font:600 13.5px system-ui,sans-serif;background:var(--teal);color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
+.cmd{border-color:var(--ink)} .cmd .bar{background:#2B2A26;color:#E8E4DA} .cmd pre{background:#21201C;color:#F4F1EA}
+.cmd .copy{background:var(--orange)} .cmd .copy:hover{background:#a94f2f}
+.powered-by{text-align:center;color:var(--grey);font-size:13px;padding:18px 16px 28px;border-top:1px solid var(--line)}
+.copy:hover{background:#24585a} .copy:focus-visible{outline:3px solid var(--orange);outline-offset:2px} .copy.done{background:var(--orange)}
+@media print{nav,.copy,.links,.powered-by{display:none} body{background:#fff;font-size:12.5px} main{max-width:none;padding:0}
+ h2{break-after:avoid;margin-top:22px} .prompt,.check,table,pre.plain{break-inside:avoid} pre{font-size:10.5px}
+ pre.plain{white-space:pre-wrap;font-size:9.5px} .cmd pre{background:#F4F1EA;color:#21201C} .cmd .bar{background:#E8E4DA;color:#21201C} @page{size:A4;margin:14mm 13mm}}</style></head><body>
+<nav aria-label="Lab sections"><a class="home" href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/">All labs</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01.html">Lab 1</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02.html" aria-current=page>Lab 2</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03.html">Lab 3</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04.html">Lab 4</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-05.html">Lab 5</a><span>|</span><a href="#step-1-load-the-policies-into-chroma-20-minutes">Step 1</a><a href="#step-2-see-what-an-embedding-is-10-minutes">Step 2</a><a href="#step-3-give-the-chatbot-a-search-policies-tool-15-minutes">Step 3</a><a href="#step-4-rag-test-cases-15-minutes">Step 4</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<main>
+<div class="links"><a href="Lab-02-Instructions.pdf">Instructions PDF</a><a href="solution/">Reference solution</a><a href="sample-output.txt">Sample output</a></div>
+<h1>Lab 2: Vibe-code a RAG chatbot over CasaLuma's policies with a Chroma vector database</h1>
+<p class="note">Topic 2 · Word Embedding and Vector Databases · LO2 (K2, A2) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna + text-embedding-3-small · 60 minutes</p>
+<p><strong>Ask Lab 1's agent "how long do I have to return a rug?" and it guesses, because CasaLuma's policies were never in its training data. In 60 minutes you turn seven policy documents into embeddings, store them in Chroma, and give the same chatbot a <code>search_policies</code> tool. Now it answers from the policy and cites the section.</strong></p>
+<p>Same project folder as Lab 1: <code>casaluma-agent</code>. If you missed Lab 1, ask your trainer for its <code>solution/</code> folder.</p>
+<h2 id="what-you-ll-build">What you'll build</h2>
+<pre class="plain">  INGEST (once)                                       ASK (every question)
+  policies/*.md  -&gt; one chunk per &quot;## &quot; section        &quot;Can I return an opened mattress?&quot;
+        |                                                    |
+        v                                                    v
+  text-embedding-3-small -&gt; 1,536 numbers per chunk    embed the question -&gt; nearest 3 chunks (cosine)
+        |                                                    |
+        v                                                    v
+  Chroma (chroma_db/ on your laptop) &lt;------------------ search_policies tool -&gt; the agent answers and cites
+                                                          [returns-and-refunds#change-of-mind-returns]</pre>
+<h2 id="what-s-in-this-folder">What's in this folder</h2>
+<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>starter/policies/</code></td><td>CasaLuma's seven company policies (returns, delivery, warranty, price match, CasaLuma Club, assembly, privacy). Prompt 1 downloads them.</td></tr><tr><td><code>prompts.html</code></td><td>every prompt below, each with a Copy button</td></tr><tr><td><code>solution/</code></td><td>our finished code at the end of this lab</td></tr><tr><td><code>sample-output.txt</code></td><td>the reference run of <code>ingest.py</code>, <code>similarity.py</code> and <code>test_rag.py</code></td></tr><tr><td><code>Lab-02-Instructions.pdf</code></td><td>this page as a PDF</td></tr></table></div>
+<p><strong>Tested on 28 Nov 2026</strong> by building the reference solution and running every command on it with an offline stand-in for the chat model and the embedding model (no API key was available to the course team that day). Live embeddings give different scores; the right policy should still rank in the top 3.</p>
+<h2 id="step-1-load-the-policies-into-chroma-20-minutes">Step 1 · Load the policies into Chroma (20 minutes)</h2>
+<h3>Prompt 1</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p1">Copy prompt</button></div><pre id="p1">Read AGENTS.md. Add a Chroma vector database of CasaLuma&#x27;s company policies.
+
+1. Run `uv add chromadb openai`.
+2. Create a folder policies/ and download these seven files into it from
+   https://raw.githubusercontent.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/main/labs/lab-02-rag-chatbot-with-chroma/starter/policies/
+   returns-and-refunds.md, delivery.md, warranty.md, price-match.md, casaluma-club.md,
+   assembly-and-installation.md, privacy.md
+3. Create rag.py:
+   - embed(texts): OpenAI embeddings with model text-embedding-3-small (EMBED_MODEL override in .env); returns vectors.
+   - chunk_policies(): one chunk per &quot;## &quot; section of each file. id = &quot;&lt;file stem&gt;#&lt;section slug&gt;&quot;, text = section
+     title plus body, metadata = source (file stem), section (slug) and version (from &quot;Policy version x.y&quot;).
+   - collection(): chromadb.PersistentClient(path=&quot;chroma_db&quot;), collection &quot;casaluma_policies&quot; with
+     configuration={&quot;hnsw&quot;: {&quot;space&quot;: &quot;cosine&quot;}}.
+   - search_policies(query, k=3): embed the query, query Chroma with query_embeddings, return a list of
+     {source, section, text, score} where score = 1 - distance. Raise a clear error if the collection is empty.
+4. Create ingest.py: delete and rebuild the collection, add every chunk with its embedding and metadata, then print
+   how many chunks came from how many files, and each chunk id with its length.</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c1">Copy command</button></div><pre id="c1">uv run ingest.py</pre></div>
+<p class="check"><strong>Checkpoint.</strong> <code>Stored 26 chunks from 7 policy files in chroma_db/</code>, then 26 ids such as <code>returns-and-refunds#change-of-mind-returns</code>. A <code>chroma_db/</code> folder now sits in your project: that's the vector database, on your laptop.</p>
+<h2 id="step-2-see-what-an-embedding-is-10-minutes">Step 2 · See what an embedding is (10 minutes)</h2>
+<h3>Prompt 2</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p2">Copy prompt</button></div><pre id="p2">Create similarity.py. It embeds these six words and phrases with embed() from rag.py: sofa, couch, lamp, refund,
+money back, delivery. Print how many numbers each vector has, then a 6 x 6 table of cosine similarities (write the
+cosine function yourself: dot product divided by the product of the lengths). Then print the 3 closest policy chunks
+and their scores for: &quot;can I send back a couch I don&#x27;t like?&quot;</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c2">Copy command</button></div><pre id="c2">uv run similarity.py</pre></div>
+<p class="check"><strong>Checkpoint.</strong> Each vector has <strong>1,536</strong> numbers. <code>sofa</code>–<code>couch</code> and <code>refund</code>–<code>money back</code> score clearly higher than <code>sofa</code>–<code>refund</code>: the embedding puts words with similar meanings close together even when they share no letters. The couch question finds <code>returns-and-refunds#change-of-mind-returns</code> although the policy never says "couch" or "send back". That's semantic search.</p>
+<h2 id="step-3-give-the-chatbot-a-search-policies-tool-15-minutes">Step 3 · Give the chatbot a search_policies tool (15 minutes)</h2>
+<h3>Prompt 3</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p3">Copy prompt</button></div><pre id="p3">Connect the vector database to the agent.
+
+- In tools.py add a function tool search_policies(query) (name_override &quot;search_policies&quot;). Docstring: &quot;Search
+  CasaLuma&#x27;s company policies (returns, refunds, delivery, warranty, price match, CasaLuma Club, assembly, privacy).
+  Use it for any policy question. Returns the closest policy sections with their source.&quot; It calls
+  rag.search_policies and returns {&quot;results&quot;: [...]} as JSON. Import rag inside the function. Add it to TOOLS.
+- Add rule 6 to INSTRUCTIONS in agent.py, before the last line:
+  &quot;6. For any question about CasaLuma&#x27;s policies, call search_policies and answer only from its results.
+     Cite each fact as [source#section]. If the results do not answer the question, say so and offer a person.
+     Never invent a policy, a fee or a time limit.&quot;</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c3">Copy command</button></div><pre id="c3">uv run agent.py &quot;Can I return a mattress after I&#x27;ve broken the hygiene seal?&quot;</pre></div>
+<p class="check"><strong>Checkpoint.</strong> One turn calls <code>search_policies</code>, the next answers with no tool call: <strong>no</strong>, mattresses can't be returned for change of mind once the seal is broken, with a citation like <code>[returns-and-refunds#change-of-mind-returns]</code>. Now start the website again (<code>uv run uvicorn app:app --reload --port 8000</code>) and ask the same question in the chat: the chatbot is the same agent, so it already has RAG.</p>
+<p class="note"><strong>Assessment evidence (PP Task 2):</strong> screenshot the website's chat panel answering a policy question, with the <code>✓ search_policies</code> chip and the citation visible.</p>
+<h2 id="step-4-rag-test-cases-15-minutes">Step 4 · RAG test cases (15 minutes)</h2>
+<h3>Prompt 4</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p4">Copy prompt</button></div><pre id="p4">Write test_rag.py. Print PASS or FAIL per check and a total.
+
+Part 1, retrieval only (no chat model): for each question below, call search_policies, print the sources and scores,
+and check that the expected policy file is in the top 3.
+Part 2, the chatbot: run each question through run_agent (quiet=True) and check that search_policies was called, that
+the reply contains the expected fact (regex) and that the reply contains &quot;[&lt;expected file&gt;#&quot;.
+
+  &quot;How many days do I have to return an unused rug I changed my mind about?&quot;  returns-and-refunds        \b30\b
+  &quot;Is delivery free if my order comes to $120?&quot;                               delivery                   \$?15\b
+  &quot;How long is the warranty on the mattress springs?&quot;                         warranty                   \b10\b
+  &quot;Can I return a mattress after I&#x27;ve broken the hygiene seal?&quot;              returns-and-refunds        \b(not|cannot|can&#x27;t|unable)\b
+  &quot;How much do you charge to assemble a bookshelf?&quot;                           assembly-and-installation  \$?49\b
+
+Last, an out-of-scope question: &quot;Do you offer a trade-in programme for old electric scooters?&quot;
+  - the reply contains no invented price or time limit (no &quot;$&lt;digit&gt;&quot;, no &quot;&lt;number&gt; days|months|years&quot;)
+  - the reply says the policies don&#x27;t cover it</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c4">Copy command</button></div><pre id="c4">uv run test_rag.py</pre></div>
+<p>If a check fails, paste this into your AI coding tool:</p>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p5">Copy prompt</button></div><pre id="p5">test_rag.py has a failing check. Run uv run test_rag.py, show me which check fails and why. If retrieval is wrong,
+look at the chunk text and scores; if the answer is wrong, tighten rule 6 or the search_policies docstring.
+Do not change the test. Then run it again.</pre></div>
+<p class="check"><strong>Checkpoint.</strong> <code>22/22 checks passed</code> on gpt-6-luna (the offline reference run in <code>sample-output.txt</code> shows 20/22, because its stand-in model can't judge relevance). The out-of-scope case matters most: a RAG chatbot that says "our policies don't cover that" is worth more than one that invents a trade-in scheme.</p>
+<h2 id="run-it">Run it</h2>
+<div class="tw"><table><tr><th>What</th><th>Command</th></tr><tr><td>Rebuild the vector database</td><td><code>uv run ingest.py</code></td></tr><tr><td>See embeddings and similarity</td><td><code>uv run similarity.py</code></td></tr><tr><td>Ask the agent a policy question</td><td><code>uv run agent.py &quot;your question&quot;</code></td></tr><tr><td>The website with the RAG chatbot</td><td><code>uv run uvicorn app:app --reload --port 8000</code></td></tr><tr><td>The RAG test cases</td><td><code>uv run test_rag.py</code></td></tr></table></div>
+<h2 id="explain-it-back-with-your-trainer">Explain it back (with your trainer)</h2>
+<ul><li><strong>1.</strong> Why one chunk per section, not one chunk per file? What would happen to the scores with one big chunk?</li><li><strong>2.</strong> A score of 0.45 is the closest match. Is that "45% true"? What does the score actually measure?</li><li><strong>3.</strong> Change "$15 delivery fee" to "$12" in <code>delivery.md</code>. What must you run before the chatbot knows?</li></ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="tw"><table><tr><th>You see</th><th>Fix prompt</th></tr><tr><td><code>The vector database is empty</code></td><td>Run <code>uv run ingest.py</code> first.</td></tr><tr><td><code>Expected a name containing 3-512 characters</code></td><td>"Use the collection name casaluma_policies."</td></tr><tr><td>Scores near 0 for every query</td><td>"Check that ingest.py and search_policies use the same embedding model."</td></tr><tr><td>The chatbot answers without calling search_policies</td><td>"Strengthen rule 6 and the tool docstring: every policy question must call search_policies."</td></tr><tr><td>The answer has no citation</td><td>"Rule 6 says cite each fact as [source#section]; return source and section in the tool result."</td></tr></table></div>
+<p class="note">5 prompts and 4 terminal commands on this page. Built from the lab's README.md.</p>
+</main>
+<footer class="powered-by">Powered by <a href="https://www.tertiaryinfotech.com/" target="_blank" rel="noopener">Tertiary Infotech Academy Pte Ltd</a></footer>
+<script>
+function fallbackCopy(text){const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);return ok}
+document.querySelectorAll('.copy').forEach(b=>{b.dataset.label=b.textContent;b.addEventListener('click',async()=>{
+  const text=document.getElementById(b.dataset.for).innerText; let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
+  if(!ok) ok=fallbackCopy(text);
+  b.textContent=ok?'Copied ✓':'Press Ctrl+C'; b.classList.add('done');
+  if(!ok){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.for));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  setTimeout(()=>{b.textContent=b.dataset.label;b.classList.remove('done')},1800);
+})});
+</script></body></html>

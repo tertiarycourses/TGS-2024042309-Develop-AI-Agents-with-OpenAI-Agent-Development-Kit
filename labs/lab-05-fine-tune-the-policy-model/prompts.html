@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5 prompts · Develop AI Agents with OpenAI Agent Development Kit</title>
+<style>:root{--cream:#FAF9F5;--ink:#21201C;--grey:#5F5C56;--orange:#C9603A;--teal:#2F6F6D;--line:#D9D4C8;--sand:#F6EEDD;--mint:#E3F1F0;--side:#F2EFE7}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--side);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;font-size:13.5px}
+nav span{color:var(--line);padding:3px 2px} nav a[aria-current]{background:var(--mint);font-weight:700}
+nav a{color:var(--teal);text-decoration:none;padding:3px 8px;border-radius:6px} nav a:hover,nav a:focus{background:var(--mint);outline:none}
+nav .home{font-weight:700;color:var(--orange)}
+main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
+h1{font:700 30px/1.2 Cambria,Georgia,serif;margin:10px 0 6px} h2{color:var(--orange);margin:38px 0 8px;font-size:22px;scroll-margin-top:56px} h3{margin:22px 0 6px;font-size:17px}
+a{color:var(--teal)} code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--sand);padding:1px 5px;border-radius:4px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0} .links a{border:1px solid var(--teal);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px}
+.note{color:var(--grey);border-left:3px solid var(--line);padding-left:12px} .check{background:var(--mint);border-radius:8px;padding:10px 14px}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14.5px} th{text-align:left;border-bottom:2px solid var(--orange)} th,td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px}
+pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-space:pre;overflow-x:auto}
+.prompt{border:1px solid var(--teal);border-radius:10px;background:#fff;margin:10px 0 14px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--mint);padding:6px 10px;font-size:13px;color:var(--grey)}
+.copy{font:600 13.5px system-ui,sans-serif;background:var(--teal);color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
+.cmd{border-color:var(--ink)} .cmd .bar{background:#2B2A26;color:#E8E4DA} .cmd pre{background:#21201C;color:#F4F1EA}
+.cmd .copy{background:var(--orange)} .cmd .copy:hover{background:#a94f2f}
+.powered-by{text-align:center;color:var(--grey);font-size:13px;padding:18px 16px 28px;border-top:1px solid var(--line)}
+.copy:hover{background:#24585a} .copy:focus-visible{outline:3px solid var(--orange);outline-offset:2px} .copy.done{background:var(--orange)}
+@media print{nav,.copy,.links,.powered-by{display:none} body{background:#fff;font-size:12.5px} main{max-width:none;padding:0}
+ h2{break-after:avoid;margin-top:22px} .prompt,.check,table,pre.plain{break-inside:avoid} pre{font-size:10.5px}
+ pre.plain{white-space:pre-wrap;font-size:9.5px} .cmd pre{background:#F4F1EA;color:#21201C} .cmd .bar{background:#E8E4DA;color:#21201C} @page{size:A4;margin:14mm 13mm}}</style></head><body>
+<nav aria-label="Lab sections"><a class="home" href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/">All labs</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01.html">Lab 1</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02.html">Lab 2</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03.html">Lab 3</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04.html">Lab 4</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-05.html" aria-current=page>Lab 5</a><span>|</span><a href="#which-model-do-you-fine-tune">Which model do you fine-tune?</a><a href="#step-1-get-and-check-the-training-data-10-minutes">Step 1</a><a href="#step-2-start-the-fine-tuning-job-10-minutes-then-it-trains-on-its-own">Step 2</a><a href="#step-3-generate-more-data-while-it-trains-optional-10-minutes">Step 3</a><a href="#step-4-the-second-chatbot-fine-tuned-no-rag-15-minutes">Step 4</a><a href="#step-5-evaluate-base-vs-fine-tuned-vs-rag-15-minutes">Step 5</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<main>
+<div class="links"><a href="Lab-05-Instructions.pdf">Instructions PDF</a><a href="solution/">Reference solution</a><a href="sample-output.txt">Sample output</a></div>
+<h1>Lab 5: Vibe-code a fine-tuned policy model and a second chatbot that runs without RAG</h1>
+<p class="note">Topic 5 · Fine-Tuning LLM Models · LO5 (K6, A6) · Vibe-coding lab · OpenAI fine-tuning API · OpenAI Agents SDK · 75 minutes (about 20 of them waiting for the training job)</p>
+<p><strong>Lab 2 handed the model CasaLuma's policies at question time. Fine-tuning tries the other route: teach the policies into the model's weights, then ask with no search at all. In 75 minutes you check 97 training examples, fine-tune a model on them, put it behind a second chatbot on the shop website, and score base vs fine-tuned vs RAG on 15 questions none of them has seen.</strong></p>
+<p>Same project folder: <code>casaluma-agent</code>.</p>
+<h2 id="which-model-do-you-fine-tune">Which model do you fine-tune?</h2>
+<p>The course's agents run on <strong>gpt-6-luna</strong>. OpenAI doesn't offer fine-tuning for any GPT-6 model, so this lab fine-tunes <strong>gpt-4.1-mini-2025-04-14</strong>, the model OpenAI's fine-tuning API accepts for supervised fine-tuning (its documentation lists the gpt-4.1 family). OpenAI has scheduled gpt-4.1-mini to shut down on <strong>14 January 2027</strong>. The model is one setting, <code>FT_BASE_MODEL</code> in <code>.env</code>, so when OpenAI opens fine-tuning on a newer model you change one line.</p>
+<p>Training 97 short examples for 3 epochs is roughly 30,000 training tokens. Check OpenAI's current fine-tuning price on its pricing page; it is a few US dollars at most at the time of writing.</p>
+<h2 id="what-you-ll-build">What you'll build</h2>
+<pre class="plain">  finetune/training.jsonl (97)  validation.jsonl (37)      eval_questions.json (15, never trained on)
+        |                                                        |
+        v                                                        |
+  fine_tune.py: upload -&gt; fine_tuning.jobs.create -&gt; wait        |
+        |                                                        |
+        v                                                        v
+  ft:gpt-4.1-mini-...:casaluma-policy  ----------------&gt;  compare.py scores three systems:
+        |                                                   A base model, no RAG
+        v                                                   B fine-tuned, no RAG   (chatbot 2)
+  policy_bot.py + /policy page on the website              C RAG agent, gpt-6-luna (chatbot 1)</pre>
+<h2 id="what-s-in-this-folder">What's in this folder</h2>
+<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>starter/finetune/training.jsonl</code></td><td>97 training examples written from CasaLuma's seven policies: 36 policy facts, each asked 2 or 3 ways, plus "not covered" refusals</td></tr><tr><td><code>starter/finetune/validation.jsonl</code></td><td>37 validation examples, worded differently from the training questions</td></tr><tr><td><code>starter/finetune/eval_questions.json</code></td><td>15 held-out questions with the facts a correct answer must contain</td></tr><tr><td><code>prompts.html</code></td><td>every prompt below, each with a Copy button</td></tr><tr><td><code>solution/</code></td><td>our finished code at the end of this lab</td></tr><tr><td><code>sample-output.txt</code></td><td>the reference run of <code>check_data.py</code></td></tr><tr><td><code>Lab-05-Instructions.pdf</code></td><td>this page as a PDF</td></tr></table></div>
+<p><strong>Tested on 28 Nov 2026</strong> by building the reference solution and running <code>check_data.py</code>, <code>policy_bot.py</code>, the <code>/policy</code> page and <code>compare.py</code> against offline stand-ins (no API key was available to the course team that day, so no real training job ran). The fine-tuning call follows OpenAI's current supervised fine-tuning guide. Your trainer runs a live job before class.</p>
+<h2 id="step-1-get-and-check-the-training-data-10-minutes">Step 1 · Get and check the training data (10 minutes)</h2>
+<h3>Prompt 1</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p1">Copy prompt</button></div><pre id="p1">Read AGENTS.md. Prepare fine-tuning data.
+
+1. Create a folder finetune/ and download these three files into it from
+   https://raw.githubusercontent.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/main/labs/lab-05-fine-tune-the-policy-model/starter/finetune/
+   training.jsonl, validation.jsonl, eval_questions.json
+2. Add to .gitignore: ft_job.txt, ft_model.txt
+3. Create check_data.py: for training.jsonl and validation.jsonl, check every line has messages with roles exactly
+   system, user, assistant; print the number of examples and a rough token count (characters / 4). Fail if training
+   has fewer than 10 examples. Then check that no question in eval_questions.json also appears in training.jsonl.
+   Print &quot;OK: ready to fine-tune&quot; or the number of problems.
+4. Show me one training example, pretty-printed.</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c1">Copy command</button></div><pre id="c1">uv run check_data.py</pre></div>
+<p class="check"><strong>Checkpoint.</strong> <code>training.jsonl: 97 examples</code>, <code>validation.jsonl: 37 examples</code>, <code>15 held-out questions, 0 also in the training data</code>, then <code>OK: ready to fine-tune</code>. Each example is a whole tiny conversation: a system prompt, a customer question, and the answer you want, word for word.</p>
+<h2 id="step-2-start-the-fine-tuning-job-10-minutes-then-it-trains-on-its-own">Step 2 · Start the fine-tuning job (10 minutes, then it trains on its own)</h2>
+<h3>Prompt 2</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p2">Copy prompt</button></div><pre id="p2">Create fine_tune.py with the OpenAI Python SDK.
+
+- BASE_MODEL = os.getenv(&quot;FT_BASE_MODEL&quot;, &quot;gpt-4.1-mini-2025-04-14&quot;), with a comment that GPT-6 models cannot be
+  fine-tuned and that OpenAI lists gpt-4.1-mini&#x27;s shutdown as 14 Jan 2027.
+- start(): upload finetune/training.jsonl and finetune/validation.jsonl with client.files.create(purpose=&quot;fine-tune&quot;),
+  then client.fine_tuning.jobs.create(model=BASE_MODEL, training_file=..., validation_file=..., suffix=&quot;casaluma-policy&quot;,
+  method={&quot;type&quot;: &quot;supervised&quot;, &quot;supervised&quot;: {&quot;hyperparameters&quot;: {&quot;n_epochs&quot;: 3}}}). Save the job id to ft_job.txt
+  straight away and print it.
+- wait(job_id): every 30 seconds print any new job events (time and message, oldest first) until the status is
+  succeeded, failed or cancelled. On success write job.fine_tuned_model to ft_model.txt and print it; on failure print
+  the error message.
+- uv run fine_tune.py starts and waits; uv run fine_tune.py --status waits on the job in ft_job.txt.</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c2">Copy command</button></div><pre id="c2">uv run fine_tune.py</pre></div>
+<p class="check"><strong>Checkpoint.</strong> Two uploaded file ids, then <code>Started fine-tuning job ftjob-...</code>, then events such as <code>Validating training file</code>, <code>Fine-tuning job started</code>, <code>Step 10/...: training loss=...</code>. <strong>Leave it running</strong> (10 to 30 minutes) and go on to Step 3 in a second terminal. If you close the terminal, <code>uv run fine_tune.py --status</code> picks the job up again.</p>
+<h2 id="step-3-generate-more-data-while-it-trains-optional-10-minutes">Step 3 · Generate more data while it trains (optional, 10 minutes)</h2>
+<h3>Prompt 3</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p3">Copy prompt</button></div><pre id="p3">Create gen_training_data.py: synthetic data generation. For every policy chunk from rag.chunk_policies(), ask
+gpt-6-luna (client.responses.parse with a Pydantic model QAList of {question, answer} pairs) for 3 different customer
+questions that the section answers, each with a 1-3 sentence answer that uses ONLY facts from the section, one of them
+describing a situation rather than asking directly. Use the same system prompt as training.jsonl. Write them to
+finetune/generated.jsonl (do NOT touch training.jsonl) and print how many pairs each chunk produced.</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c3">Copy command</button></div><pre id="c3">uv run gen_training_data.py</pre></div>
+<p class="check"><strong>Checkpoint.</strong> About 78 new examples in <code>finetune/generated.jsonl</code>. Open it and read ten. Would you train on all of them? This is how teams make more training data; reading it before training is how they avoid teaching the model a mistake.</p>
+<h2 id="step-4-the-second-chatbot-fine-tuned-no-rag-15-minutes">Step 4 · The second chatbot: fine-tuned, no RAG (15 minutes)</h2>
+<h3>Prompt 4</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p4">Copy prompt</button></div><pre id="p4">Create the second chatbot, which uses only the fine-tuned model: no tools, no RAG.
+
+- policy_bot.py: SYSTEM = the same system prompt as training.jsonl. make_agent(model_id, name) returns an Agent with
+  instructions=SYSTEM and model=OpenAIChatCompletionsModel(model=model_id, openai_client=AsyncOpenAI()) (fine-tuned
+  models are served through Chat Completions). fine_tuned_id() reads ft_model.txt and exits with a clear message if it
+  doesn&#x27;t exist. ask_async(question) runs the agent and returns the reply. As a script it prints the model id and the
+  answer to its first argument.
+- app.py: GET /policy serves static/policy.html; POST /api/policy-chat {&quot;message&quot;} returns {&quot;reply&quot;, &quot;model&quot;} from
+  policy_bot.
+- static/policy.html: the storefront header, a heading &quot;Ask about our policies&quot;, a badge &quot;Fine-tuned model · no RAG ·
+  no tools&quot;, three example-question buttons, a chat panel, and the model id under it. Add a &quot;Policy assistant&quot; link
+  to the main page&#x27;s navigation.</pre></div>
+<p>When <code>fine_tune.py</code> prints <code>Job succeeded</code>, <strong>run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c4">Copy command</button></div><pre id="c4">uv run policy_bot.py &quot;How much do you charge to assemble a bookshelf?&quot;</pre></div>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c5">Copy command</button></div><pre id="c5">uv run uvicorn app:app --reload --port 8000</pre></div>
+<p>Open <a href="http://127.0.0.1:8000/policy">http://127.0.0.1:8000/policy</a> and ask three policy questions.</p>
+<p class="check"><strong>Checkpoint.</strong> The bot answers <strong>$49 per item</strong> without searching anything; the model id starts with <code>ft:gpt-4.1-mini</code>. Ask something the policies don't cover ("Do you sell electric scooters?"): it should say it isn't covered, because you trained it to.</p>
+<p class="note"><strong>Assessment evidence (PP Task 5):</strong> take one screenshot of the <code>/policy</code> page showing a policy answer from the fine-tuned model, with the model id visible. Write down your three <code>compare.py</code> scores from Step 5 for the answer.</p>
+<h2 id="step-5-evaluate-base-vs-fine-tuned-vs-rag-15-minutes">Step 5 · Evaluate: base vs fine-tuned vs RAG (15 minutes)</h2>
+<h3>Prompt 5</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p5">Copy prompt</button></div><pre id="p5">Write compare.py. Load finetune/eval_questions.json (15 questions, never trained on). Answer every question with three
+systems and score them: a question scores 1 when the reply matches every regex in must_contain (case-insensitive,
+wrapped in \b(...)\b).
+  A  base model, no RAG: make_agent(BASE_MODEL) from policy_bot, with the same system prompt
+  B  fine-tuned, no RAG: make_agent(fine_tuned_id())
+  C  RAG agent: run_agent_async from agent.py (gpt-6-luna + search_policies); connect() once before, disconnect() after
+Print a table with one row per question (first 60 characters) and a ✓ or · per system, then each system&#x27;s total out
+of 15 and its average seconds per answer.</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c6">Copy command</button></div><pre id="c6">uv run compare.py</pre></div>
+<p class="check"><strong>Checkpoint.</strong> Expect <strong>A</strong> to score low: the base model has never seen CasaLuma's policies and guesses typical retail answers. <strong>B</strong> should score far higher than A on questions close to its training, and slip on questions that combine or reword facts (200 Club points means working out $10). <strong>C</strong> should score highest, and it is the only one that stays right after a policy changes, because it reads the policy every time. Write down your three scores.</p>
+<h2 id="the-decision-you-just-measured">The decision you just measured</h2>
+<div class="tw"><table><tr><th>You need</th><th>Use</th><th>Because</th></tr><tr><td>Facts that change (fees, dates, stock)</td><td>RAG</td><td>edit a policy file, run <code>ingest.py</code>, done; answers cite their source</td></tr><tr><td>A fixed style, tone or format, or a short answer in one call</td><td>fine-tuning</td><td>the behaviour is in the weights: shorter prompts, faster answers</td></tr><tr><td>Both</td><td>fine-tune for behaviour, RAG for facts</td><td>the usual production pattern</td></tr></table></div>
+<h2 id="run-it">Run it</h2>
+<div class="tw"><table><tr><th>What</th><th>Command</th></tr><tr><td>Check the data</td><td><code>uv run check_data.py</code></td></tr><tr><td>Start a fine-tuning job</td><td><code>uv run fine_tune.py</code></td></tr><tr><td>Re-attach to a running job</td><td><code>uv run fine_tune.py --status</code></td></tr><tr><td>Generate more data</td><td><code>uv run gen_training_data.py</code></td></tr><tr><td>Ask the fine-tuned model</td><td><code>uv run policy_bot.py &quot;your question&quot;</code></td></tr><tr><td>Both chatbots on the website</td><td><code>uv run uvicorn app:app --reload --port 8000</code> (shop at <code>/</code>, policy assistant at <code>/policy</code>)</td></tr><tr><td>Score base vs fine-tuned vs RAG</td><td><code>uv run compare.py</code></td></tr></table></div>
+<h2 id="explain-it-back-with-your-trainer">Explain it back (with your trainer)</h2>
+<ul><li><strong>1.</strong> CasaLuma raises the delivery fee to $18 tomorrow. What do you do for chatbot 1 (RAG)? For chatbot 2 (fine-tuned)? Which is cheaper and faster to fix?</li><li><strong>2.</strong> Why must the evaluation questions never appear in the training data? What would your score mean if they did?</li><li><strong>3.</strong> Your fine-tuned model scored 11/15. Name two things you'd try before deciding fine-tuning "works".</li></ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="tw"><table><tr><th>You see</th><th>Fix prompt</th></tr><tr><td><code>model ... is not available for fine-tuning</code></td><td>"Set FT_BASE_MODEL in .env to a model OpenAI's fine-tuning guide currently lists." Ask your trainer which.</td></tr><tr><td><code>invalid training file</code></td><td>Run <code>uv run check_data.py</code>; every line must have system, user and assistant messages.</td></tr><tr><td>The job takes more than 30 minutes</td><td>Queues vary. Do Step 3, or use <code>uv run fine_tune.py --status</code> later.</td></tr><tr><td><code>No ft_model.txt yet</code></td><td>The job hasn't succeeded yet: <code>uv run fine_tune.py --status</code>.</td></tr><tr><td>The /policy page says "Couldn't reach the server"</td><td>"Check that app.py has the /api/policy-chat route and that ft_model.txt exists."</td></tr></table></div>
+<p class="note">5 prompts and 6 terminal commands on this page. Built from the lab's README.md.</p>
+</main>
+<footer class="powered-by">Powered by <a href="https://www.tertiaryinfotech.com/" target="_blank" rel="noopener">Tertiary Infotech Academy Pte Ltd</a></footer>
+<script>
+function fallbackCopy(text){const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);return ok}
+document.querySelectorAll('.copy').forEach(b=>{b.dataset.label=b.textContent;b.addEventListener('click',async()=>{
+  const text=document.getElementById(b.dataset.for).innerText; let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
+  if(!ok) ok=fallbackCopy(text);
+  b.textContent=ok?'Copied ✓':'Press Ctrl+C'; b.classList.add('done');
+  if(!ok){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.for));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  setTimeout(()=>{b.textContent=b.dataset.label;b.classList.remove('done')},1800);
+})});
+</script></body></html>

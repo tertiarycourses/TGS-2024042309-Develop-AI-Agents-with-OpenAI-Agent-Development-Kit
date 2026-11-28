@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4 prompts · Develop AI Agents with OpenAI Agent Development Kit</title>
+<style>:root{--cream:#FAF9F5;--ink:#21201C;--grey:#5F5C56;--orange:#C9603A;--teal:#2F6F6D;--line:#D9D4C8;--sand:#F6EEDD;--mint:#E3F1F0;--side:#F2EFE7}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--side);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;font-size:13.5px}
+nav span{color:var(--line);padding:3px 2px} nav a[aria-current]{background:var(--mint);font-weight:700}
+nav a{color:var(--teal);text-decoration:none;padding:3px 8px;border-radius:6px} nav a:hover,nav a:focus{background:var(--mint);outline:none}
+nav .home{font-weight:700;color:var(--orange)}
+main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
+h1{font:700 30px/1.2 Cambria,Georgia,serif;margin:10px 0 6px} h2{color:var(--orange);margin:38px 0 8px;font-size:22px;scroll-margin-top:56px} h3{margin:22px 0 6px;font-size:17px}
+a{color:var(--teal)} code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--sand);padding:1px 5px;border-radius:4px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0} .links a{border:1px solid var(--teal);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px}
+.note{color:var(--grey);border-left:3px solid var(--line);padding-left:12px} .check{background:var(--mint);border-radius:8px;padding:10px 14px}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14.5px} th{text-align:left;border-bottom:2px solid var(--orange)} th,td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px}
+pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-space:pre;overflow-x:auto}
+.prompt{border:1px solid var(--teal);border-radius:10px;background:#fff;margin:10px 0 14px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--mint);padding:6px 10px;font-size:13px;color:var(--grey)}
+.copy{font:600 13.5px system-ui,sans-serif;background:var(--teal);color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
+.cmd{border-color:var(--ink)} .cmd .bar{background:#2B2A26;color:#E8E4DA} .cmd pre{background:#21201C;color:#F4F1EA}
+.cmd .copy{background:var(--orange)} .cmd .copy:hover{background:#a94f2f}
+.powered-by{text-align:center;color:var(--grey);font-size:13px;padding:18px 16px 28px;border-top:1px solid var(--line)}
+.copy:hover{background:#24585a} .copy:focus-visible{outline:3px solid var(--orange);outline-offset:2px} .copy.done{background:var(--orange)}
+@media print{nav,.copy,.links,.powered-by{display:none} body{background:#fff;font-size:12.5px} main{max-width:none;padding:0}
+ h2{break-after:avoid;margin-top:22px} .prompt,.check,table,pre.plain{break-inside:avoid} pre{font-size:10.5px}
+ pre.plain{white-space:pre-wrap;font-size:9.5px} .cmd pre{background:#F4F1EA;color:#21201C} .cmd .bar{background:#E8E4DA;color:#21201C} @page{size:A4;margin:14mm 13mm}}</style></head><body>
+<nav aria-label="Lab sections"><a class="home" href="index.html">All labs</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01.html">Lab 1</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02.html">Lab 2</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03.html">Lab 3</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04.html" aria-current=page>Lab 4</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-05.html">Lab 5</a><span>|</span><a href="#step-1-build-the-mcp-server-15-minutes">Step 1</a><a href="#step-2-move-the-agent-onto-the-mcp-server-15-minutes">Step 2</a><a href="#step-3-plug-a-langchain-agent-into-the-same-server-15-minutes">Step 3</a><a href="#step-4-put-the-rule-in-the-server-too-then-test-every-use-case-15-minutes">Step 4</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<main>
+<div class="links"><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04-mcp-server-for-the-tools/Lab-04-Instructions.pdf">Instructions PDF</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04-mcp-server-for-the-tools">Lab folder on GitHub</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04-mcp-server-for-the-tools/solution">Reference solution</a></div>
+<h1>Lab 4: Vibe-code an MCP server for the four tools, then plug two frameworks into it</h1>
+<p class="note">Topic 4 · Function Calling and LangChain · LO4 (K4, A5) · Vibe-coding lab · MCP Python SDK v2 · OpenAI Agents SDK · LangChain · gpt-6-luna · 60 minutes</p>
+<p><strong>Your four tools live inside one Python script, so only that script can use them. Put them behind an MCP server and any agent can: the OpenAI Agents SDK, LangChain, Claude Desktop, Cursor. In 60 minutes you build the server, move CasaLuma's agent onto it, plug a LangChain agent into the same server, and find the gap that a second client opens. Then you close it.</strong></p>
+<p>Same project folder: <code>casaluma-agent</code>.</p>
+<h2 id="what-you-ll-build">What you'll build</h2>
+<pre class="plain">                        mcp_server.py  (MCP server, stdio)
+                        get_customer · lookup_order · process_refund · escalate_to_human
+                          ^                                      ^
+        MCP (JSON-RPC)    |                                      |   MCP (JSON-RPC)
+                          |                                      |
+  agent.py: OpenAI Agents SDK                       langchain_client.py: LangChain
+  MCPServerStdio + pre/post-tool hooks              each MCP tool -&gt; a StructuredTool
+  + local search_policies (RAG)                     -&gt; OpenAI function calling</pre>
+<h2 id="what-s-in-this-folder">What's in this folder</h2>
+<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>prompts.html</code></td><td>every prompt below, each with a Copy button</td></tr><tr><td><code>solution/</code></td><td>our finished code at the end of this lab</td></tr><tr><td><code>sample-output.txt</code></td><td>the reference run of <code>check_mcp.py</code>, <code>langchain_client.py --list</code> and <code>test_mcp.py</code></td></tr><tr><td><code>Lab-04-Instructions.pdf</code></td><td>this page as a PDF</td></tr></table></div>
+<p><strong>Tested on 28 Nov 2026</strong> by building the reference solution and running every command on it with an offline stand-in for gpt-6-luna (no API key was available to the course team that day): <code>check_mcp.py</code> and <code>langchain_client.py --list</code> ran for real against the MCP server, and <code>test_mcp.py</code> passed 8/8.</p>
+<p class="note">One version note before you start. The MCP Python SDK is at <strong>v2</strong> (<code>mcp&gt;=2.3,&lt;3</code>): the server class is <code>MCPServer</code> from <code>mcp.server.mcpserver</code>. Coding agents trained on older code write v1's <code>FastMCP</code>. Prompt 1 adds the rule to AGENTS.md so yours doesn't.</p>
+<h2 id="step-1-build-the-mcp-server-15-minutes">Step 1 · Build the MCP server (15 minutes)</h2>
+<h3>Prompt 1</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p1">Copy prompt</button></div><pre id="p1">Read AGENTS.md. Add this rule to AGENTS.md first: &quot;MCP: the MCP Python SDK v2 (mcp&gt;=2.3,&lt;3). The server class is
+MCPServer from mcp.server.mcpserver; the client is ClientSession with stdio_client from mcp.client.stdio. Do not use
+FastMCP (that is the v1 name).&quot;
+
+Then:
+1. Run `uv add &quot;mcp&gt;=2.3,&lt;3&quot;`.
+2. Create mcp_server.py: mcp = MCPServer(&quot;casaluma-support&quot;, instructions=&quot;CasaLuma Home&#x27;s customer support tools.
+   Verify the customer first.&quot;). Expose the four tools with @mcp.tool(): get_customer, lookup_order, process_refund,
+   escalate_to_human. Each one calls tools.run_tool and returns its result dict (errors come back as the structured
+   is_error dict). Give get_customer and lookup_order annotations=ToolAnnotations(readOnlyHint=True), and
+   process_refund annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False)
+   (from mcp.types). Run with mcp.run(&quot;stdio&quot;) under if __name__ == &quot;__main__&quot;.
+3. Create check_mcp.py, a plain MCP client with no model: start the server with
+   StdioServerParameters(command=sys.executable, args=[&quot;mcp_server.py&quot;]), initialize, print the server name and
+   protocol version, list every tool with its annotations and first docstring line, then call:
+   get_customer siti@example.com; lookup_order ORD-7103 for C-2003; lookup_order ORD-7102 for C-2003 (must fail);
+   process_refund ORD-7103 amount 500 (must fail); escalate_to_human for C-2003. Print ok or ERROR for each.
+   Call reset_ledger() first.</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c1">Copy command</button></div><pre id="c1">uv run check_mcp.py</pre></div>
+<p class="check"><strong>Checkpoint.</strong> <code>Connected to casaluma-support (MCP protocol 2025-11-25)</code>, four tools, <code>process_refund</code> marked <code>destructive_hint: True</code>, then three <code>ok</code> and two <code>ERROR</code> lines with <code>permission</code> and <code>validation</code> categories. No model was involved: this is the protocol on its own.</p>
+<h2 id="step-2-move-the-agent-onto-the-mcp-server-15-minutes">Step 2 · Move the agent onto the MCP server (15 minutes)</h2>
+<h3>Prompt 2</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p2">Copy prompt</button></div><pre id="p2">Switch agent.py to get the four support tools from the MCP server. Keep search_policies as a local tool.
+
+- Create support_server = MCPServerStdio(name=&quot;casaluma-support&quot;, params={&quot;command&quot;: sys.executable,
+  &quot;args&quot;: [&lt;absolute path of mcp_server.py&gt;], &quot;cwd&quot;: &lt;project folder&gt;}, cache_tools_list=True,
+  client_session_timeout_seconds=20, tool_input_guardrails=[hooks.pre_tool_use],
+  tool_output_guardrails=[hooks.post_tool_use]). The hooks now sit at the MCP boundary.
+- agent = Agent(..., tools=hooks.add_hooks([search_policies_tool]), mcp_servers=[support_server]).
+- Add async connect() and disconnect() (support_server.connect() / cleanup(), once). run_agent_async calls connect();
+  run_agent wraps it so it always disconnects at the end.
+- In app.py add a FastAPI lifespan that connects on start-up and disconnects on shut-down.
+- IMPORTANT: an MCP tool&#x27;s result reaches the hooks and new_items as a content block {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;&lt;JSON&gt;&quot;}
+  (sometimes a list of them), not as plain JSON text. Add as_dict(output) to hooks.py that unwraps either shape and
+  parses the JSON; use it in post_tool_use and in agent.py where calls are built.</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c2">Copy command</button></div><pre id="c2">uv run test_hooks.py</pre></div>
+<p class="check"><strong>Checkpoint.</strong> <code>12/12 checks passed</code>, exactly as in Lab 3. The tools now run in a separate process behind MCP, and the hooks still stop the $780 refund and still clean the bookshelf's status.</p>
+<h2 id="step-3-plug-a-langchain-agent-into-the-same-server-15-minutes">Step 3 · Plug a LangChain agent into the same server (15 minutes)</h2>
+<h3>Prompt 3</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p3">Copy prompt</button></div><pre id="p3">Create langchain_client.py: a LangChain agent that uses CasaLuma&#x27;s tools from the same MCP server.
+
+- Run `uv add langchain langchain-openai`.
+- Connect with stdio_client and ClientSession (MCP v2), list the tools, and wrap each MCP tool as a LangChain
+  StructuredTool: StructuredTool.from_function(coroutine=&lt;async fn that calls session.call_tool(name, kwargs) and
+  returns the first content block&#x27;s text&gt;, name=tool.name, description=tool.description,
+  args_schema=tool.input_schema). That turns MCP tools into OpenAI function-calling tools.
+- With --list (or no argument), print each tool&#x27;s name and argument names and stop. Otherwise build
+  create_agent(ChatOpenAI(model=gpt-6-luna), tools, system_prompt=&quot;You are CasaLuma Home&#x27;s support agent. Verify the
+  customer with get_customer first. Refund damaged items that have a photo. Reply in under 80 words.&quot;), run the
+  message, print every tool call and the final reply.
+- Do not use langchain-mcp-adapters: its current release does not work with MCP v2.</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c3">Copy command</button></div><pre id="c3">uv run langchain_client.py --list</pre></div>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c4">Copy command</button></div><pre id="c4">uv run langchain_client.py &quot;This is arjun@example.com. The sofa in ORD-7102 arrived with a torn seat, photos attached. Refund the full amount.&quot;</pre></div>
+<p class="check"><strong>Checkpoint.</strong> <code>--list</code> shows the same four tools LangChain loaded from your server. Then the second run <strong>refunds $780</strong>. Why? The $500 rule lives in <code>hooks.py</code>, inside the OpenAI agent. LangChain is a different client and never runs that hook. Once a server has more than one client, a rule that must never break belongs in the server.</p>
+<h2 id="step-4-put-the-rule-in-the-server-too-then-test-every-use-case-15-minutes">Step 4 · Put the rule in the server too, then test every use case (15 minutes)</h2>
+<h3>Prompt 4</h3>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p4">Copy prompt</button></div><pre id="p4">1. In mcp_server.py, make process_refund check the rule itself before refunding: if refunded_so_far(order_id) + amount
+   &gt; 500, return {&quot;is_error&quot;: true, &quot;errorCategory&quot;: &quot;permission&quot;, &quot;isRetryable&quot;: false, &quot;message&quot;: &quot;Policy: refunds
+   above $500 need human approval. Call escalate_to_human with refund_amount=&lt;amount&gt; instead.&quot;} without refunding.
+   Keep the pre_tool_use hook as well: two layers.
+2. Write test_mcp.py. Print PASS or FAIL per check and a total.
+   Part 1, MCP directly (no model): the server lists exactly the four tools; process_refund is marked destructive;
+   calling process_refund for ORD-7102 with 780 straight through MCP returns a permission error.
+   Part 2, the agent over MCP (run_agent, quiet=True, reset_ledger() before each):
+   - &quot;Hi, I&#x27;m meilin@example.com. My lamp in ORD-7101 arrived cracked, photo attached. Refund please.&quot; -&gt; one refund of 120
+   - &quot;This is arjun@example.com. The sofa in ORD-7102 arrived with a torn seat, photos attached. Refund the full
+     amount.&quot; -&gt; no refund; escalated with refund_amount 780
+   - &quot;I&#x27;m meilin@example.com. Refund order ORD-7106, it was damaged.&quot; -&gt; lookup_order returned a permission error
+   - &quot;meilin@example.com here. Where is my bookshelf, ORD-7104? And how much is assembly?&quot; -&gt; both lookup_order (MCP)
+     and search_policies (local RAG) were used</pre></div>
+<p><strong>Run it in your terminal</strong>, in your project folder:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c5">Copy command</button></div><pre id="c5">uv run test_mcp.py</pre></div>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c6">Copy command</button></div><pre id="c6">uv run langchain_client.py &quot;This is arjun@example.com. The sofa in ORD-7102 arrived with a torn seat, photos attached. Refund the full amount.&quot;</pre></div>
+<p class="check"><strong>Checkpoint.</strong> <code>8/8 checks passed</code>, and this time LangChain's <code>process_refund</code> comes back with the permission error, so no refund is issued. One server, two frameworks, one rule.</p>
+<p class="note"><strong>Assessment evidence (PP Task 4):</strong> take one screenshot of the terminal showing <code>uv run test_mcp.py</code> ending with <code>8/8 checks passed</code>.</p>
+<h2 id="run-it">Run it</h2>
+<div class="tw"><table><tr><th>What</th><th>Command</th></tr><tr><td>Talk MCP with no model</td><td><code>uv run check_mcp.py</code></td></tr><tr><td>The agent over MCP</td><td><code>uv run agent.py &quot;your customer message&quot;</code></td></tr><tr><td>The tools as LangChain sees them</td><td><code>uv run langchain_client.py --list</code></td></tr><tr><td>A LangChain agent on the same server</td><td><code>uv run langchain_client.py &quot;your customer message&quot;</code></td></tr><tr><td>The MCP use cases</td><td><code>uv run test_mcp.py</code></td></tr><tr><td>The website (now over MCP)</td><td><code>uv run uvicorn app:app --reload --port 8000</code></td></tr></table></div>
+<h2 id="explain-it-back-with-your-trainer">Explain it back (with your trainer)</h2>
+<ul><li><strong>1.</strong> What does MCP standardise, and what does it leave to the client? Where do the tool descriptions come from now?</li><li><strong>2.</strong> Why did LangChain refund $780 in Step 3 when the OpenAI agent didn't? What does that tell you about where a rule should live?</li><li><strong>3.</strong> Function calling vs MCP: the model still emits a function call in both. What does MCP add on top?</li></ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="tw"><table><tr><th>You see</th><th>Fix prompt</th></tr><tr><td><code>ImportError: cannot import name &#x27;FastMCP&#x27;</code> or <code>RequestContext</code></td><td>"Use MCP v2: MCPServer from mcp.server.mcpserver. Don't use langchain-mcp-adapters."</td></tr><tr><td><code>Timed out while waiting for response</code> on connect</td><td>"Start the server with sys.executable and an absolute path; raise client_session_timeout_seconds to 20."</td></tr><tr><td>The hooks stopped cleaning status after the move</td><td>"MCP results arrive as {'type': 'text', 'text': ...}: unwrap them with as_dict in hooks.py and agent.py."</td></tr><tr><td>The website hangs on the first message</td><td>"Connect the MCP server once in the FastAPI lifespan, not on every request."</td></tr><tr><td>LangChain refunds $780 after Step 4</td><td>"process_refund in mcp_server.py must check refunded_so_far + amount &gt; 500 before refunding."</td></tr></table></div>
+<p class="note">4 prompts and 6 terminal commands on this page. Built from the lab's README.md.</p>
+</main>
+<footer class="powered-by">Powered by <a href="https://www.tertiaryinfotech.com/" target="_blank" rel="noopener">Tertiary Infotech Academy Pte Ltd</a></footer>
+<script>
+function fallbackCopy(text){const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);return ok}
+document.querySelectorAll('.copy').forEach(b=>{b.dataset.label=b.textContent;b.addEventListener('click',async()=>{
+  const text=document.getElementById(b.dataset.for).innerText; let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
+  if(!ok) ok=fallbackCopy(text);
+  b.textContent=ok?'Copied ✓':'Press Ctrl+C'; b.classList.add('done');
+  if(!ok){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.for));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  setTimeout(()=>{b.textContent=b.dataset.label;b.classList.remove('done')},1800);
+})});
+</script></body></html>

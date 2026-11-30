@@ -1,0 +1,4 @@
+Live run of solution/ on gpt-6-luna. Replies are worded differently on every run.
+----------------------------------------------------------------------------------------------------
+
+(The live run is pending: the reference solution has not been run on gpt-6-luna yet.)

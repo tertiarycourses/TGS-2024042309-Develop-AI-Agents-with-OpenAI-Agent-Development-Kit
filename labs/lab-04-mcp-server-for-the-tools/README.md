@@ -1,6 +1,6 @@
-# Lab 4: Vibe-code an MCP server for the four tools, then plug two frameworks into it
+# Lab 4D: Vibe-code an MCP server for the four tools, then plug two frameworks into it
 
-> Topic 4 · Function Calling and LangChain · LO4 (K4, A5) · Vibe-coding lab · MCP Python SDK v2 · OpenAI Agents SDK · LangChain · gpt-6-luna · 60 minutes
+> Topic 4 · MCP · Main lab of Topic 4, after Labs 4A to 4C (the folder and the earlier PP paper call it Lab 4) · LO4 (K4, A5) · Vibe-coding lab · MCP Python SDK v2 · OpenAI Agents SDK · LangChain · gpt-6-luna · 60 minutes
 
 **Your four tools live inside one Python script, so only that script can use them. Put them behind an MCP server and any agent can: the OpenAI Agents SDK, LangChain, Codex. In 60 minutes you build the server, move CasaLuma's agent onto it, plug a LangChain agent into the same server, and find the gap that a second client opens. Then you close it.**
 
@@ -187,3 +187,7 @@ uv run langchain_client.py "This is arjun@example.com. The sofa in ORD-7102 arri
 | The hooks stopped cleaning status after the move | "MCP results arrive as {'type': 'text', 'text': ...}: unwrap them with as_dict in hooks.py and agent.py." |
 | The website hangs on the first message | "Connect the MCP server once in the FastAPI lifespan, not on every request." |
 | LangChain refunds $780 after Step 4 | "process_refund in mcp_server.py must check refunded_so_far + amount > 500 before refunding." |
+
+## Your turn (practice for PP Task 4)
+
+Vibe-code your own MCP server with Codex: serve two or more tools from your own agent (or tools for a business you know) over MCP, then connect an agent to it, or add it to Codex itself as an MCP server. Take **one screenshot** showing the client listing your server's tools and the model calling one. Paste it into PP Task 4 and explain, in two or three sentences, whether MCP is worth it for this product, and why.

@@ -260,3 +260,7 @@ uv run test_agent.py
 | `MaxTurnsExceeded` | "Print every turn and show me why the agent keeps calling tools; tighten the tool docstrings." |
 | The website shows no products | "Check that /api/products reads backend.json and that app.js fetches it." |
 | The model invents an order | "Tools must read backend.json only. Check AGENTS.md." |
+
+## Your turn (practice for PP Task 1)
+
+Vibe-code your own customer resolution agent with Codex, for a business you know (a clinic, a gym, a tuition centre, your own company). Give it at least three tools of your own (for example look up a booking, change it, escalate to a person), your own sample data and one business rule it must not break. Run it on one realistic customer message and take **one screenshot** of the terminal or chat showing the tool calls and the final reply. Paste it into PP Task 1 and explain, in two or three sentences, how the agentic loop decided when to stop.

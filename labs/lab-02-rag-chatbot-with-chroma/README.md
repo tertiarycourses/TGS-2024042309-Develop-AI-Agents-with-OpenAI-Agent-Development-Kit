@@ -176,3 +176,7 @@ Do not change the test. Then run it again.
 | Scores near 0 for every query | "Check that ingest.py and search_policies use the same embedding model." |
 | The chatbot answers without calling search_policies | "Strengthen rule 6 and the tool docstring: every policy question must call search_policies." |
 | The answer has no citation | "Rule 6 says cite each fact as [source#section]; return source and section in the tool result." |
+
+## Your turn (practice for PP Task 2)
+
+Vibe-code your own RAG chatbot with Codex over documents you choose: your company's FAQ, a product manual, a set of course brochures or 20 invoices. Pick a chunking strategy that suits them. Ask it one question that needs a fact from your documents and one the documents do not cover. Take **one screenshot** showing an answer with its citation. Paste it into PP Task 2 and explain, in two or three sentences, how your chunking and retrieval choices affect the answer.

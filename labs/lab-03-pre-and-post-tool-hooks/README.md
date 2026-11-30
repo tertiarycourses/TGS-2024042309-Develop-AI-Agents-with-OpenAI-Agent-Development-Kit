@@ -1,6 +1,6 @@
-# Lab 3: Vibe-code a pre-tool hook that stops the $780 refund, and a post-tool hook that cleans the data
+# Lab 3C: Vibe-code a pre-tool hook that stops the $780 refund, and a post-tool hook that cleans the data
 
-> Topic 3 · Evaluating LLM Tasks · LO3 (K3, K5, A3, A4) · Vibe-coding lab · OpenAI Agents SDK tool guardrails · gpt-6-luna · 60 minutes
+> Topic 3 · Hooks · Main lab of Topic 3, after Labs 3A and 3B (the folder and the earlier PP paper call it Lab 3) · LO3 (K3, K5, A3, A4) · Vibe-coding lab · OpenAI Agents SDK tool guardrails · gpt-6-luna · 60 minutes
 
 **In Lab 1 Arjun got $780 back and nobody approved it. You could add "refunds above $500 need a person" to the prompt, and the model would follow it most of the time. Most of the time is not a refund policy. In 60 minutes you put the rule in code that runs before every tool call, clean the raw order data before the model reads it, and prove both with test cases, including a customer who tries to talk the agent round.**
 
@@ -220,3 +220,7 @@ uv run eval_tasks.py
 | The model retries process_refund after the deny | "The deny message says Do not retry. Make sure the model receives the full reason text." |
 | The reply still says status 2 | "post_tool_use must return reject_content with the cleaned JSON, and add_hooks must attach it." |
 | audit.log is empty | "Append one JSON line per decision in both hooks, in the project folder." |
+
+## Your turn (practice for PP Task 3)
+
+Vibe-code hooks for your own agent from Lab 1F's "Your turn" (or for CasaLuma if you have none): one pre-hook that blocks a risky action or a prompt injection before it runs, and one post-hook that removes personal data or cleans a tool result. Trigger both. Take **one screenshot** showing a blocked call and a cleaned result. Paste it into PP Task 3 and explain, in two or three sentences, which strength or limitation of the LLM each hook covers.

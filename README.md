@@ -1,6 +1,6 @@
 # Develop AI Agents with OpenAI Agent Development Kit
 
-Build one customer support agent on the OpenAI Agents SDK, then make it better five ways: put it on a shop website, ground it in company policies with RAG, enforce the refund rule with hooks, serve its tools over MCP, and fine-tune a policy model.
+Start with one prompt to gpt-6-luna and finish with a team of agents that researches any topic and writes a Word report. Five topics, each in the same rhythm: watch a simulation, build the idea in small labs, watch the realistic demo, then vibe-code your own with Codex.
 
 | Course detail | Information |
 |---|---|
@@ -8,7 +8,7 @@ Build one customer support agent on the OpenAI Agents SDK, then make it better f
 | Programme | WSQ |
 | Duration | 2 days / 16 hours (14 hours of training, 2 hours of assessment) |
 | Courseware release | Trainer slides v8.0, Lesson Plan v8.0, Learner Guide v8.0 (28 Nov 2026); lab site updated 1 Dec 2026 |
-| Lab prompt pages | [Labs grouped by topic: 1A to 1F, 2A to 2E, then 3 to 5, with copy-ready prompts](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/) |
+| Lab prompt pages | [All 23 labs grouped by topic, with copy-ready prompts](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/) |
 | Simulations | [Animated walk-through of Labs 1A to 1F: one prompt, chat, tools, the agentic loop (curl, Python, Agents SDK)](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html) |
 | RAG simulations | [Step RAG through Labs 2A to 2D with no code: vector store, RAG as a tool, chunking, re-ranking](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/rag.html) |
 | Registration | [View course details and register](https://www.tertiarycourses.com.sg/wsq-develop-ai-agents-with-openai-agent-development-kit.html) |
@@ -20,9 +20,15 @@ Build one customer support agent on the OpenAI Agents SDK, then make it better f
 
 ## About the course
 
-A two-day WSQ course for people who want to build AI agents, not just chat with them. You work on one fictional shop, **CasaLuma Home**, and one agent, **Luma**, from the first prompt to a fine-tuned model. Every lab is vibe-coded: you paste a prompt into your AI coding tool (Claude Code, Codex, Cursor, Antigravity or similar), read the code it writes, run it, and check it against the lab's checkpoint.
+A two-day WSQ course for people who want to build AI agents, not just chat with them. Every topic runs the same way:
 
-The course title keeps "Agent Development Kit"; the code uses OpenAI's current **Agents SDK for Python** (`pip install openai-agents`). The agents run on **gpt-6-luna**, OpenAI's efficient GPT-6 model (US$0.10 per million input tokens and US$0.50 per million output tokens on 28 Nov 2026), so a whole lab costs a few cents.
+1. **Simulation, no code.** Step the idea through an animation first.
+2. **Small labs, plain code.** Each one adds one idea, in 15 to 40 lines you can read top to bottom.
+3. **Demo of the PP task.** The realistic version, vibe-coded: a customer resolution agent, a RAG chatbot, hooks, an MCP server, a multi-agent research team.
+4. **Your turn.** Vibe-code your own system with Codex and paste a screenshot into the Practical Performance (PP) assessment.
+5. **Quiz.** Five scenario questions in the LMS.
+
+Every lab uses **Codex**: in the ChatGPT desktop app or the Codex extension in VS Code. You paste a prompt, read the code Codex writes, run it, and check it against the lab's checkpoint. The code uses OpenAI's **Agents SDK for Python** (`pip install openai-agents`) and runs on **gpt-6-luna**.
 
 ## Learning outcomes
 
@@ -34,57 +40,38 @@ By the end of the course you will be able to:
 - **LO4** Assess LLM application feasibility in product development using function calling and LangChain.
 - **LO5** Evaluate and fine-tune LLM models for application improvement.
 
-## Topics covered
+## Topics and labs
 
-| Topic | Title | LO | Lab |
+| Topic | Small labs (plain code) | Demo of the PP task (vibe-coded) | LO |
 |---|---|---|---|
-| 1 | Fundamentals of Large Language Models (LLM) | LO1 | Lab 1 |
-| 2 | Word Embedding and Vector Databases | LO2 | Lab 2 |
-| 3 | Evaluating LLM Tasks | LO3 | Lab 3 |
-| 4 | Introduction to Function Calling and LangChain | LO4 | Lab 4 |
-| 5 | Fine-Tuning LLM Models | LO5 | Lab 5 |
+| 1 · OpenAI LLM and Agentic Loop | [1A](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01a.html) first prompt · [1B](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01b.html) terminal chatbot · [1C](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01c.html) Firecrawl search tool · [1D](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01d.html) Wikipedia tool · [1E](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01e.html) the agentic loop | [1F](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01.html) customer resolution agent on a shop website | LO1 |
+| 2 · RAG | [2A](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02a.html) vector store · [2B](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02b.html) RAG as a tool · [2C](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02c.html) chunking · [2D](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02d.html) re-ranking | [2E](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02.html) RAG chatbot over company policies | LO2 |
+| 3 · Hooks | [3A](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03a.html) pre-hook vs prompt injection · [3B](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03b.html) post-hook vs a PDPA data leak | [3C](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03.html) hooks on the customer resolution agent | LO3 |
+| 4 · MCP | [4A](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04a.html) a third-party MCP server · [4B](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04b.html) your own MCP server and client · [4C](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04c.html) an agent over MCP | [4D](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04.html) MCP server for the four support tools | LO4 |
+| 5 · Multi-Agent System | [5A](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-05a.html) one specialist · [5B](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-05b.html) a research team · [5C](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-05c.html) traceability | [5D](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-05.html) research team that writes a Word report | LO5 |
 
-## Labs: vibe-code one agent in five steps
+Simulations: [Topic 1, the agentic loop](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html) · [Topic 2, RAG](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/rag.html).
 
-All five labs happen in one project folder, `casaluma-agent`. Each starts where the last one ended. Open the [prompt pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/): every prompt and every terminal command has its own Copy button.
+Every lab folder holds `README.md` (the instructions), `Lab-…-Instructions.pdf`, `prompts.html` (the prompts with Copy buttons), `solution/` (the reference code) and `sample-output.txt` (a reference run).
 
-| Lab | Prompt page | What you build | Folder |
-|---|---|---|---|
-| 1 | [Lab 1 prompts](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01.html) | A customer resolution agent with four tools and the agentic loop, on a shop website with a chatbot, plus test cases | [lab-01](labs/lab-01-customer-resolution-agent-and-chatbot/) |
-| 2 | [Lab 2 prompts](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02.html) | A Chroma vector database of seven company policies; the same chatbot answers policy questions with RAG and citations | [lab-02](labs/lab-02-rag-chatbot-with-chroma/) |
-| 3 | [Lab 3 prompts](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03.html) | A pre-tool hook that sends refunds above $500 to a person, a post-tool hook that cleans raw data, and attack test cases | [lab-03](labs/lab-03-pre-and-post-tool-hooks/) |
-| 4 | [Lab 4 prompts](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04.html) | An MCP server for the four tools, used by the OpenAI agent and a LangChain agent, tested on different use cases | [lab-04](labs/lab-04-mcp-server-for-the-tools/) |
-| 5 | [Lab 5 prompts](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-05.html) | Training data for fine-tuning, a fine-tuned policy model, a second chatbot without RAG, and a base vs fine-tuned vs RAG evaluation | [lab-05](labs/lab-05-fine-tune-the-policy-model/) |
+### Before you start
 
-Every lab folder holds:
-
-- `Lab-NN-Instructions.pdf`: the lab instructions as a PDF;
-- `README.md`: the same instructions on GitHub;
-- `prompts.html`: the prompt page, offline;
-- `solution/`: the reference code at the end of the lab;
-- `sample-output.txt`: a reference run;
-- `starter/`: the data files the first prompt downloads (Labs 1, 2 and 5).
-
-![The lab prompt pages: one card per lab, with links to the prompts, the folder, the PDF and the solution](screenshot-prompts.png)
-
-### Before Lab 1
-
-1. Open your AI coding tool in a new, empty folder called `casaluma-agent`.
-2. Have an OpenAI API key ready. Lab 1's first prompt creates `.env`; open it in your editor and paste the key there yourself, never into the AI chat.
+1. Install Codex: the ChatGPT desktop app (choose **Codex**) or the Codex extension in VS Code.
+2. Have an OpenAI API key and a Firecrawl API key ready. Each lab's first prompt creates `.env`; open it in your editor and paste the keys there yourself, never into the AI chat.
 3. Paste the prompts one at a time. Under each prompt, a dark **Terminal** card holds the command that runs the code.
 
 ### A note on models
 
-- **gpt-6-luna** runs every agent. If your API project has no access yet, set `OPENAI_MODEL=gpt-6.1-terra` in `.env`.
-- **Fine-tuning (Lab 5)** uses `gpt-4.1-mini-2025-04-14`, because OpenAI does not offer fine-tuning on any GPT-6 model. OpenAI lists gpt-4.1-mini's shutdown as 14 January 2027; the base model is one setting, `FT_BASE_MODEL`.
-- **MCP (Lab 4)** uses the MCP Python SDK v2 (`MCPServer`). The labs bridge MCP tools into LangChain directly, because `langchain-mcp-adapters` 0.3.1 does not work with MCP v2.
+- **gpt-6-luna** runs every agent and every small lab. It does not accept `temperature` or `top_p`.
+- **MCP (Topic 4)** uses the MCP Python SDK v2 (`MCPServer`).
+- **Topic 5** covers how fine-tuned models are evaluated in its concept slides; its labs build a multi-agent system.
 
 ## In this repository
 
 - [Trainer slides, PowerPoint](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.pptx) and [PDF](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.pdf)
 - [Lesson Plan, Word](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.docx) and [PDF](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.pdf)
 - [Learner Guide, Word](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.docx), [PDF](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.pdf) and [Markdown](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.md)
-- [`labs/`](labs/): one folder per lab (Topic 1: 1A to 1F; Topic 2: 2A to 2E)
+- [`labs/`](labs/): one folder per lab, 23 in all
 - [`docs/`](docs/): the source of the [lab prompt pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/) (GitHub Pages)
 
 Your API key stays on your machine: the labs read it from a `.env` file that is git-ignored.

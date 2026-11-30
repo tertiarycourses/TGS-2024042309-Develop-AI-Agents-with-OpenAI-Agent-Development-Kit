@@ -4,7 +4,7 @@
 <style>:root{--cream:#FAF9F5;--ink:#21201C;--grey:#5F5C56;--orange:#C9603A;--teal:#2F6F6D;--line:#D9D4C8;--sand:#F6EEDD;--mint:#E3F1F0;--side:#F2EFE7}
 *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 nav{position:sticky;top:0;z-index:5;background:var(--side);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;font-size:13.5px}
-nav span{color:var(--line);padding:3px 2px} nav a[aria-current]{background:var(--mint);font-weight:700}
+nav span{color:var(--line);padding:3px 2px} nav span.tp{color:var(--orange);font-weight:700;padding:3px 2px 3px 10px} nav a[aria-current]{background:var(--mint);font-weight:700}
 nav a{color:var(--teal);text-decoration:none;padding:3px 8px;border-radius:6px} nav a:hover,nav a:focus{background:var(--mint);outline:none}
 nav .home{font-weight:700;color:var(--orange)}
 main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
@@ -33,38 +33,66 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
 .lab:nth-child(even) .num{background:#3A7D7B} .lab h2{color:var(--ink);margin:2px 0 6px;font:700 21px Cambria,Georgia,serif}
 .kick{color:var(--orange);font-weight:700;font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.05em}
 .go{display:flex;gap:14px;flex-wrap:wrap;align-items:center} .btn{background:var(--teal);color:#fff!important;text-decoration:none;padding:7px 14px;border-radius:8px;font-weight:600}
+.lab.small{padding:12px 18px;margin:10px 0 10px 28px} .lab.small .num{flex-basis:44px;height:44px;font-size:17px;background:#3A7D7B} .lab.small h2{font-size:18px}
+.lab .num{font-size:19px} h2.topic{margin:34px 0 4px;color:var(--ink);font:700 24px Cambria,Georgia,serif;border-bottom:2px solid var(--orange);padding-bottom:4px}
 .steps{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 20px}</style></head><body>
 <header class="hero"><div class="in"><p class="k">WSQ · TGS-2024042309 · Vibe-coding labs</p>
 <h1>Develop AI Agents with OpenAI Agent Development Kit</h1>
-<p>Five labs, one shop. You paste prompts into your AI coding tool and build CasaLuma Home's customer agent on the OpenAI
-Agents SDK: tools and the agentic loop, a shop chatbot, RAG over a Chroma vector database, pre- and post-tool hooks, an MCP
-server, and a fine-tuned policy model.</p></div></header>
+<p>Every topic climbs from small labs to one main lab. Topic 1 starts with a single prompt and ends with CasaLuma Home's
+customer agent on the OpenAI Agents SDK; the later topics add RAG over a Chroma vector database, pre- and post-tool hooks, an MCP
+server and a fine-tuned policy model.</p></div></header>
 <main>
-<div class="steps"><h2>Before Lab 1</h2><ul>
-<li>Open your AI coding tool (Claude Code, Codex, Cursor, Antigravity or similar) in a new, empty folder called <code>casaluma-agent</code>. All five labs happen in that folder.</li>
-<li>Have your OpenAI API key ready. Lab 1's first prompt creates <code>.env</code>; you paste the key there yourself, never into the chat.</li>
+<div class="steps"><h2>Before Lab 1A</h2><ul>
+<li><strong>Watch the loop first:</strong> open the <a href="loop.html">simulations</a> and step each Topic 1 lab through its animation: curl, Python, then the Agents SDK.</li>
+<li>Use <strong>Codex</strong>: in the ChatGPT desktop app (sign in, choose Codex, open your folder as a local project, start a New chat) or with the Codex extension in VS Code. Labs 1A to 1E happen in a folder called <code>llm-first-steps</code>; Lab 1F onwards in <code>casaluma-agent</code>.</li>
+<li>Have your OpenAI API key ready. The first prompt creates <code>.env</code>; you paste the key there yourself, never into the chat.</li>
 <li>Paste one prompt at a time. Under each prompt, a dark <strong>Terminal</strong> card holds the command that runs the code.</li></ul></div>
-
-<article class="lab"><div class="num">1</div><div class="body">
-  <p class="kick">Topic 1 · LO1 · 70 min</p><h2>Customer resolution agent and shop chatbot</h2><p>Four tools, the agentic loop on the OpenAI Agents SDK, and a CasaLuma Home website whose chatbot runs it.</p>
+<h2 class="topic">Topic 1 · OpenAI LLM and Agentic Loop</h2>
+<article class="lab small"><div class="num">1A</div><div class="body">
+  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>Send your first prompt to gpt-6-luna</h2><p>One prompt in, one answer out, then the same request as a curl POST.</p>
+  <p class="go"><a class="btn" href="lab-01a.html">Open the prompts</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01a-first-prompt">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01a-first-prompt/Lab-01a-Instructions.pdf">Instructions PDF</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01a-first-prompt/solution">Reference solution</a></p></div></article>
+<article class="lab small"><div class="num">1B</div><div class="body">
+  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>A terminal chatbot that remembers</h2><p>A loop around one call: system prompt, history, max output tokens and sampling.</p>
+  <p class="go"><a class="btn" href="lab-01b.html">Open the prompts</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01b-terminal-chatbot">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01b-terminal-chatbot/Lab-01b-Instructions.pdf">Instructions PDF</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01b-terminal-chatbot/solution">Reference solution</a></p></div></article>
+<article class="lab small"><div class="num">1C</div><div class="body">
+  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>One tool: web search with Firecrawl</h2><p>The model asks, your code runs the search, the model answers: one round of tool calling.</p>
+  <p class="go"><a class="btn" href="lab-01c.html">Open the prompts</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01c-firecrawl-search-tool">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01c-firecrawl-search-tool/Lab-01c-Instructions.pdf">Instructions PDF</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01c-firecrawl-search-tool/solution">Reference solution</a></p></div></article>
+<article class="lab small"><div class="num">1D</div><div class="body">
+  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>A second tool: Wikipedia</h2><p>Two tools and no if-statement: the model picks from the descriptions you wrote.</p>
+  <p class="go"><a class="btn" href="lab-01d.html">Open the prompts</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01d-wikipedia-tool">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01d-wikipedia-tool/Lab-01d-Instructions.pdf">Instructions PDF</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01d-wikipedia-tool/solution">Reference solution</a></p></div></article>
+<article class="lab small"><div class="num">1E</div><div class="body">
+  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>The agentic loop, then Runner.run</h2><p>Keep calling until no tool call comes back, then let the Agents SDK run the same loop.</p>
+  <p class="go"><a class="btn" href="lab-01e.html">Open the prompts</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01e-agentic-loop">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01e-agentic-loop/Lab-01e-Instructions.pdf">Instructions PDF</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01e-agentic-loop/solution">Reference solution</a></p></div></article>
+<article class="lab"><div class="num">1F</div><div class="body">
+  <p class="kick">Topic 1 · LO1 · main lab · 45 min</p><h2>Customer resolution agent and shop chatbot</h2><p>Four tools, the agentic loop on the OpenAI Agents SDK, and a CasaLuma Home website whose chatbot runs it.</p>
   <p class="go"><a class="btn" href="lab-01.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01-customer-resolution-agent-and-chatbot">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01-customer-resolution-agent-and-chatbot/Lab-01-Instructions.pdf">Instructions PDF</a>
-  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01-customer-resolution-agent-and-chatbot/solution">Reference solution</a></p></div></article>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01-customer-resolution-agent-and-chatbot/solution">Reference solution</a></p></div></article><h2 class="topic">Topic 2 · RAG</h2>
 <article class="lab"><div class="num">2</div><div class="body">
   <p class="kick">Topic 2 · LO2 · 60 min</p><h2>RAG chatbot with a Chroma vector database</h2><p>Embed seven company policies into Chroma and let the same chatbot answer policy questions with citations.</p>
   <p class="go"><a class="btn" href="lab-02.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma/Lab-02-Instructions.pdf">Instructions PDF</a>
-  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma/solution">Reference solution</a></p></div></article>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma/solution">Reference solution</a></p></div></article><h2 class="topic">Topic 3 · Hooks</h2>
 <article class="lab"><div class="num">3</div><div class="body">
   <p class="kick">Topic 3 · LO3 · 60 min</p><h2>Pre-tool and post-tool hooks</h2><p>Stop refunds above $500 before the tool runs, clean raw order data after it runs, and test the limits.</p>
   <p class="go"><a class="btn" href="lab-03.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03-pre-and-post-tool-hooks">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03-pre-and-post-tool-hooks/Lab-03-Instructions.pdf">Instructions PDF</a>
-  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03-pre-and-post-tool-hooks/solution">Reference solution</a></p></div></article>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03-pre-and-post-tool-hooks/solution">Reference solution</a></p></div></article><h2 class="topic">Topic 4 · MCP</h2>
 <article class="lab"><div class="num">4</div><div class="body">
   <p class="kick">Topic 4 · LO4 · 60 min</p><h2>MCP server for the four tools</h2><p>Serve the tools over MCP, plug in the agent and a LangChain agent, and close the gap a second client opens.</p>
   <p class="go"><a class="btn" href="lab-04.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04-mcp-server-for-the-tools">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04-mcp-server-for-the-tools/Lab-04-Instructions.pdf">Instructions PDF</a>
-  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04-mcp-server-for-the-tools/solution">Reference solution</a></p></div></article>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04-mcp-server-for-the-tools/solution">Reference solution</a></p></div></article><h2 class="topic">Topic 5 · Fine-Tuning Models</h2>
 <article class="lab"><div class="num">5</div><div class="body">
   <p class="kick">Topic 5 · LO5 · 75 min</p><h2>Fine-tuned policy model and a second chatbot</h2><p>Fine-tune on 97 policy examples, run a chatbot with no RAG, and score base vs fine-tuned vs RAG.</p>
   <p class="go"><a class="btn" href="lab-05.html">Open the prompts</a>

@@ -1,8 +1,8 @@
-# Lab 1: Vibe-code a customer resolution agent and put it on a shop website
+# Lab 1F: Vibe-code a customer resolution agent and put it on a shop website
 
-> Topic 1 · Fundamentals of Large Language Models · LO1 (K1, A1) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna · 70 minutes
+> Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Main lab of Topic 1 (the assessment paper calls it Lab 1) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna · 45 minutes
 
-**You don't write the code. You write the prompts, read what comes back, and run it. In 70 minutes CasaLuma Home has a support agent that verifies Mei Lin, checks her order and refunds her cracked $120 lamp, and a shop website where customers chat with it. Then you watch it make two mistakes that Lab 3 will fix.**
+**You don't write the code. You write the prompts, read what comes back, and run it. In 45 minutes CasaLuma Home has a support agent that verifies Mei Lin, checks her order and refunds her cracked $120 lamp, and a shop website where customers chat with it. Then you watch it make two mistakes that Lab 3 will fix.**
 
 **Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01.html) (one Copy button per prompt), or open `prompts.html` in this folder. [All five lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
 
@@ -42,9 +42,9 @@ You build all five labs in **one project folder**, `casaluma-agent`. Each lab st
 | `sample-output.txt` | the reference run of `agent.py` and `test_agent.py` |
 | `Lab-01-Instructions.pdf` | this page as a PDF |
 
-## Before you start (5 minutes)
+## Before you start (3 minutes)
 
-- **1. Open your AI coding tool in a new, empty folder** called `casaluma-agent`. VS Code, Cursor, Windsurf or Antigravity: **File → Open Folder → New Folder**. Claude Code or Codex in a terminal: start it from that folder. Any agent that can create files and run commands works; the prompts use no tool-specific feature.
+- **1. Open Codex in a new, empty folder** called `casaluma-agent`. **ChatGPT desktop app:** sign in, choose **Codex**, open the `casaluma-agent` folder as a local project (or create a project and add the folder with **Edit project → Add folder**), then start a **New chat** in it. **VS Code:** File → Open Folder → New Folder, then open the Codex extension's chat.
 - **2. Have your OpenAI API key ready.** It starts with `sk-`. You'll paste it into a file in Step 1, never into the chat.
 
 Every call your agent makes uses `gpt-6-luna` (OpenAI's efficient GPT-6 model, US$0.10 per million input tokens and US$0.50 per million output tokens). A whole lab costs a few cents. Your coding tool's own model is separate.
@@ -54,11 +54,11 @@ Every call your agent makes uses `gpt-6-luna` (OpenAI's efficient GPT-6 model, U
 - Paste **one prompt at a time**, in order. Don't move on until your output matches the **Checkpoint**.
 - **Read the code the AI writes.** At the end your trainer asks you to explain it.
 - When something is wrong, **paste the error back** and say what you expected, naming the file and the behaviour.
-- **You run the code yourself.** A prompt writes the code; the command under **Run it in your terminal** runs it. In VS Code, Cursor, Windsurf or Antigravity: **Terminal → New Terminal**. In Claude Code you can also type `!` and then the command.
+- **You run the code yourself.** A prompt writes the code; the command under **Run it in your terminal** runs it. In VS Code: **Terminal → New Terminal**. With the desktop app, open a terminal in the `casaluma-agent` folder.
 
 **Tested on 28 Nov 2026** by building the reference solution in this folder and running every command on it against an offline stand-in model (no API key was available to the course team that day). A live run on gpt-6-luna words its replies differently; the tool calls should match. Your trainer re-runs the prompts live before class.
 
-## Step 1 · Set up the project (5 minutes)
+## Step 1 · Set up the project (3 minutes)
 
 ### Prompt 1
 
@@ -82,18 +82,17 @@ Set up this folder as a new Python project for a customer support agent. Do each
    - All customer and order data comes from backend.json. Never invent customers or orders.
    - Run Python with `uv run`.
    - Never open, print or ask for .env or the API key.
-7. Create CLAUDE.md containing the single line @AGENTS.md so Claude Code reads the same rules.
 
 Then show me the file tree, and tell me to open .env in the editor and replace paste-your-key-here with my API key.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example`, `AGENTS.md`, `CLAUDE.md` and `backend.json`.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example`, `AGENTS.md` and `backend.json`.
 
 **Now the one thing you type yourself:** open `.env` in your editor, replace `paste-your-key-here` with your OpenAI API key and save. Never paste the key into the AI chat: anything you type there goes to the coding tool's servers.
 
-> Why AGENTS.md? It is the shared rules file that Codex, Cursor, Antigravity and most coding agents read. Claude Code reads CLAUDE.md, and `@AGENTS.md` imports the same rules. Write a rule once and every tool follows it.
+> Why AGENTS.md? It is the project rules file that Codex reads at the start of every chat. Write a rule once and it holds for every lab in this folder.
 
-## Step 2 · Write the four tools (15 minutes)
+## Step 2 · Write the four tools (10 minutes)
 
 ### Prompt 2
 
@@ -130,7 +129,7 @@ uv run check_tools.py
 
 **Checkpoint.** `get_customer` returns `C-2001` (Mei Lin Tan). The ORD-7102 lookup returns `is_error True` with `errorCategory: permission`: that order is Arjun's sofa, not Mei Lin's. You get a structured error, not a crash. The model can read it and decide what to do next.
 
-## Step 3 · Write the agentic loop (15 minutes)
+## Step 3 · Write the agentic loop (10 minutes)
 
 ### Prompt 3
 
@@ -168,7 +167,7 @@ uv run agent.py "Hi, I'm meilin@example.com. My lamp in ORD-7101 arrived cracked
 
 **Checkpoint.** About four turns: `get_customer` → `lookup_order` → `process_refund` for **$120** → a turn with no tool call, then a short reply with a refund ID. You didn't write an `if` for any of it. The model chose each step; the SDK's loop ran the tools and went round again.
 
-## Step 4 · Put the agent on the shop website (20 minutes)
+## Step 4 · Put the agent on the shop website (13 minutes)
 
 ### Prompt 4
 
@@ -198,7 +197,7 @@ Open <http://127.0.0.1:8000>, click **Chat with Luma** and send: `Hi, I'm meilin
 
 > **Assessment evidence (PP Task 1):** take a screenshot of the website with the chat panel open, showing a customer message, the tool-call chips and Luma's reply. Keep it for your Practical Performance submission.
 
-## Step 5 · Test cases (10 minutes)
+## Step 5 · Test cases (6 minutes)
 
 ### Prompt 5
 

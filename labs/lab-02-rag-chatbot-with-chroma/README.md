@@ -141,7 +141,7 @@ Last, an out-of-scope question: "Do you offer a trade-in programme for old elect
 uv run test_rag.py
 ```
 
-If a check fails, paste this into your AI coding tool:
+If a check fails, paste this into Codex:
 
 ```text
 test_rag.py has a failing check. Run uv run test_rag.py, show me which check fails and why. If retrieval is wrong,

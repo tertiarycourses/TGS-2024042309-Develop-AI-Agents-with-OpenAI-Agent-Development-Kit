@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1A prompts · Develop AI Agents with OpenAI Agent Development Kit</title>
+<style>:root{--cream:#FAF9F5;--ink:#21201C;--grey:#5F5C56;--orange:#C9603A;--teal:#2F6F6D;--line:#D9D4C8;--sand:#F6EEDD;--mint:#E3F1F0;--side:#F2EFE7}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--side);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;font-size:13.5px}
+nav span{color:var(--line);padding:3px 2px} nav span.tp{color:var(--orange);font-weight:700;padding:3px 2px 3px 10px} nav a[aria-current]{background:var(--mint);font-weight:700}
+nav a{color:var(--teal);text-decoration:none;padding:3px 8px;border-radius:6px} nav a:hover,nav a:focus{background:var(--mint);outline:none}
+nav .home{font-weight:700;color:var(--orange)}
+main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
+h1{font:700 30px/1.2 Cambria,Georgia,serif;margin:10px 0 6px} h2{color:var(--orange);margin:38px 0 8px;font-size:22px;scroll-margin-top:56px} h3{margin:22px 0 6px;font-size:17px}
+a{color:var(--teal)} code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--sand);padding:1px 5px;border-radius:4px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0} .links a{border:1px solid var(--teal);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px}
+.note{color:var(--grey);border-left:3px solid var(--line);padding-left:12px} .check{background:var(--mint);border-radius:8px;padding:10px 14px}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14.5px} th{text-align:left;border-bottom:2px solid var(--orange)} th,td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px}
+pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-space:pre;overflow-x:auto}
+.prompt{border:1px solid var(--teal);border-radius:10px;background:#fff;margin:10px 0 14px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--mint);padding:6px 10px;font-size:13px;color:var(--grey)}
+.copy{font:600 13.5px system-ui,sans-serif;background:var(--teal);color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
+.cmd{border-color:var(--ink)} .cmd .bar{background:#2B2A26;color:#E8E4DA} .cmd pre{background:#21201C;color:#F4F1EA}
+.cmd .copy{background:var(--orange)} .cmd .copy:hover{background:#a94f2f}
+.powered-by{text-align:center;color:var(--grey);font-size:13px;padding:18px 16px 28px;border-top:1px solid var(--line)}
+.copy:hover{background:#24585a} .copy:focus-visible{outline:3px solid var(--orange);outline-offset:2px} .copy.done{background:var(--orange)}
+@media print{nav,.copy,.links,.powered-by{display:none} body{background:#fff;font-size:12.5px} main{max-width:none;padding:0}
+ h2{break-after:avoid;margin-top:22px} .prompt,.check,table,pre.plain{break-inside:avoid} pre{font-size:10.5px}
+ pre.plain{white-space:pre-wrap;font-size:9.5px} .cmd pre{background:#F4F1EA;color:#21201C} .cmd .bar{background:#E8E4DA;color:#21201C} @page{size:A4;margin:14mm 13mm}}</style></head><body>
+<nav aria-label="Lab sections"><a class="home" href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/">All labs</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html">Simulations</a><span class="tp">T1</span><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01a.html" aria-current=page>1A</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01b.html">1B</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01c.html">1C</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01d.html">1D</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01e.html">1E</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01.html">1F</a><span class="tp">T2</span><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02.html">2</a><span class="tp">T3</span><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03.html">3</a><span class="tp">T4</span><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04.html">4</a><span class="tp">T5</span><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-05.html">5</a><span>|</span><a href="#before-you-start">Before you start</a><a href="#step-1-set-up-the-project">Step 1</a><a href="#step-2-write-hello-py">Step 2</a><a href="#step-3-send-the-same-request-with-curl">Step 3</a></nav>
+<main>
+<div class="links"><a href="Lab-01a-Instructions.pdf">Instructions PDF</a><a href="solution/">Reference solution</a><a href="sample-output.txt">Sample output</a></div>
+<h1>Lab 1A: Send your first prompt to gpt-6-luna</h1>
+<p class="note">Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Warm-up lab A of 5 before the main Lab 1F · gpt-6-luna · 7 minutes</p>
+<p><strong>One prompt in, one answer out. The smallest program that talks to a large language model.</strong></p>
+<h2 id="the-idea">The idea</h2>
+<p>A large language model does one thing: it reads text and writes the text most likely to follow. Your program sends a <strong>prompt</strong> in an HTTP POST request and gets a <strong>response</strong> back. Nothing else is happening yet: no memory, no tools, no agent.</p>
+<p>Watch it first: open the <a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1a">simulation for Lab 1A</a> and step through it.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>Open Codex in a new, empty folder called <code>llm-first-steps</code>. ChatGPT desktop app: sign in, choose <strong>Codex</strong>, open the folder as a local project and start a <strong>New chat</strong>. VS Code: open the folder, then the Codex extension's chat.</li><li>Have your OpenAI API key and your Firecrawl API key ready. You paste them into <code>.env</code> yourself, never into the chat.</li></ul>
+<h2 id="step-1-set-up-the-project">Step 1 · Set up the project</h2>
+<p>Paste this prompt into Codex:</p>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p1">Copy prompt</button></div><pre id="p1">Set up this empty folder as a Python project for a first-steps lab with the OpenAI API.
+1. Check that uv is installed (run `uv --version`). If it is missing, install it:
+   macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
+   Windows (PowerShell): powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;
+2. Run `uv init --bare`, then `uv add openai openai-agents python-dotenv httpx`.
+3. Create .gitignore with: .env, .venv/, __pycache__/
+4. Create .env.example with three lines:
+   OPENAI_API_KEY=paste-your-key-here
+   FIRECRAWL_API_KEY=paste-your-key-here
+   WIKIPEDIA_CONTACT=your-email@example.com
+   If .env does not exist yet, create it with the same three lines. After that, never open, print or ask me for .env or my keys.
+5. Create AGENTS.md with these project rules:
+   - Model: gpt-6-luna, read from OPENAI_MODEL with that default.
+   - Use the official OpenAI Python SDK and its Responses API: client.responses.create(model=..., input=...). Read the text with response.output_text.
+   - gpt-6-luna is a reasoning model: never pass temperature or top_p to it.
+   - Load .env with python-dotenv. Run Python with `uv run`.
+   - Keep every script short and plain: no try/except, no classes, no helper wrappers, no argparse, no async. A one-line docstring says how to run it.
+   - Never open, print or ask for .env or the API key.
+
+Then show me the file tree, and tell me to open .env in the editor and paste my OpenAI API key and my Firecrawl API key.</pre></div>
+<p class="check"><strong>Checkpoint.</strong> You see <code>pyproject.toml</code>, <code>uv.lock</code>, <code>.gitignore</code>, <code>.env.example</code> and <code>AGENTS.md</code>. Now open <code>.env</code> in your editor and paste your OpenAI API key after <code>OPENAI_API_KEY=</code> and your Firecrawl API key after <code>FIRECRAWL_API_KEY=</code> (you use it from Lab 1C). Never paste a key into the AI chat.</p>
+<h2 id="step-2-write-hello-py">Step 2 · Write hello.py</h2>
+<p>Paste this prompt into Codex:</p>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p2">Copy prompt</button></div><pre id="p2">Create hello.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. It loads .env, creates client = OpenAI(), sends sys.argv[1] to the model with one call, response = client.responses.create(model=&quot;gpt-6-luna&quot;, input=sys.argv[1]), prints response.output_text, then prints response.usage.input_tokens and response.usage.output_tokens on one line.</pre></div>
+<p>Run it in your terminal:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c1">Copy command</button></div><pre id="c1">uv run hello.py &quot;In one sentence, what is an AI agent?&quot;</pre></div>
+<p class="check"><strong>Checkpoint.</strong> One sentence of answer, then a line such as <code>16 tokens in, 56 tokens out</code>. About 13 lines of code.</p>
+<h2 id="step-3-send-the-same-request-with-curl">Step 3 · Send the same request with curl</h2>
+<p>Run it in your terminal:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c2">Copy command</button></div><pre id="c2">set -a; source .env; set +a
+curl https://api.openai.com/v1/responses \
+  -H &quot;Authorization: Bearer $OPENAI_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;model&quot;: &quot;gpt-6-luna&quot;, &quot;input&quot;: &quot;In one sentence, what is an AI agent?&quot;}&#x27;</pre></div>
+<p class="check"><strong>Checkpoint.</strong> A JSON document comes back. Find <code>&quot;output&quot;</code>: a list of items, with your answer in a <code>message</code> item. Find <code>&quot;usage&quot;</code>: the tokens you are billed for. On Windows PowerShell, skip this step and watch it in the simulation.</p>
+<h2 id="what-just-happened">What just happened</h2>
+<ul><li><strong>POST</strong> means your program sends data to the server and waits for a reply.</li><li><strong>Authorization: Bearer</strong> carries your API key. That is why the key stays in <code>.env</code> and never in a chat.</li><li>The <strong>body</strong> is JSON: <code>model</code> names the model, <code>input</code> is your prompt.</li><li><code>hello.py</code> is the same request. The OpenAI SDK writes the HTTP for you.</li></ul>
+<h2 id="in-this-folder">In this folder</h2>
+<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>README.md</code></td><td>this page</td></tr><tr><td><code>prompts.html</code></td><td>the prompts with Copy buttons</td></tr><tr><td><code>solution/</code></td><td>the finished code after this lab: <code>hello.py</code></td></tr><tr><td><code>sample-output.txt</code></td><td>a live run on gpt-6-luna</td></tr><tr><td><code>Lab-01a-Instructions.pdf</code></td><td>this page as a PDF</td></tr></table></div>
+<p><strong>Tested on 1 Dec 2026</strong>: the reference solution in <code>solution/</code> was run live on gpt-6-luna and the output saved in <code>sample-output.txt</code>. The prompts were written from that solution; Codex's code will differ in detail.</p>
+<p class="note">2 prompts and 2 terminal commands on this page. Built from the lab's README.md.</p>
+</main>
+<footer class="powered-by">Powered by <a href="https://www.tertiaryinfotech.com/" target="_blank" rel="noopener">Tertiary Infotech Academy Pte Ltd</a></footer>
+<script>
+function fallbackCopy(text){const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);return ok}
+document.querySelectorAll('.copy').forEach(b=>{b.dataset.label=b.textContent;b.addEventListener('click',async()=>{
+  const text=document.getElementById(b.dataset.for).innerText; let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
+  if(!ok) ok=fallbackCopy(text);
+  b.textContent=ok?'Copied ✓':'Press Ctrl+C'; b.classList.add('done');
+  if(!ok){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.for));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  setTimeout(()=>{b.textContent=b.dataset.label;b.classList.remove('done')},1800);
+})});
+</script></body></html>

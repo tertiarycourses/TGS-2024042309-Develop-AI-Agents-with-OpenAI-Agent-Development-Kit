@@ -1,0 +1,6 @@
+Live run of solution/ on gpt-6-luna, 1 Dec 2026. Replies are worded differently on every run; the tool calls should match.
+----------------------------------------------------------------------------------------------------
+
+$ uv run hello.py "In one sentence, what is an AI agent?"
+An AI agent is a system that perceives its environment and takes actions to achieve specified goals.
+16 tokens in, 56 tokens out

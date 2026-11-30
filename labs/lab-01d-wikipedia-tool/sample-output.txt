@@ -1,0 +1,6 @@
+Live run of solution/ on gpt-6-luna, 1 Dec 2026. Replies are worded differently on every run; the tool calls should match.
+----------------------------------------------------------------------------------------------------
+
+$ uv run ask_two.py "In one sentence, what is Marina Bay Sands? Use Wikipedia."
+tool: wikipedia_summary {'topic': 'Marina Bay Sands'}
+Marina Bay Sands is an integrated resort and landmark in Singapore, featuring a hotel, casino, shopping mall, convention centre, museum, and the rooftop Sands SkyPark.

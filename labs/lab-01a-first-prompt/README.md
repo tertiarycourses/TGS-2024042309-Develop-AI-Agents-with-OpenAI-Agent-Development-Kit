@@ -1,0 +1,96 @@
+# Lab 1A: Send your first prompt to gpt-6-luna
+
+> Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Warm-up lab A of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+
+**One prompt in, one answer out. The smallest program that talks to a large language model.**
+
+**Lab page:** https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01a.html
+
+## The idea
+
+A large language model does one thing: it reads text and writes the text most likely to follow. Your program sends a **prompt** in an HTTP POST request and gets a **response** back. Nothing else is happening yet: no memory, no tools, no agent.
+
+Watch it first: open the [simulation for Lab 1A](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1a) and step through it.
+
+## Before you start
+
+- Open Codex in a new, empty folder called `llm-first-steps`. ChatGPT desktop app: sign in, choose **Codex**, open the folder as a local project and start a **New chat**. VS Code: open the folder, then the Codex extension's chat.
+- Have your OpenAI API key and your Firecrawl API key ready. You paste them into `.env` yourself, never into the chat.
+
+## Step 1 · Set up the project
+
+Paste this prompt into Codex:
+
+```text
+Set up this empty folder as a Python project for a first-steps lab with the OpenAI API.
+1. Check that uv is installed (run `uv --version`). If it is missing, install it:
+   macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
+   Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+2. Run `uv init --bare`, then `uv add openai openai-agents python-dotenv httpx`.
+3. Create .gitignore with: .env, .venv/, __pycache__/
+4. Create .env.example with three lines:
+   OPENAI_API_KEY=paste-your-key-here
+   FIRECRAWL_API_KEY=paste-your-key-here
+   WIKIPEDIA_CONTACT=your-email@example.com
+   If .env does not exist yet, create it with the same three lines. After that, never open, print or ask me for .env or my keys.
+5. Create AGENTS.md with these project rules:
+   - Model: gpt-6-luna, read from OPENAI_MODEL with that default.
+   - Use the official OpenAI Python SDK and its Responses API: client.responses.create(model=..., input=...). Read the text with response.output_text.
+   - gpt-6-luna is a reasoning model: never pass temperature or top_p to it.
+   - Load .env with python-dotenv. Run Python with `uv run`.
+   - Keep every script short and plain: no try/except, no classes, no helper wrappers, no argparse, no async. A one-line docstring says how to run it.
+   - Never open, print or ask for .env or the API key.
+
+Then show me the file tree, and tell me to open .env in the editor and paste my OpenAI API key and my Firecrawl API key.
+```
+
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. Now open `.env` in your editor and paste your OpenAI API key after `OPENAI_API_KEY=` and your Firecrawl API key after `FIRECRAWL_API_KEY=` (you use it from Lab 1C). Never paste a key into the AI chat.
+
+## Step 2 · Write hello.py
+
+Paste this prompt into Codex:
+
+```text
+Create hello.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. It loads .env, creates client = OpenAI(), sends sys.argv[1] to the model with one call, response = client.responses.create(model="gpt-6-luna", input=sys.argv[1]), prints response.output_text, then prints response.usage.input_tokens and response.usage.output_tokens on one line.
+```
+
+Run it in your terminal:
+
+```bash
+uv run hello.py "In one sentence, what is an AI agent?"
+```
+
+**Checkpoint.** One sentence of answer, then a line such as `16 tokens in, 56 tokens out`. About 13 lines of code.
+
+## Step 3 · Send the same request with curl
+
+Run it in your terminal:
+
+```bash
+set -a; source .env; set +a
+curl https://api.openai.com/v1/responses \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "gpt-6-luna", "input": "In one sentence, what is an AI agent?"}'
+```
+
+**Checkpoint.** A JSON document comes back. Find `"output"`: a list of items, with your answer in a `message` item. Find `"usage"`: the tokens you are billed for. On Windows PowerShell, skip this step and watch it in the simulation.
+
+## What just happened
+
+- **POST** means your program sends data to the server and waits for a reply.
+- **Authorization: Bearer** carries your API key. That is why the key stays in `.env` and never in a chat.
+- The **body** is JSON: `model` names the model, `input` is your prompt.
+- `hello.py` is the same request. The OpenAI SDK writes the HTTP for you.
+
+## In this folder
+
+| File | What it is |
+|---|---|
+| `README.md` | this page |
+| `prompts.html` | the prompts with Copy buttons |
+| `solution/` | the finished code after this lab: `hello.py` |
+| `sample-output.txt` | a live run on gpt-6-luna |
+| `Lab-01a-Instructions.pdf` | this page as a PDF |
+
+**Tested on 1 Dec 2026**: the reference solution in `solution/` was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.

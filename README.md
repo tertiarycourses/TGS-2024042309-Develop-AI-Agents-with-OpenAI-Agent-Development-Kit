@@ -7,8 +7,9 @@ Build one customer support agent on the OpenAI Agents SDK, then make it better f
 | Course code | `TGS-2024042309` |
 | Programme | WSQ |
 | Duration | 2 days / 16 hours (14 hours of training, 2 hours of assessment) |
-| Courseware release | Trainer slides v8.0, Lesson Plan v8.0, Learner Guide v8.0 (28 Nov 2026) |
-| Lab prompt pages | [Copy every prompt for Labs 1 to 5](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/) |
+| Courseware release | Trainer slides v8.0, Lesson Plan v8.0, Learner Guide v8.0 (28 Nov 2026); lab site updated 1 Dec 2026 |
+| Lab prompt pages | [Labs grouped by topic: 1A to 1F, then 2 to 5, with copy-ready prompts](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/) |
+| Simulations | [Animated walk-through of Labs 1A to 1F: one prompt, chat, tools, the agentic loop (curl, Python, Agents SDK)](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html) |
 | Registration | [View course details and register](https://www.tertiarycourses.com.sg/wsq-develop-ai-agents-with-openai-agent-development-kit.html) |
 | Funding | Up to 70% course fee funding for eligible learners and employers. Eligibility and current terms apply. |
 
@@ -82,7 +83,7 @@ Every lab folder holds:
 - [Trainer slides, PowerPoint](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.pptx) and [PDF](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.pdf)
 - [Lesson Plan, Word](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.docx) and [PDF](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.pdf)
 - [Learner Guide, Word](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.docx), [PDF](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.pdf) and [Markdown](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.0.md)
-- [`labs/`](labs/): the five lab folders
+- [`labs/`](labs/): one folder per lab (Topic 1 has six: 1A to 1F)
 - [`docs/`](docs/): the source of the [lab prompt pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/) (GitHub Pages)
 
 Your API key stays on your machine: the labs read it from a `.env` file that is git-ignored.

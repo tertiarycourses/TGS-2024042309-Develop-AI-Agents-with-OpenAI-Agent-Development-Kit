@@ -1,0 +1,68 @@
+# Lab 1D: Add a second tool and let the model choose
+
+> Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Warm-up lab D of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+
+**Two tools, no if-statement. The model reads both descriptions and picks the one that fits the question.**
+
+**Lab page:** https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01d.html
+
+## The idea
+
+With two tools the model has a decision to make. It decides from the **descriptions** you wrote, so the description is the router. A vague description sends questions to the wrong tool.
+
+Watch it first: open the [simulation for Lab 1D](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1d) and step through it.
+
+## Before you start
+
+- Keep working in the `llm-first-steps` folder from Lab 1A, in the same chat.
+- Behind? Copy the files from the previous lab's `solution/` folder.
+
+## Step 1 · Add the Wikipedia tool
+
+Paste this prompt into Codex:
+
+```text
+In web_tools.py add a second plain function, wikipedia_summary(topic: str) -> str. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. It sends httpx.get to https://en.wikipedia.org/api/rest_v1/page/summary/ followed by the topic with spaces replaced by underscores, with follow_redirects=True, timeout=30 and the header User-Agent set to "CourseLab/1.0 (" + os.environ["WIKIPEDIA_CONTACT"] + ")". It returns json.dumps of the page's title and its extract as summary. Add WIKIPEDIA_SCHEMA (name wikipedia_summary; description "Get the summary of one Wikipedia page. Use it for background facts about a person, place or thing."; one required string parameter topic) and a dict FUNCTIONS that maps each tool name to its function. When the file is run directly, also print the first 300 characters of wikipedia_summary("Singapore").
+```
+
+Run it in your terminal:
+
+```bash
+uv run web_tools.py
+```
+
+**Checkpoint.** Two lines: the search results and the Singapore summary. A KeyError for WIKIPEDIA_CONTACT means `.env` has no contact yet: put your own email there. Wikipedia refuses scripts that do not say who is calling.
+
+## Step 2 · Offer both tools
+
+Paste this prompt into Codex:
+
+```text
+Copy ask_web.py to ask_two.py and change it to offer both tools: TOOLS = [SEARCH_SCHEMA, WIKIPEDIA_SCHEMA] in both calls. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. For each function_call item, read arguments = json.loads(item.arguments), print item.name and the arguments, and run result = FUNCTIONS[item.name](**arguments).
+```
+
+Run it in your terminal:
+
+```bash
+uv run ask_two.py "In one sentence, what is Marina Bay Sands? Use Wikipedia."
+```
+
+**Checkpoint.** `tool: wikipedia_summary {'topic': 'Marina Bay Sands'}`, then a one-sentence answer. Ask for something recent instead and it picks `web_search`.
+
+## What just happened
+
+- You wrote no rule for which tool to use. The model chose from the two descriptions.
+- These labs keep the code bare, so a failed request shows a Python error. Lab 1F shows how a real tool reports an error the model can read.
+- Still one round only. A question that needs both tools, one after the other, will not finish.
+
+## In this folder
+
+| File | What it is |
+|---|---|
+| `README.md` | this page |
+| `prompts.html` | the prompts with Copy buttons |
+| `solution/` | the finished code after this lab: `hello.py`, `chat.py`, `sampling.py`, `web_tools.py`, `ask_web.py`, `ask_two.py` |
+| `sample-output.txt` | a live run on gpt-6-luna |
+| `Lab-01d-Instructions.pdf` | this page as a PDF |
+
+**Tested on 1 Dec 2026**: the reference solution in `solution/` was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2D prompts · Develop AI Agents with OpenAI Agent Development Kit</title>
+<style>:root{--cream:#FAF9F5;--ink:#21201C;--grey:#5F5C56;--orange:#C9603A;--teal:#2F6F6D;--line:#D9D4C8;--sand:#F6EEDD;--mint:#E3F1F0;--side:#F2EFE7}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--side);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;font-size:13.5px}
+nav span{color:var(--line);padding:3px 2px} nav span.tp{color:var(--orange);font-weight:700;padding:3px 2px 3px 10px} nav a[aria-current]{background:var(--mint);font-weight:700}
+nav a{color:var(--teal);text-decoration:none;padding:3px 8px;border-radius:6px} nav a:hover,nav a:focus{background:var(--mint);outline:none}
+nav .home{font-weight:700;color:var(--orange)}
+main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
+h1{font:700 30px/1.2 Cambria,Georgia,serif;margin:10px 0 6px} h2{color:var(--orange);margin:38px 0 8px;font-size:22px;scroll-margin-top:56px} h3{margin:22px 0 6px;font-size:17px}
+a{color:var(--teal)} code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--sand);padding:1px 5px;border-radius:4px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0} .links a{border:1px solid var(--teal);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px}
+.note{color:var(--grey);border-left:3px solid var(--line);padding-left:12px} .check{background:var(--mint);border-radius:8px;padding:10px 14px}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14.5px} th{text-align:left;border-bottom:2px solid var(--orange)} th,td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px}
+pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-space:pre;overflow-x:auto}
+.prompt{border:1px solid var(--teal);border-radius:10px;background:#fff;margin:10px 0 14px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--mint);padding:6px 10px;font-size:13px;color:var(--grey)}
+.copy{font:600 13.5px system-ui,sans-serif;background:var(--teal);color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
+.cmd{border-color:var(--ink)} .cmd .bar{background:#2B2A26;color:#E8E4DA} .cmd pre{background:#21201C;color:#F4F1EA}
+.cmd .copy{background:var(--orange)} .cmd .copy:hover{background:#a94f2f}
+.powered-by{text-align:center;color:var(--grey);font-size:13px;padding:18px 16px 28px;border-top:1px solid var(--line)}
+.copy:hover{background:#24585a} .copy:focus-visible{outline:3px solid var(--orange);outline-offset:2px} .copy.done{background:var(--orange)}
+@media print{nav,.copy,.links,.powered-by{display:none} body{background:#fff;font-size:12.5px} main{max-width:none;padding:0}
+ h2{break-after:avoid;margin-top:22px} .prompt,.check,table,pre.plain{break-inside:avoid} pre{font-size:10.5px}
+ pre.plain{white-space:pre-wrap;font-size:9.5px} .cmd pre{background:#F4F1EA;color:#21201C} .cmd .bar{background:#E8E4DA;color:#21201C} @page{size:A4;margin:14mm 13mm}}</style></head><body>
+<nav aria-label="Lab sections"><a class="home" href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/">All labs</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html">Topic 1 simulations</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/rag.html">Topic 2 simulations</a><span class="tp">T1</span><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01a.html">1A</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01b.html">1B</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01c.html">1C</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01d.html">1D</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01e.html">1E</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01.html">1F</a><span class="tp">T2</span><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02a.html">2A</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02b.html">2B</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02c.html">2C</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02d.html" aria-current=page>2D</a><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02.html">2E</a><span class="tp">T3</span><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03.html">3</a><span class="tp">T4</span><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04.html">4</a><span class="tp">T5</span><a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-05.html">5</a><span>|</span><a href="#before-you-start">Before you start</a><a href="#step-1-write-rerank-py">Step 1</a><a href="#step-2-try-a-second-question">Step 2</a></nav>
+<main>
+<div class="links"><a href="Lab-02d-Instructions.pdf">Instructions PDF</a><a href="solution/">Reference solution</a><a href="sample-output.txt">Sample output</a></div>
+<h1>Lab 2D: Re-rank: a second, more careful look</h1>
+<p class="note">Topic 2 · RAG · LO2 (K4, A2) · Small lab 4 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes</p>
+<p><strong>Vector search is fast and rough. A re-ranker reads the question and each passage together and puts the right one on top.</strong></p>
+<h2 id="the-idea">The idea</h2>
+<p>Vector search compares two lists of numbers made separately, so it can rank a passage first because it merely sounds similar. <strong>Re-ranking</strong> adds a second step: fetch a wider set (here 5), then let a model that reads the question and each passage together put them in order. You keep only the top one or two.</p>
+<p>Watch it first: open the <a href="https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/rag.html?lab=2d">RAG simulation</a> and step through it. No code needed.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul><li>Keep working in the <code>rag-first-steps</code> folder from Lab 2A, in the same Codex chat (desktop app or VS Code).</li><li>Behind? Copy the files from the previous lab's <code>solution/</code> folder, then run <code>uv run store.py &quot;test&quot;</code> once to fill the vector store.</li></ul>
+<h2 id="step-1-write-rerank-py">Step 1 · Write rerank.py</h2>
+<p>Paste this prompt into Codex:</p>
+<div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p1">Copy prompt</button></div><pre id="p1">Create rerank.py. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse, no async. Load .env, create client = OpenAI(), and open the collection hr_sections. Take the question from sys.argv[1]. Step 1: results = collection.query(query_texts=[question], n_results=5); keep the ids and the documents and print &quot;vector search order:&quot; and the ids. Step 2: build one string with the five passages numbered from 0 (&quot;0: text&quot;, blank line, &quot;1: text&quot; and so on). Call client.responses.create with model=&quot;gpt-6-luna&quot;, instructions=&quot;Rank the passages by how well they answer the question, best first. Reply with a JSON list of the passage numbers only.&quot; and input made of &quot;Question: &quot; plus the question, a blank line and the numbered passages. Read the order with json.loads(response.output_text). Print &quot;re-ranked order:&quot; and the ids in the new order, then print the best passage.</pre></div>
+<p>Run it in your terminal:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c1">Copy command</button></div><pre id="c1">uv run rerank.py &quot;If I quit, do I have to pay anything back?&quot;</pre></div>
+<p class="check"><strong>Checkpoint.</strong> Vector search puts <code>resignation</code> first and <code>training</code> third. The re-ranked order puts <code>training</code> first: it is the section that says you repay a sponsored course fee.</p>
+<h2 id="step-2-try-a-second-question">Step 2 · Try a second question</h2>
+<p>Run it in your terminal:</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c2">Copy command</button></div><pre id="c2">uv run rerank.py &quot;Do I get paid for working late?&quot;</pre></div>
+<p class="check"><strong>Checkpoint.</strong> Vector search starts with <code>remote-work</code>; the re-ranker moves <code>overtime</code> to the top.</p>
+<h2 id="what-just-happened">What just happened</h2>
+<ul><li>Step 1 is cheap and looks at everything. Step 2 is slow and looks at five passages. Together: wide, then careful.</li><li>The word *quit* sits near *resignation* in meaning, so vector search ranked that section first. The answer was in TRAINING.</li><li>Here the re-ranker is gpt-6-luna. Production systems often use a dedicated re-ranking model, which is cheaper per passage.</li><li>Re-ranking costs one more model call per question. Use it when the first result is often wrong, and measure before and after.</li></ul>
+<h2 id="in-this-folder">In this folder</h2>
+<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>README.md</code></td><td>this page</td></tr><tr><td><code>prompts.html</code></td><td>the prompts with Copy buttons</td></tr><tr><td><code>solution/</code></td><td>the finished code after this lab: <code>hr_policy.txt</code>, <code>store.py</code>, <code>ask_hr.py</code>, <code>chunking.py</code>, <code>rerank.py</code></td></tr><tr><td><code>sample-output.txt</code></td><td>a live run</td></tr><tr><td><code>Lab-02d-Instructions.pdf</code></td><td>this page as a PDF</td></tr></table></div>
+<p><strong>Tested on 1 Dec 2026</strong>: the reference solution in <code>solution/</code> was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in <code>sample-output.txt</code>. The prompts were written from that solution; Codex's code will differ in detail.</p>
+<p class="note">1 prompts and 2 terminal commands on this page. Built from the lab's README.md.</p>
+</main>
+<footer class="powered-by">Powered by <a href="https://www.tertiaryinfotech.com/" target="_blank" rel="noopener">Tertiary Infotech Academy Pte Ltd</a></footer>
+<script>
+function fallbackCopy(text){const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);return ok}
+document.querySelectorAll('.copy').forEach(b=>{b.dataset.label=b.textContent;b.addEventListener('click',async()=>{
+  const text=document.getElementById(b.dataset.for).innerText; let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
+  if(!ok) ok=fallbackCopy(text);
+  b.textContent=ok?'Copied ✓':'Press Ctrl+C'; b.classList.add('done');
+  if(!ok){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.for));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  setTimeout(()=>{b.textContent=b.dataset.label;b.classList.remove('done')},1800);
+})});
+</script></body></html>

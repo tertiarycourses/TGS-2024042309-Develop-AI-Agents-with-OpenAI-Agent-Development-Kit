@@ -1,0 +1,10 @@
+Live run of solution/ on 1 Dec 2026 (Chroma built-in embeddings; gpt-6-luna). Replies are worded differently on every run; the retrieved chunks should match.
+----------------------------------------------------------------------------------------------------
+
+$ uv run rerank.py "If I quit, do I have to pay anything back?"
+vector search order: ['resignation', 'sick-leave', 'training', 'probation', 'expense-claims']
+re-ranked order:     ['training', 'resignation', 'probation', 'expense-claims', 'sick-leave']
+
+best passage:
+TRAINING
+Each staff member has a training budget of $1,200 a year. Courses that cost more than the budget need the approval of the HR director. If you resign within 6 months of finishing a sponsored course that cost more than $1,000, you repay the course fee in full.

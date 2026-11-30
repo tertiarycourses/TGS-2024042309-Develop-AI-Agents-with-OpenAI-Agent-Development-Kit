@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG simulations · Develop AI Agents with OpenAI Agent Development Kit</title>
+<style>
+:root{--cream:#FAF9F5;--ink:#21201C;--grey:#5F5C56;--orange:#C9603A;--acc:#D97757;--teal:#2F6F6D;--line:#D9D4C8;--sand:#F6EEDD;--mint:#E3F1F0;--side:#F2EFE7;--code:#2B2924;--red:#A8402F}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--side);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;font-size:13.5px}
+nav a{color:var(--teal);text-decoration:none;padding:3px 8px;border-radius:6px} nav a:hover,nav a:focus{background:var(--mint);outline:none}
+nav .home{font-weight:700;color:var(--orange)} nav a[aria-current]{background:var(--mint);font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 70px}
+.kick{color:var(--orange);font-weight:700;font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.06em}
+h1{font:700 32px/1.15 Cambria,Georgia,serif;margin:6px 0 4px} h2{font:700 21px Cambria,Georgia,serif;margin:0 0 8px}
+.lede{color:var(--grey);max-width:860px;margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.note{color:var(--grey);font-size:13.5px;border-left:3px solid var(--line);padding-left:10px;margin:10px 0 0}
+button{font:600 14px system-ui,sans-serif;border-radius:8px;border:1px solid var(--teal);background:#fff;color:var(--teal);padding:8px 14px;cursor:pointer}
+button:hover{background:var(--mint)} button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.primary{background:var(--teal);color:#fff} button.primary:hover{background:#24585a} button:disabled{opacity:.45;cursor:default}
+.scen{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.scen button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.dots{display:flex;gap:6px;margin-left:8px} .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)} .dots i.on{background:var(--acc)}
+#now{font:700 20px Cambria,Georgia,serif;margin:12px 0 2px} #why{margin:0;color:var(--grey);min-height:3.1em;max-width:900px}
+code,.mono{font:13px ui-monospace,Menlo,Consolas,monospace} code{background:var(--sand);padding:1px 5px;border-radius:4px}
+/* stage engine: [data-s] appears from that step, .hot is lit on the steps listed in data-hot */
+.stage [data-s]{transition:opacity .45s ease,transform .45s ease,box-shadow .3s,background .3s,border-color .3s}
+.stage .off{opacity:0;transform:translateY(10px);pointer-events:none}
+.stage .hot{box-shadow:0 0 0 3px rgba(217,119,87,.45);border-color:var(--orange)!important}
+.q{background:var(--sand);border-radius:10px;padding:10px 14px;font-weight:600}
+.q small{display:block;font-weight:400;color:var(--grey)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.tile{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-size:13px;line-height:1.35;position:relative;min-height:74px}
+.tile b{display:block;font:700 12px ui-monospace,Menlo,Consolas,monospace;color:var(--teal)}
+.tile .vec{display:block;font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--grey);margin-top:4px}
+.tile .dist{position:absolute;top:6px;right:8px;font:700 12px ui-monospace,Menlo,monospace;color:#fff;background:var(--orange);border-radius:10px;padding:1px 7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media(max-width:900px){.two{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}}
+.doc{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.doc mark{background:#F9E7E2;color:var(--red);border-radius:3px;padding:0 2px} .doc .ok{background:var(--mint);color:var(--teal);border-radius:3px;padding:0 2px}
+.cut{display:block;text-align:center;color:var(--red);font:700 12px system-ui;letter-spacing:.05em;border-top:2px dashed var(--red);margin:6px 0 4px;padding-top:2px}
+.cut.good{color:var(--teal);border-top-color:var(--teal)}
+.lab{font:700 12px system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 6px} .lab.bad{color:var(--red)}
+svg{width:100%;height:auto;display:block}
+.pt{transition:r .3s,fill .3s} .pt.hotpt{fill:var(--orange)} .ray{stroke:var(--orange);stroke-width:2.5;stroke-dasharray:7 6;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+/* flow for 2B */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin-top:6px}
+.box{border:2px solid var(--line);border-radius:12px;background:#fff;padding:12px 10px;text-align:center;font-weight:700}
+.box small{display:block;font-weight:400;color:var(--grey);font-size:12.5px}
+.arr{font-size:22px;color:#B9B4A9;transition:color .3s} .arr.hot{color:var(--orange);box-shadow:none}
+#items{list-style:none;margin:10px 0 0;padding:0}
+#items li{border:1px solid var(--line);border-left-width:6px;border-radius:8px;padding:7px 10px;margin:7px 0;background:#fff}
+#items .ty{font:700 11.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em}
+#items pre{margin:3px 0 0;white-space:pre-wrap;word-break:break-word;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace}
+li.user{border-left-color:#8A867D} li.call{border-left-color:var(--orange)} li.out{border-left-color:var(--teal)} li.msg{border-left-color:var(--ink)}
+/* ranking for 2D */
+.rank{position:relative;height:330px;margin-top:10px}
+.row{position:absolute;left:0;right:0;height:58px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:8px 12px 8px 54px;font-size:13.5px;line-height:1.35;transition:top .9s cubic-bezier(.5,0,.2,1),box-shadow .3s,border-color .3s,opacity .45s,background .3s}
+.row b{font:700 12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--teal);display:block}
+.row .n{position:absolute;left:10px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700}
+.row.win{background:var(--mint);border-color:var(--teal)} .row.win .n{background:var(--teal);color:#fff} .row.fade{opacity:.35}
+@media (prefers-reduced-motion:reduce){.stage [data-s],.row{transition:none}.ray{animation:none}}
+</style></head><body>
+<nav aria-label="Lab sections"><a class="home" href="index.html">All labs</a><a href="loop.html">Topic 1 simulations</a><a href="rag.html" aria-current="page">Topic 2 simulations</a>
+<span>|</span><a href="lab-02a.html">2A</a><a href="lab-02b.html">2B</a><a href="lab-02c.html">2C</a><a href="lab-02d.html">2D</a><a href="lab-02.html">2E</a></nav>
+<main>
+<p class="kick">Topic 2 · RAG · watch it before you write any code</p>
+<h1 id="title">RAG, one step at a time</h1>
+<p class="lede" id="lede"></p>
+<div class="scen" role="group" aria-label="Choose a lab">
+<button data-lab="2a">2A · Vector store</button><button data-lab="2b">2B · RAG as a tool</button><button data-lab="2c">2C · Chunking</button><button data-lab="2d">2D · Re-ranking</button></div>
+
+<div class="card">
+<div class="ctl"><button class="primary" id="step">Step ▶</button><button id="play">Play</button><button id="reset">Reset</button><span class="dots" id="dots" aria-hidden="true"></span></div>
+<p id="now" aria-live="polite"></p><p id="why"></p>
+</div>
+
+<!-- 2A -->
+<section class="card stage" id="s-2a" hidden>
+<div class="two">
+ <div>
+  <p class="lab">hr_policy.txt · 8 sections · 2,336 characters</p>
+  <div class="doc" data-s="0" data-hot="0">ANNUAL LEAVE
+Full-time staff earn 14 days of annual leave in their first year…
+
+SICK LEAVE
+Staff get 14 days of paid outpatient sick leave…
+
+REMOTE WORK
+Staff may work from home up to 2 days a week with their manager's approval…
+
+… 5 more sections</div>
+  <div class="q off" data-s="3" data-hot="3" style="margin-top:10px">How many days can I work from home?<small>Your question is embedded with the same model: it becomes one more point.</small></div>
+ </div>
+ <div class="off" data-s="2">
+  <p class="lab">Meaning as a map (a drawing: the real space has 384 dimensions)</p>
+  <svg viewBox="0 0 420 250" role="img" aria-label="Eight chunks drawn as points; the question lands near chunk-2">
+   <rect x="1" y="1" width="418" height="248" rx="12" fill="#fff" stroke="#D9D4C8"/>
+   <g font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#5F5C56">
+    <line class="ray off" data-s="4" x1="250" y1="92" x2="286" y2="70"/><line class="ray off" data-s="4" x1="250" y1="92" x2="150" y2="66"/><line class="ray off" data-s="4" x1="250" y1="92" x2="196" y2="150"/>
+    <circle class="pt" id="p0" cx="150" cy="66" r="7" fill="#2F6F6D"/><text x="118" y="52">chunk-0 leave</text>
+    <circle class="pt" id="p1" cx="196" cy="150" r="7" fill="#2F6F6D"/><text x="150" y="172">chunk-1 sick</text>
+    <circle class="pt" id="p2" cx="286" cy="70" r="7" fill="#2F6F6D"/><text x="262" y="52">chunk-2 remote work</text>
+    <circle class="pt" cx="336" cy="170" r="7" fill="#2F6F6D"/><text x="318" y="192">chunk-3 claims</text>
+    <circle class="pt" cx="96" cy="150" r="7" fill="#2F6F6D"/><text x="40" y="172">chunk-4 probation</text>
+    <circle class="pt" cx="70" cy="214" r="7" fill="#2F6F6D"/><text x="84" y="218">chunk-5 training</text>
+    <circle class="pt" cx="368" cy="110" r="7" fill="#2F6F6D"/><text x="330" y="132">chunk-6 overtime</text>
+    <circle class="pt" cx="250" cy="216" r="7" fill="#2F6F6D"/><text x="264" y="220">chunk-7 resign</text>
+    <g class="off" data-s="3"><circle cx="250" cy="92" r="9" fill="#C9603A"/><text x="206" y="112" fill="#C9603A" font-weight="700">your question</text></g>
+   </g>
+  </svg>
+ </div>
+</div>
+<div class="tiles off" data-s="1">
+ <div class="tile" data-s="1" data-hot="4 5"><b>chunk-0</b>ANNUAL LEAVE Full-time staff earn 14 days…<span class="vec off" data-s="2">[0.02, −0.11, 0.07, … 384]</span><span class="dist off" data-s="4">1.09</span></div>
+ <div class="tile" data-s="1" data-hot="4 5"><b>chunk-1</b>endar year and expire on 31 March. SICK LEAVE…<span class="vec off" data-s="2">[−0.05, 0.09, 0.01, … 384]</span><span class="dist off" data-s="4">1.38</span></div>
+ <div class="tile" data-s="1" data-hot="4 5"><b>chunk-2</b>reated as unpaid leave. REMOTE WORK Staff may work from home up to 2 days a week…<span class="vec off" data-s="2">[0.08, 0.03, −0.06, … 384]</span><span class="dist off" data-s="4">0.89</span></div>
+ <div class="tile" data-s="1"><b>chunk-3</b>days ahead. EXPENSE CLAIMS Submit expense claims…<span class="vec off" data-s="2">[−0.01, −0.07, 0.10, … 384]</span></div>
+ <div class="tile" data-s="1"><b>chunk-4</b>…PROBATION New staff serve a probation period…<span class="vec off" data-s="2">[0.04, 0.06, −0.02, … 384]</span></div>
+ <div class="tile" data-s="1"><b>chunk-5</b>…TRAINING Each staff member has a training budget…<span class="vec off" data-s="2">[−0.09, 0.02, 0.05, … 384]</span></div>
+ <div class="tile" data-s="1"><b>chunk-6</b>…OVERTIME Staff earning up to $2,600 a month…<span class="vec off" data-s="2">[0.06, −0.04, −0.08, … 384]</span></div>
+ <div class="tile" data-s="1"><b>chunk-7</b>…RESIGNATION After confirmation, the notice period…<span class="vec off" data-s="2">[0.01, 0.10, −0.03, … 384]</span></div>
+</div>
+<p class="note">The chunk ids, the three results and their distances (0.89, 1.09, 1.38) are from a live run of Lab 2A on 1 Dec 2026. The numbers inside each vector and the positions on the map are illustrative.</p>
+</section>
+
+<!-- 2B -->
+<section class="card stage" id="s-2b" hidden>
+<div class="q" data-s="0" data-hot="0">I joined 2 months ago. Can I take annual leave next week?</div>
+<div class="flow">
+ <div class="box" data-s="0" data-hot="0 4">You<small>ask_hr.py</small></div><div class="arr" data-s="0" data-hot="0 4">⇄</div>
+ <div class="box" data-s="0" data-hot="1 4">gpt-6-luna<small>decides: answer or search?</small></div><div class="arr" data-s="0" data-hot="1 3">⇄</div>
+ <div class="box" data-s="0" data-hot="1 2 3">search_policy<small>your tool, your code</small></div><div class="arr" data-s="0" data-hot="2">⇄</div>
+ <div class="box" data-s="0" data-hot="2">Vector store<small>hr_policy in Chroma</small></div>
+</div>
+<p class="lab" style="margin-top:14px">The list sent to the model (it grows, exactly as in Lab 1E)</p>
+<ul id="items">
+ <li class="user" data-s="0"><span class="ty">user</span><pre>I joined 2 months ago. Can I take annual leave next week?</pre></li>
+ <li class="call off" data-s="1" data-hot="1"><span class="ty">function_call · search_policy</span><pre>{"query": "annual leave eligibility new employee probation service length taking annual leave next week"}</pre></li>
+ <li class="out off" data-s="3" data-hot="2 3"><span class="ty">function_call_output · 3 chunks</span><pre>[chunk-4] …PROBATION New staff serve a probation period of 3 months … Annual leave earned during probation can be taken only after confirmation.
+[chunk-0] ANNUAL LEAVE … Apply in the HR portal at least 5 working days before the first day of leave …
+[+ 1 more chunk]</pre></li>
+ <li class="msg off" data-s="4" data-hot="4"><span class="ty">message · no function_call, so the loop ends</span><pre>You're still within the 3-month probation period. Annual leave earned during probation can be taken only after confirmation … Chunks used: chunk-4, chunk-0.</pre></li>
+</ul>
+<p class="note">The search query, the chunks cited and the answer are from a live run of Lab 2B on gpt-6-luna, 1 Dec 2026. The model wrote that query itself: notice the word <em>probation</em>, which you never typed.</p>
+</section>
+
+<!-- 2C -->
+<section class="card stage" id="s-2c" hidden>
+<div class="q off" data-s="3" data-hot="3">How many unused leave days carry over, and when do they expire?</div>
+<div class="two" style="margin-top:10px">
+ <div>
+  <p class="lab bad">Fixed size: cut every 300 characters</p>
+  <div class="doc" data-s="0" data-hot="4">ANNUAL LEAVE
+Full-time staff earn 14 days of annual leave in their first year. … Apply in the HR portal at least 5 working days before the first day of leave. Up to 5 unused days carry over to the next <mark>cal</mark><span class="cut off" data-s="1">✂ cut at character 300</span><span data-s="1" class="off"><mark>endar</mark> year and expire on 31 March.
+
+SICK LEAVE
+Staff get 14 days of paid outpatient sick leave …</span></div>
+  <p class="off" data-s="4" style="margin:8px 0 0"><b>Returned: chunk-0 · distance 0.88.</b> It stops at "next cal". The expiry date is in chunk-1, which was not returned.</p>
+ </div>
+ <div class="off" data-s="2">
+  <p class="lab">By structure: one chunk per section</p>
+  <div class="doc" data-s="2" data-hot="4">ANNUAL LEAVE
+Full-time staff earn 14 days of annual leave in their first year. … Up to 5 unused days carry over to the next calendar year and <span class="ok">expire on 31 March.</span><span class="cut good">✂ cut where the section ends</span>SICK LEAVE
+Staff get 14 days of paid outpatient sick leave …</div>
+  <p class="off" data-s="4" style="margin:8px 0 0"><b>Returned: annual-leave · distance 0.79.</b> The whole rule, and an id a person can read.</p>
+ </div>
+</div>
+<p class="note">Both results and distances are from a live run of Lab 2C on 1 Dec 2026: the same policy, the same question, the same embedding model. Only the cutting changed.</p>
+</section>
+
+<!-- 2D -->
+<section class="card stage" id="s-2d" hidden>
+<div class="q" data-s="0" data-hot="0">If I quit, do I have to pay anything back?</div>
+<div class="rank">
+ <div class="row off" data-s="1" data-k="resignation"><span class="n"></span><b>resignation</b>After confirmation, the notice period is 1 month. Hand your resignation letter to your manager…</div>
+ <div class="row off" data-s="1" data-k="sick-leave"><span class="n"></span><b>sick-leave</b>Staff get 14 days of paid outpatient sick leave and 60 days of paid hospitalisation leave…</div>
+ <div class="row off" data-s="1" data-k="training"><span class="n"></span><b>training</b>…If you resign within 6 months of finishing a sponsored course that cost more than $1,000, you repay the course fee in full.</div>
+ <div class="row off" data-s="1" data-k="probation"><span class="n"></span><b>probation</b>New staff serve a probation period of 3 months. During probation either side may end the contract…</div>
+ <div class="row off" data-s="1" data-k="expense-claims"><span class="n"></span><b>expense-claims</b>Submit expense claims in the finance portal within 30 days of the purchase…</div>
+</div>
+<p class="note">Both orders are from a live run of Lab 2D on 1 Dec 2026: vector search by Chroma's built-in embedding model, re-ranking by gpt-6-luna.</p>
+</section>
+
+</main>
+<script>
+const LABS = {
+ "2a": {title: "Lab 2A · A vector store finds text by meaning",
+  lede: "No large language model in this one. A document is cut into chunks, each chunk becomes a list of numbers, and a question finds the chunks whose numbers sit closest.",
+  steps: [["Start with one document", "hr_policy.txt: eight short sections of a company HR policy. A model has never seen it."],
+          ["Chunk: cut it into pieces", "Lab 2A cuts every 300 characters, so 2,336 characters become 8 chunks. Look at chunk-1 and chunk-2: they start in the middle of a word."],
+          ["Embed: every chunk becomes numbers", "An embedding model turns each chunk into 384 numbers that stand for its meaning. Chunks about similar things land near each other. The vector store keeps the text and the numbers side by side."],
+          ["Embed the question the same way", "Your question goes through the same embedding model and becomes one more point on the map."],
+          ["Search: take the nearest three", "The store measures the distance from the question to every chunk and returns the three closest: chunk-2 (0.89), chunk-0 (1.09), chunk-1 (1.38). Smaller means closer in meaning."],
+          ["That is semantic search", "chunk-2 holds REMOTE WORK, although the question says 'work from home' and the heading does not. A match on meaning, not on words. Now build it: Lab 2A."]]},
+ "2b": {title: "Lab 2B · The model searches the policy: RAG as a tool",
+  lede: "Retrieve, then generate. The loop is the one from Lab 1E; the only new part is a tool that searches the vector store.",
+  steps: [["A question the model cannot answer alone", "gpt-6-luna has never read this company's policy. The program offers it one tool: search_policy."],
+          ["The model asks for a search", "Instead of answering, it returns a function_call. It wrote its own search query and added the word 'probation'."],
+          ["Your code runs the search", "ask_hr.py passes that query to the vector store and gets the three nearest chunks. This is Lab 2A, called from inside the loop."],
+          ["The chunks go back to the model", "They are appended as a function_call_output with the same call_id. The model now holds the question and three pieces of the policy, and nothing else from the document."],
+          ["Generate: an answer with its sources", "The reply has no function_call, so the loop ends. It joins two facts, from PROBATION and ANNUAL LEAVE, and names the chunks so a person can check."]]},
+ "2c": {title: "Lab 2C · How you cut decides what you find",
+  lede: "One policy, one question, two ways of chunking. Watch what each one hands to the model.",
+  steps: [["The same document", "The annual leave rule ends with two facts: 5 days carry over, and they expire on 31 March."],
+          ["Fixed size cuts where the count says", "Character 300 falls inside the word 'calendar'. Half the sentence goes to chunk-0, the rest to chunk-1."],
+          ["Structure-based cuts where the section ends", "Split on the blank line between sections: 8 chunks, each one a complete topic, each named after its heading."],
+          ["Ask both stores the same question", "The question needs both facts: how many days, and the expiry date."],
+          ["Compare what came back", "Fixed size returns chunk-0 and loses the expiry date. Sections return the whole rule, with a smaller distance. The model can only be as right as the chunk it is given."]]},
+ "2d": {title: "Lab 2D · Re-ranking: a second, more careful look",
+  lede: "Vector search is fast and rough. A re-ranker reads the question together with each passage and puts the best one on top.",
+  steps: [["A question with a trap in it", "'Quit' sounds like the RESIGNATION section. The answer is somewhere else."],
+          ["Step 1 · Vector search: wide and rough", "Fetch the five nearest sections. 'resignation' comes first because it is closest in meaning to 'quit'. The section with the answer is third."],
+          ["Step 2 · The re-ranker reads each passage with the question", "A model that sees the question and the passage together can tell which passage answers it, not just which one sounds alike."],
+          ["The order changes", "training moves from third to first: 'If you resign within 6 months of finishing a sponsored course … you repay the course fee in full.'"],
+          ["Keep the top one, drop the rest", "The model that writes the answer gets one sharp passage instead of five loose ones. Cost: one more model call per question."]]}
+};
+const ORDER = {vector: ["resignation","sick-leave","training","probation","expense-claims"], reranked: ["training","resignation","probation","expense-claims","sick-leave"]};
+let lab = (new URLSearchParams(location.search).get("lab") || "2a").toLowerCase(); if (!LABS[lab]) lab = "2a";
+let step = 0, timer = null;
+const $ = id => document.getElementById(id);
+
+function draw() {
+  const L = LABS[lab], stage = $("s-" + lab);
+  document.querySelectorAll("section.stage").forEach(s => s.hidden = s !== stage);
+  document.querySelectorAll(".scen button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lab === lab));
+  $("title").textContent = L.title; $("lede").textContent = L.lede;
+  $("now").textContent = (step + 1) + " of " + L.steps.length + " · " + L.steps[step][0]; $("why").textContent = L.steps[step][1];
+  $("dots").innerHTML = L.steps.map((_, i) => '<i class="' + (i <= step ? "on" : "") + '"></i>').join("");
+  stage.querySelectorAll("[data-s]").forEach(el => {
+    el.classList.toggle("off", step < +el.dataset.s);
+    el.classList.toggle("hot", (el.dataset.hot || "").split(" ").includes(String(step)));
+  });
+  if (lab === "2a") ["p0","p1","p2"].forEach(id => $(id).classList.toggle("hotpt", step >= 4));
+  if (lab === "2d") {
+    const order = step >= 3 ? ORDER.reranked : ORDER.vector;
+    stage.querySelectorAll(".row").forEach(r => {
+      const i = order.indexOf(r.dataset.k);
+      r.style.top = (i * 66) + "px"; r.querySelector(".n").textContent = i + 1;
+      r.classList.toggle("hot", step === 2);
+      r.classList.toggle("win", step >= 3 && i === 0);
+      r.classList.toggle("fade", step >= 4 && i > 0);
+    });
+  }
+  $("step").disabled = step >= L.steps.length - 1;
+}
+function stop() { clearInterval(timer); timer = null; $("play").textContent = "Play"; }
+function next() { if (step < LABS[lab].steps.length - 1) { step++; draw(); } else stop(); }
+$("step").onclick = () => { stop(); next(); };
+$("reset").onclick = () => { stop(); step = 0; draw(); };
+$("play").onclick = () => { if (timer) return stop(); if (step >= LABS[lab].steps.length - 1) step = 0; draw(); $("play").textContent = "Pause"; timer = setInterval(next, 3200); };
+document.querySelectorAll(".scen button").forEach(b => b.onclick = () => { stop(); lab = b.dataset.lab; step = 0; history.replaceState(null, "", "?lab=" + lab); draw(); });
+draw();
+</script>
+</body></html>

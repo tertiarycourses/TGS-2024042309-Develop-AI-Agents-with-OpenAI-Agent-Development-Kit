@@ -1,6 +1,6 @@
-# Lab 2: Vibe-code a RAG chatbot over CasaLuma's policies with a Chroma vector database
+# Lab 2E: Vibe-code a RAG chatbot over CasaLuma's policies with a Chroma vector database
 
-> Topic 2 · Word Embedding and Vector Databases · LO2 (K2, A2) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna + text-embedding-3-small · 60 minutes
+> Topic 2 · RAG · LO2 (K2, A2) · Main lab of Topic 2, after Labs 2A to 2D (the folder and the earlier PP paper call it Lab 2) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna + text-embedding-3-small · 60 minutes
 
 **Ask Lab 1's agent "how long do I have to return a rug?" and it guesses, because CasaLuma's policies were never in its training data. In 60 minutes you turn seven policy documents into embeddings, store them in Chroma, and give the same chatbot a `search_policies` tool. Now it answers from the policy and cites the section.**
 

@@ -43,7 +43,7 @@ customer agent on the OpenAI Agents SDK; the later topics add RAG over a Chroma 
 server and a fine-tuned policy model.</p></div></header>
 <main>
 <div class="steps"><h2>Before Lab 1A</h2><ul>
-<li><strong>Watch the loop first:</strong> open the <a href="../docs/loop.html">simulations</a> and step each Topic 1 lab through its animation: curl, Python, then the Agents SDK.</li>
+<li><strong>Watch it first:</strong> step each small lab through its animation before you code: <a href="../docs/loop.html">Topic 1 simulations</a> (curl, Python, then the Agents SDK) and <a href="rag.html">Topic 2 simulations</a> (RAG with no code).</li>
 <li>Use <strong>Codex</strong>: in the ChatGPT desktop app (sign in, choose Codex, open your folder as a local project, start a New chat) or with the Codex extension in VS Code. Labs 1A to 1E happen in a folder called <code>llm-first-steps</code>; Lab 1F onwards in <code>casaluma-agent</code>.</li>
 <li>Have your OpenAI API key ready. The first prompt creates <code>.env</code>; you paste the key there yourself, never into the chat.</li>
 <li>Paste one prompt at a time. Under each prompt, a dark <strong>Terminal</strong> card holds the command that runs the code.</li></ul></div>
@@ -78,8 +78,28 @@ server and a fine-tuned policy model.</p></div></header>
   <p class="go"><a class="btn" href="../docs/lab-01.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01-customer-resolution-agent-and-chatbot">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01-customer-resolution-agent-and-chatbot/Lab-01-Instructions.pdf">Instructions PDF</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01-customer-resolution-agent-and-chatbot/solution">Reference solution</a></p></div></article><h2 class="topic">Topic 2 · RAG</h2>
-<article class="lab"><div class="num">2</div><div class="body">
-  <p class="kick">Topic 2 · LO2 · 60 min</p><h2>RAG chatbot with a Chroma vector database</h2><p>Embed seven company policies into Chroma and let the same chatbot answer policy questions with citations.</p>
+<article class="lab small"><div class="num">2A</div><div class="body">
+  <p class="kick">Topic 2 · LO2 · small lab · 10 min</p><h2>A vector store that searches by meaning</h2><p>Load one HR policy into Chroma and search it by meaning. No model, no API call.</p>
+  <p class="go"><a class="btn" href="lab-02a.html">Open the prompts</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02a-vector-store">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02a-vector-store/Lab-02a-Instructions.pdf">Instructions PDF</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02a-vector-store/solution">Reference solution</a></p></div></article>
+<article class="lab small"><div class="num">2B</div><div class="body">
+  <p class="kick">Topic 2 · LO2 · small lab · 10 min</p><h2>Let the model search the policy: RAG as a tool</h2><p>Lab 1E&#x27;s loop with one new tool. The model writes the query and cites the chunks.</p>
+  <p class="go"><a class="btn" href="lab-02b.html">Open the prompts</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02b-rag-as-a-tool">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02b-rag-as-a-tool/Lab-02b-Instructions.pdf">Instructions PDF</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02b-rag-as-a-tool/solution">Reference solution</a></p></div></article>
+<article class="lab small"><div class="num">2C</div><div class="body">
+  <p class="kick">Topic 2 · LO2 · small lab · 10 min</p><h2>Change the chunking and watch retrieval change</h2><p>Cut every 300 characters, then by section. One loses the expiry date; one keeps it.</p>
+  <p class="go"><a class="btn" href="lab-02c.html">Open the prompts</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02c-chunking-strategies">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02c-chunking-strategies/Lab-02c-Instructions.pdf">Instructions PDF</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02c-chunking-strategies/solution">Reference solution</a></p></div></article>
+<article class="lab small"><div class="num">2D</div><div class="body">
+  <p class="kick">Topic 2 · LO2 · small lab · 10 min</p><h2>Re-rank: a second, more careful look</h2><p>Fetch five by meaning, let gpt-6-luna reorder them, keep the best.</p>
+  <p class="go"><a class="btn" href="lab-02d.html">Open the prompts</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02d-re-ranking">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02d-re-ranking/Lab-02d-Instructions.pdf">Instructions PDF</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02d-re-ranking/solution">Reference solution</a></p></div></article>
+<article class="lab"><div class="num">2E</div><div class="body">
+  <p class="kick">Topic 2 · LO2 · main lab · 60 min</p><h2>RAG chatbot with a Chroma vector database</h2><p>Embed seven company policies into Chroma and let the same chatbot answer policy questions with citations.</p>
   <p class="go"><a class="btn" href="../docs/lab-02.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma/Lab-02-Instructions.pdf">Instructions PDF</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma/solution">Reference solution</a></p></div></article><h2 class="topic">Topic 3 · Hooks</h2>

@@ -1,0 +1,13 @@
+Live run of solution/ on 1 Dec 2026 (Chroma built-in embeddings; gpt-6-luna). Replies are worded differently on every run; the retrieved chunks should match.
+----------------------------------------------------------------------------------------------------
+
+$ uv run chunking.py "How many unused leave days carry over, and when do they expire?"
+8 fixed chunks, 8 section chunks
+
+--- FIXED 300 CHARACTERS: chunk-0  distance 0.88
+ANNUAL LEAVE
+Full-time staff earn 14 days of annual leave in their first year. The entitlement rises by one day for each completed year of service, up to a maximum of 21 days. Apply in the HR portal at least 5 working days before the first day of leave. Up to 5 unused days carry over to the next cal
+
+--- ONE CHUNK PER SECTION: annual-leave  distance 0.79
+ANNUAL LEAVE
+Full-time staff earn 14 days of annual leave in their first year. The entitlement rises by one day for each completed year of service, up to a maximum of 21 days. Apply in the HR portal at least 5 working days before the first day of leave. Up to 5 unused days carry over to the next calendar year and expire on 31 March.

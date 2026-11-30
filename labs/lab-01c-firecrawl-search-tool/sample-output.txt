@@ -1,4 +1,4 @@
-Live run of solution/ on gpt-6-luna, 1 Dec 2026. Replies are worded differently on every run; the tool calls should match.
+Live run of the reference solution on gpt-6-luna, 1 Dec 2026. Replies are worded differently on every run; the tool calls should match.
 ----------------------------------------------------------------------------------------------------
 
 $ uv run web_tools.py

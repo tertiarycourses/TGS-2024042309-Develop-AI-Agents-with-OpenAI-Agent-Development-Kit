@@ -15,7 +15,7 @@ Watch it first: open the [simulation for Lab 1E](https://tertiarycourses.github.
 ## Before you start
 
 - Keep working in the `llm-first-steps` folder from Lab 1A, in the same chat.
-- Behind? Copy the files from the previous lab's `solution/` folder.
+- Behind? Ask your trainer for the previous lab's finished files.
 
 ## Step 1 · Write the loop by hand
 
@@ -62,8 +62,7 @@ uv run agent_sdk.py "Use Wikipedia to tell me in one sentence what a merlion is.
 |---|---|
 | `README.md` | this page |
 | `prompts.html` | the prompts with Copy buttons |
-| `solution/` | the finished code after this lab: `hello.py`, `chat.py`, `sampling.py`, `web_tools.py`, `ask_web.py`, `ask_two.py`, `loop.py`, `agent_sdk.py` |
 | `sample-output.txt` | a live run on gpt-6-luna |
 | `Lab-01e-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution in `solution/` was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.

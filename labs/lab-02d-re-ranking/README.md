@@ -1,6 +1,6 @@
 # Lab 2D: Re-rank: a second, more careful look
 
-> Topic 2 · RAG · LO2 (K4, A2) · Small lab 4 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes
+> Topic 2 · RAG · LO2 (K2, A2) · Small lab 4 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes
 
 **Vector search is fast and rough. A re-ranker reads the question and each passage together and puts the right one on top.**
 
@@ -15,7 +15,7 @@ Watch it first: open the [RAG simulation](https://tertiarycourses.github.io/TGS-
 ## Before you start
 
 - Keep working in the `rag-first-steps` folder from Lab 2A, in the same Codex chat (desktop app or VS Code).
-- Behind? Copy the files from the previous lab's `solution/` folder, then run `uv run store.py "test"` once to fill the vector store.
+- Behind? Ask your trainer for the previous lab's finished files, then run `uv run store.py "test"` once to fill the vector store.
 
 ## Step 1 · Write rerank.py
 
@@ -56,8 +56,7 @@ uv run rerank.py "Do I get paid for working late?"
 |---|---|
 | `README.md` | this page |
 | `prompts.html` | the prompts with Copy buttons |
-| `solution/` | the finished code after this lab: `hr_policy.txt`, `store.py`, `ask_hr.py`, `chunking.py`, `rerank.py` |
 | `sample-output.txt` | a live run |
 | `Lab-02d-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution in `solution/` was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.

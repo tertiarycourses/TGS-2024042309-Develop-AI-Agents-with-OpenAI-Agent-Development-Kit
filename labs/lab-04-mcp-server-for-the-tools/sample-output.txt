@@ -1,4 +1,4 @@
-Reference run of solution/ on 28 Nov 2026.
+Reference run of the solution on 28 Nov 2026.
 No OpenAI API key was available to the course team that day, so gpt-6-luna (and, in Lab 2, text-embedding-3-small)
 was replaced by an offline stand-in model. Tool calls, MCP traffic, hook decisions and test checks are real runs of
 this code; the reply wording and similarity scores are the stand-in's. A live run words replies differently.

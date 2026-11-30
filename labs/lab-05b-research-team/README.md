@@ -13,7 +13,7 @@
 ## Before you start
 
 - Keep working in the `agents-first-steps` folder from the previous lab, in the same Codex chat (desktop app or VS Code).
-- Behind? Copy the files from the previous lab's `solution/` folder.
+- Behind? Ask your trainer for the previous lab's finished files.
 
 ## Step 1 · Write team.py
 
@@ -43,8 +43,7 @@ uv run team.py "How are Singapore SMEs using AI agents in customer service?"
 |---|---|
 | `README.md` | this page |
 | `prompts.html` | the prompts with Copy buttons |
-| `solution/` | the finished code after this lab: `web_tools.py`, `one_specialist.py`, `team.py` |
-| `sample-output.txt` | a live run of the solution |
+| `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-05b-Instructions.pdf` | this page as a PDF |
 
-**Reference solution written and checked on 1 Dec 2026.** The prompts were written from it; Codex's code will differ in detail. `sample-output.txt` says whether the live run on gpt-6-luna has been recorded.
+**Reference solution written and checked on 1 Dec 2026.** The prompts were written from it; Codex's code will differ in detail. Model runs not yet recorded are marked pending in `sample-output.txt`.

@@ -1,4 +1,4 @@
-Live run of solution/ on 1 Dec 2026 (Chroma built-in embeddings; gpt-6-luna). Replies are worded differently on every run; the retrieved chunks should match.
+Live run of the reference solution on 1 Dec 2026 (Chroma built-in embeddings; gpt-6-luna). Replies are worded differently on every run; the retrieved chunks should match.
 ----------------------------------------------------------------------------------------------------
 
 $ uv run rerank.py "If I quit, do I have to pay anything back?"

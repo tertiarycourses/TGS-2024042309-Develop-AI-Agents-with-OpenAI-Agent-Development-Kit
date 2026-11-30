@@ -149,7 +149,7 @@ git log --oneline
 ## What just happened
 
 - **Hub and spoke:** the coordinator talks to every specialist; the specialists never talk to each other. Each one sees only its own task, so its context stays small and clean.
-- **Task decomposition** is where multi-agent systems succeed or fail. Step 5 proved it: a narrow plan gives a narrow report, however good each researcher is.
+- **Task decomposition** is where multi-agent systems succeed or fail. Step 5 shows it: a narrow plan gives a narrow report, however good each researcher is.
 - **Every finding keeps its source** from the search result to the Word table. The checker is a cheap second pair of eyes before anything is written.
 - **Traceability:** the trace shows what the agents did; CHANGELOG.md and git show what Codex changed and why.
 
@@ -163,8 +163,7 @@ Vibe-code your own multi-agent system with Codex, for a business or team you kno
 |---|---|
 | `README.md` | this page |
 | `prompts.html` | the prompts with Copy buttons |
-| `solution/` | our reference code: `team.py`, `web_tools.py`, `word_report.py` |
-| `sample-output.txt` | a live run of `solution/` |
+| `sample-output.txt` | the live run of the reference solution: pending (not yet recorded) |
 | `Lab-05-Instructions.pdf` | this page as a PDF |
 
 **Status, 1 Dec 2026:** the reference solution is written and `word_report.py` was run and checked. The live team run on gpt-6-luna is pending: the test account had reached its daily request limit. The prompts were written from the solution and have not yet been run through Codex.

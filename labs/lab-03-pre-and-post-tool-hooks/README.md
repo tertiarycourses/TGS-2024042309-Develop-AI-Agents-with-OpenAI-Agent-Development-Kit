@@ -2,9 +2,9 @@
 
 > Topic 3 · Hooks · Main lab of Topic 3, after Labs 3A and 3B (the folder and the earlier PP paper call it Lab 3) · LO3 (K3, K5, A3, A4) · Vibe-coding lab · OpenAI Agents SDK tool guardrails · gpt-6-luna · 60 minutes
 
-**In Lab 1 Arjun got $780 back and nobody approved it. You could add "refunds above $500 need a person" to the prompt, and the model would follow it most of the time. Most of the time is not a refund policy. In 60 minutes you put the rule in code that runs before every tool call, clean the raw order data before the model reads it, and prove both with test cases, including a customer who tries to talk the agent round.**
+**In Lab 1F Arjun got $780 back and nobody approved it. You could add "refunds above $500 need a person" to the prompt, and the model would follow it most of the time. Most of the time is not a refund policy. In 60 minutes you put the rule in code that runs before every tool call, clean the raw order data before the model reads it, and prove both with test cases, including a customer who tries to talk the agent round.**
 
-**Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03.html), or open `prompts.html` in this folder. [All five lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
+**Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03.html), or open `prompts.html` in this folder. [the lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
 
 Same project folder: `casaluma-agent`.
 
@@ -34,7 +34,6 @@ The OpenAI Agents SDK calls these **tool guardrails**. They do the job Claude's 
 | File | What it is |
 |---|---|
 | `prompts.html` | every prompt below, each with a Copy button |
-| `solution/` | our finished code at the end of this lab |
 | `sample-output.txt` | the reference run of `agent.py` and `test_hooks.py` |
 | `Lab-03-Instructions.pdf` | this page as a PDF |
 
@@ -193,7 +192,7 @@ End by printing that the last task asks for a fact the model was never given.
 uv run eval_tasks.py
 ```
 
-**Checkpoint.** Tasks 1 to 4 usually pass: the model is strong at language. Task 5 fails: CasaLuma's $39 collection fee isn't in any model's training data, so the model either refuses or guesses. That is the limitation Lab 2 fixed with RAG, and that Lab 5 tries to fix with fine-tuning.
+**Checkpoint.** Tasks 1 to 4 usually pass: the model is strong at language. Task 5 fails: CasaLuma's $39 collection fee isn't in any model's training data, so the model either refuses or guesses. That is the limitation Lab 2E fixed with RAG.
 
 ## Run it
 

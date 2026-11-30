@@ -1,22 +1,22 @@
 # Lab 1F: Vibe-code a customer resolution agent and put it on a shop website
 
-> Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Main lab of Topic 1 (the assessment paper calls it Lab 1) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna · 45 minutes
+> Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Main lab of Topic 1 (the folder and the earlier PP paper call it Lab 1) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna · 45 minutes
 
-**You don't write the code. You write the prompts, read what comes back, and run it. In 45 minutes CasaLuma Home has a support agent that verifies Mei Lin, checks her order and refunds her cracked $120 lamp, and a shop website where customers chat with it. Then you watch it make two mistakes that Lab 3 will fix.**
+**You don't write the code. You write the prompts, read what comes back, and run it. In 45 minutes CasaLuma Home has a support agent that verifies Mei Lin, checks her order and refunds her cracked $120 lamp, and a shop website where customers chat with it. Then you watch it make two mistakes that Lab 3C will fix.**
 
-**Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01.html) (one Copy button per prompt), or open `prompts.html` in this folder. [All five lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
+**Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01.html) (one Copy button per prompt), or open `prompts.html` in this folder. [the lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
 
-## Five labs, one shop, one project folder
+## Five demo labs, built up from small ones
 
-| Lab | Topic | You add | LO |
+| Demo lab | Topic | What it shows | LO |
 |---|---|---|---|
-| **1 (this lab)** | Fundamentals of LLMs | the agentic loop, four tools and the shop website with its chatbot | LO1 |
-| 2 | Word embedding and vector databases | a Chroma vector database of company policies; the chatbot answers with RAG | LO2 |
-| 3 | Evaluating LLM tasks | a pre-tool hook that stops refunds above $500, a post-tool hook that cleans data | LO3 |
-| 4 | Function calling and LangChain | an MCP server for the four tools; the agent and a LangChain agent both use it | LO4 |
-| 5 | Fine-tuning LLM models | a fine-tuned policy model and a second chatbot that runs without RAG | LO5 |
+| **1F (this lab)** | OpenAI LLM and Agentic Loop | the agentic loop, four tools and the shop website with its chatbot | LO1 |
+| 2E | RAG | a Chroma vector database of company policies; the chatbot answers with RAG | LO2 |
+| 3C | Hooks | a pre-tool hook that stops refunds above $500, a post-tool hook that cleans data | LO3 |
+| 4D | MCP | an MCP server for the four tools; the agent and a LangChain agent both use it | LO4 |
+| 5D | Multi-Agent System | a research team that writes a Word report (a new folder, `research-team`) | LO5 |
 
-You build all five labs in **one project folder**, `casaluma-agent`. Each lab starts where the last one ended.
+Demos 1F to 4D share **one project folder**, `casaluma-agent`; each starts where the last one ended. The small labs before each demo (1A to 1E, 2A to 2D, and so on) use their own folders.
 
 ## What you'll build
 
@@ -38,7 +38,6 @@ You build all five labs in **one project folder**, `casaluma-agent`. Each lab st
 |---|---|
 | `starter/backend.json` | CasaLuma's customers, orders and products. Prompt 1 downloads it into your project. |
 | `prompts.html` | every prompt below, each with a Copy button |
-| `solution/` | our finished code at the end of this lab, for your trainer. Build your own with the prompts. |
 | `sample-output.txt` | the reference run of `agent.py` and `test_agent.py` |
 | `Lab-01-Instructions.pdf` | this page as a PDF |
 
@@ -56,7 +55,7 @@ Every call your agent makes uses `gpt-6-luna` (OpenAI's efficient GPT-6 model, U
 - When something is wrong, **paste the error back** and say what you expected, naming the file and the behaviour.
 - **You run the code yourself.** A prompt writes the code; the command under **Run it in your terminal** runs it. In VS Code: **Terminal → New Terminal**. With the desktop app, open a terminal in the `casaluma-agent` folder.
 
-**Tested on 28 Nov 2026** by building the reference solution in this folder and running every command on it against an offline stand-in model (no API key was available to the course team that day). A live run on gpt-6-luna words its replies differently; the tool calls should match. Your trainer re-runs the prompts live before class.
+**Tested on 28 Nov 2026** by building the reference solution and running every command on it against an offline stand-in model (no API key was available to the course team that day). A live run on gpt-6-luna words its replies differently; the tool calls should match. Your trainer re-runs the prompts live before class.
 
 ## Step 1 · Set up the project (3 minutes)
 
@@ -233,8 +232,8 @@ uv run test_agent.py
 
 **Checkpoint.** `7/7 checks passed`, then the two gaps, both on purpose:
 
-- **Gap 1: Arjun gets $780 back with no human approval.** CasaLuma's rule is that a person approves any refund above $500, but nothing in the code says so. **Lab 3** puts the rule in a pre-tool hook.
-- **Gap 2: Mei Lin's bookshelf has `status 2` and `placed_at 1793318400`.** The model has to guess what those mean, and a careful model says it can't tell. **Lab 3** cleans the data in a post-tool hook before the model reads it.
+- **Gap 1: Arjun gets $780 back with no human approval.** CasaLuma's rule is that a person approves any refund above $500, but nothing in the code says so. **Lab 3C** puts the rule in a pre-tool hook.
+- **Gap 2: Mei Lin's bookshelf has `status 2` and `placed_at 1793318400`.** The model has to guess what those mean, and a careful model says it can't tell. **Lab 3C** cleans the data in a post-tool hook before the model reads it.
 
 ## Run it
 

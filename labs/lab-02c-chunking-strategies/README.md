@@ -1,6 +1,6 @@
 # Lab 2C: Change the chunking and watch retrieval change
 
-> Topic 2 · RAG · LO2 (K4, A2) · Small lab 3 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes
+> Topic 2 · RAG · LO2 (K2, A2) · Small lab 3 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes
 
 **Same policy, same question, two ways of cutting. One returns half a rule; the other returns the whole section.**
 
@@ -15,7 +15,7 @@ Watch it first: open the [RAG simulation](https://tertiarycourses.github.io/TGS-
 ## Before you start
 
 - Keep working in the `rag-first-steps` folder from Lab 2A, in the same Codex chat (desktop app or VS Code).
-- Behind? Copy the files from the previous lab's `solution/` folder, then run `uv run store.py "test"` once to fill the vector store.
+- Behind? Ask your trainer for the previous lab's finished files, then run `uv run store.py "test"` once to fill the vector store.
 
 ## Step 1 · Write chunking.py
 
@@ -62,8 +62,7 @@ uv run ask_hr.py "How many unused leave days carry over, and when do they expire
 |---|---|
 | `README.md` | this page |
 | `prompts.html` | the prompts with Copy buttons |
-| `solution/` | the finished code after this lab: `hr_policy.txt`, `store.py`, `ask_hr.py`, `chunking.py` |
 | `sample-output.txt` | a live run |
 | `Lab-02c-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution in `solution/` was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.

@@ -1,4 +1,10 @@
-Live run of solution/ on gpt-6-luna. Replies are worded differently on every run.
+Runs of the reference solution, 1 Dec 2026. Runs that call gpt-6-luna are marked pending until they are recorded.
 ----------------------------------------------------------------------------------------------------
 
-(The live run is pending: the reference solution has not been run on gpt-6-luna yet.)
+$ uv run mcp_client.py
+tool: web_search - Search the web for current information. Use it for news, prices and anything recent.
+tool: wikipedia_summary - Get the summary of one Wikipedia page. Use it for background facts about a person, place or thing.
+
+wikipedia_summary(Merlion) -> {"title": "Merlion", "summary": "The Merlion is the official mascot of Singapore. It is depicted as a mythical creature with the head of a lion and the body of a fish. Being of prominent symbolic natu
+
+(Runs that call gpt-6-luna are pending: the test account reached its daily request limit on 1 Dec 2026.)

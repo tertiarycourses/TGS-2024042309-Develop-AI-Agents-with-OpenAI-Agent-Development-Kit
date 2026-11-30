@@ -1,4 +1,4 @@
-Live run of solution/ on 1 Dec 2026 (Chroma built-in embeddings; gpt-6-luna). Replies are worded differently on every run; the retrieved chunks should match.
+Live run of the reference solution on 1 Dec 2026 (Chroma built-in embeddings; gpt-6-luna). Replies are worded differently on every run; the retrieved chunks should match.
 ----------------------------------------------------------------------------------------------------
 
 $ uv run ask_hr.py "I joined 2 months ago. Can I take annual leave next week?"

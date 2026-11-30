@@ -2,11 +2,11 @@
 
 > Topic 2 · RAG · LO2 (K2, A2) · Main lab of Topic 2, after Labs 2A to 2D (the folder and the earlier PP paper call it Lab 2) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna + text-embedding-3-small · 60 minutes
 
-**Ask Lab 1's agent "how long do I have to return a rug?" and it guesses, because CasaLuma's policies were never in its training data. In 60 minutes you turn seven policy documents into embeddings, store them in Chroma, and give the same chatbot a `search_policies` tool. Now it answers from the policy and cites the section.**
+**Ask Lab 1F's agent "how long do I have to return a rug?" and it guesses, because CasaLuma's policies were never in its training data. In 60 minutes you turn seven policy documents into embeddings, store them in Chroma, and give the same chatbot a `search_policies` tool. Now it answers from the policy and cites the section.**
 
-**Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02.html), or open `prompts.html` in this folder. [All five lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
+**Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02.html), or open `prompts.html` in this folder. [the lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
 
-Same project folder as Lab 1: `casaluma-agent`. If you missed Lab 1, ask your trainer for its `solution/` folder.
+Same project folder as Lab 1F: `casaluma-agent`. If you missed Lab 1F, ask your trainer for its finished files.
 
 ## What you'll build
 
@@ -28,7 +28,6 @@ Same project folder as Lab 1: `casaluma-agent`. If you missed Lab 1, ask your tr
 |---|---|
 | `starter/policies/` | CasaLuma's seven company policies (returns, delivery, warranty, price match, CasaLuma Club, assembly, privacy). Prompt 1 downloads them. |
 | `prompts.html` | every prompt below, each with a Copy button |
-| `solution/` | our finished code at the end of this lab |
 | `sample-output.txt` | the reference run of `ingest.py`, `similarity.py` and `test_rag.py` |
 | `Lab-02-Instructions.pdf` | this page as a PDF |
 

@@ -1,6 +1,6 @@
 # Lab 2A: Set up a vector store and search it by meaning
 
-> Topic 2 · RAG · LO2 (K4, A2) · Small lab 1 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes
+> Topic 2 · RAG · LO2 (K2, A2) · Small lab 1 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes
 
 **Load one HR policy into Chroma and ask it a question. No model, no API key: only a search that understands meaning.**
 
@@ -106,8 +106,7 @@ uv run store.py "Am I allowed to do my job from my flat?"
 |---|---|
 | `README.md` | this page |
 | `prompts.html` | the prompts with Copy buttons |
-| `solution/` | the finished code after this lab: `hr_policy.txt`, `store.py` |
 | `sample-output.txt` | a live run |
 | `Lab-02a-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution in `solution/` was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.

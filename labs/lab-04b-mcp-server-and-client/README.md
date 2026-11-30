@@ -13,7 +13,7 @@ Now you are the server's owner. An MCP server is a small program that lists its 
 ## Before you start
 
 - Keep working in the `mcp-first-steps` folder from the previous lab, in the same Codex chat (desktop app or VS Code).
-- Behind? Copy the files from the previous lab's `solution/` folder.
+- Behind? Ask your trainer for the previous lab's finished files.
 
 ## Step 1 · Bring back the two tools
 
@@ -64,8 +64,7 @@ uv run mcp_client.py
 |---|---|
 | `README.md` | this page |
 | `prompts.html` | the prompts with Copy buttons |
-| `solution/` | the finished code after this lab: `third_party_mcp.py`, `web_tools.py`, `mcp_server.py`, `mcp_client.py` |
-| `sample-output.txt` | a live run of the solution |
+| `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-04b-Instructions.pdf` | this page as a PDF |
 
-**Reference solution written and checked on 1 Dec 2026.** The prompts were written from it; Codex's code will differ in detail. `sample-output.txt` says whether the live run on gpt-6-luna has been recorded.
+**Reference solution written and checked on 1 Dec 2026.** The prompts were written from it; Codex's code will differ in detail. Model runs not yet recorded are marked pending in `sample-output.txt`.

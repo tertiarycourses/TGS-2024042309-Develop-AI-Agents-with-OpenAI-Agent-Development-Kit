@@ -4,7 +4,7 @@
 
 **Your four tools live inside one Python script, so only that script can use them. Put them behind an MCP server and any agent can: the OpenAI Agents SDK, LangChain, Codex. In 60 minutes you build the server, move CasaLuma's agent onto it, plug a LangChain agent into the same server, and find the gap that a second client opens. Then you close it.**
 
-**Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04.html), or open `prompts.html` in this folder. [All five lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
+**Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04.html), or open `prompts.html` in this folder. [the lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
 
 Same project folder: `casaluma-agent`.
 
@@ -26,7 +26,6 @@ Same project folder: `casaluma-agent`.
 | File | What it is |
 |---|---|
 | `prompts.html` | every prompt below, each with a Copy button |
-| `solution/` | our finished code at the end of this lab |
 | `sample-output.txt` | the reference run of `check_mcp.py`, `langchain_client.py --list` and `test_mcp.py` |
 | `Lab-04-Instructions.pdf` | this page as a PDF |
 
@@ -93,7 +92,7 @@ Switch agent.py to get the four support tools from the MCP server. Keep search_p
 uv run test_hooks.py
 ```
 
-**Checkpoint.** `12/12 checks passed`, exactly as in Lab 3. The tools now run in a separate process behind MCP, and the hooks still stop the $780 refund and still clean the bookshelf's status.
+**Checkpoint.** `12/12 checks passed`, exactly as in Lab 3C. The tools now run in a separate process behind MCP, and the hooks still stop the $780 refund and still clean the bookshelf's status.
 
 ## Step 3 · Plug a LangChain agent into the same server (15 minutes)
 

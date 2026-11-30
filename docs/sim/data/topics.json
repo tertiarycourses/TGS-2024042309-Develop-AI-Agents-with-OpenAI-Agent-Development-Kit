@@ -1,0 +1,252 @@
+[
+ {
+  "n": 1,
+  "name": "OpenAI LLM and Agentic Loop",
+  "lede": "From one prompt to an agent that keeps going until the job is done.",
+  "sim": {
+   "title": "The agentic loop, live",
+   "pitch": "Watch two tools run one after the other, with no if-statement of yours choosing the order.",
+   "sim": "1e",
+   "alt": {
+    "title": "step-through replay, no key needed",
+    "href": "../loop.html"
+   }
+  },
+  "small": [
+   {
+    "label": "1A",
+    "title": "Send your first prompt to gpt-6-luna",
+    "prompts": "../lab-01a.html",
+    "sim": "1a",
+    "status": "live"
+   },
+   {
+    "label": "1B",
+    "title": "A terminal chatbot that remembers the conversation",
+    "prompts": "../lab-01b.html",
+    "sim": "1b",
+    "status": "live"
+   },
+   {
+    "label": "1C",
+    "title": "Give the model one tool: web search with Firecrawl",
+    "prompts": "../lab-01c.html",
+    "sim": "1c",
+    "status": "live"
+   },
+   {
+    "label": "1D",
+    "title": "Add a second tool and let the model choose",
+    "prompts": "../lab-01d.html",
+    "sim": "1d",
+    "status": "live"
+   },
+   {
+    "label": "1E",
+    "title": "The agentic loop, then Runner.run",
+    "prompts": "../lab-01e.html",
+    "sim": "1e",
+    "status": "live"
+   }
+  ],
+  "demo": {
+   "label": "1F",
+   "title": "Vibe-code a customer resolution agent and put it on a shop website",
+   "prompts": "../lab-01.html",
+   "sim": "1f",
+   "status": "live"
+  },
+  "pp": {
+   "task": "PP Task 1",
+   "text": "Vibe-code your own customer support agent with Codex and paste a screenshot into the PP."
+  },
+  "quiz": "5 scenario questions in the LMS after the topic."
+ },
+ {
+  "n": 2,
+  "name": "RAG",
+  "lede": "Give the model your documents: chunk, embed, search, then answer with a citation.",
+  "sim": {
+   "title": "A vector store finds text by meaning, live",
+   "pitch": "Eight chunks, one question, real distances, in your browser and with no API key.",
+   "sim": "2a",
+   "alt": {
+    "title": "step-through replay of 2A-2D",
+    "href": "../rag.html"
+   }
+  },
+  "small": [
+   {
+    "label": "2A",
+    "title": "Set up a vector store and search it by meaning",
+    "prompts": "../lab-02a.html",
+    "sim": "2a",
+    "status": "live"
+   },
+   {
+    "label": "2B",
+    "title": "Let the model search the policy: RAG as a tool",
+    "prompts": "../lab-02b.html",
+    "sim": "2b",
+    "status": "live"
+   },
+   {
+    "label": "2C",
+    "title": "Change the chunking and watch retrieval change",
+    "prompts": "../lab-02c.html",
+    "sim": "2c",
+    "status": "live"
+   },
+   {
+    "label": "2D",
+    "title": "Re-rank: a second, more careful look",
+    "prompts": "../lab-02d.html",
+    "sim": "2d",
+    "status": "live"
+   }
+  ],
+  "demo": {
+   "label": "2E",
+   "title": "Vibe-code a RAG chatbot over CasaLuma's policies with Chroma",
+   "prompts": "../lab-02.html",
+   "sim": "2e",
+   "status": "live"
+  },
+  "pp": {
+   "task": "PP Task 2",
+   "text": "Vibe-code your own RAG chatbot with Codex and paste a screenshot into the PP."
+  },
+  "quiz": "5 scenario questions in the LMS after the topic."
+ },
+ {
+  "n": 3,
+  "name": "Hooks",
+  "lede": "Put the rules in code: stop prompt injection before a tool runs and a data leak before a reply goes out.",
+  "sim": {
+   "title": "Hooks: the failures and the fix",
+   "pitch": "Prompt injection, a jailbreak and a PDPA data leak, then the pre-hook and post-hook that stop them.",
+   "sim": null,
+   "status": "soon"
+  },
+  "small": [
+   {
+    "label": "3A",
+    "title": "A pre-hook against prompt injection and jailbreak",
+    "prompts": "../lab-03a.html",
+    "sim": null,
+    "status": "soon"
+   },
+   {
+    "label": "3B",
+    "title": "A post-hook against a PDPA data leak",
+    "prompts": "../lab-03b.html",
+    "sim": null,
+    "status": "soon"
+   }
+  ],
+  "demo": {
+   "label": "3C",
+   "title": "Pre-tool and post-tool hooks on the customer resolution agent",
+   "prompts": "../lab-03.html",
+   "sim": null,
+   "status": "soon"
+  },
+  "pp": {
+   "task": "PP Task 3",
+   "text": "Vibe-code your own hooks with Codex and paste a screenshot into the PP."
+  },
+  "quiz": "5 scenario questions in the LMS after the topic."
+ },
+ {
+  "n": 4,
+  "name": "MCP",
+  "lede": "One protocol for tools: plug a server in, or publish your own.",
+  "sim": {
+   "title": "MCP: host, client and server",
+   "pitch": "Why MCP, who talks to whom, and stdio beside SSE.",
+   "sim": null,
+   "status": "soon"
+  },
+  "small": [
+   {
+    "label": "4A",
+    "title": "Add a third-party MCP server (DeepWiki) to the model",
+    "prompts": "../lab-04a.html",
+    "sim": null,
+    "status": "soon"
+   },
+   {
+    "label": "4B",
+    "title": "Your own MCP server and client from the Firecrawl and Wikipedia tools",
+    "prompts": "../lab-04b.html",
+    "sim": null,
+    "status": "soon"
+   },
+   {
+    "label": "4C",
+    "title": "An agent that uses the MCP server",
+    "prompts": "../lab-04c.html",
+    "sim": null,
+    "status": "soon"
+   }
+  ],
+  "demo": {
+   "label": "4D",
+   "title": "An MCP server for the four support tools",
+   "prompts": "../lab-04.html",
+   "sim": null,
+   "status": "soon"
+  },
+  "pp": {
+   "task": "PP Task 4",
+   "text": "Vibe-code your own MCP server with Codex and paste a screenshot into the PP."
+  },
+  "quiz": "5 scenario questions in the LMS after the topic."
+ },
+ {
+  "n": 5,
+  "name": "Multi-Agent System",
+  "lede": "Split the work across specialists, and keep a trace of who did what.",
+  "sim": {
+   "title": "A research team of agents",
+   "pitch": "A coordinator hands sub-tasks to specialists and puts the answers together.",
+   "sim": null,
+   "status": "soon"
+  },
+  "small": [
+   {
+    "label": "5A",
+    "title": "One specialist as a tool (agent.as_tool)",
+    "prompts": "../lab-05a.html",
+    "sim": null,
+    "status": "soon"
+   },
+   {
+    "label": "5B",
+    "title": "A hub-and-spoke research team with task decomposition",
+    "prompts": "../lab-05b.html",
+    "sim": null,
+    "status": "soon"
+   },
+   {
+    "label": "5C",
+    "title": "Traceability: Agents SDK traces and the Codex session record",
+    "prompts": "../lab-05c.html",
+    "sim": null,
+    "status": "soon"
+   }
+  ],
+  "demo": {
+   "label": "5D",
+   "title": "A multi-agent research team that writes a Word report",
+   "prompts": "../lab-05.html",
+   "sim": null,
+   "status": "soon"
+  },
+  "pp": {
+   "task": "PP Task 5",
+   "text": "Vibe-code your own multi-agent system with Codex and paste a screenshot into the PP."
+  },
+  "quiz": "5 scenario questions in the LMS after the topic."
+ }
+]

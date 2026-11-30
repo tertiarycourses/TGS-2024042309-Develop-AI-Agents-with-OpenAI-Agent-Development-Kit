@@ -89,8 +89,7 @@ curl https://api.openai.com/v1/responses \
 |---|---|
 | `README.md` | this page |
 | `prompts.html` | the prompts with Copy buttons |
-| `solution/` | the finished code after this lab: `hello.py` |
 | `sample-output.txt` | a live run on gpt-6-luna |
 | `Lab-01a-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution in `solution/` was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.

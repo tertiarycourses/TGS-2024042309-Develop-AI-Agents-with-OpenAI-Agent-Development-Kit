@@ -20,17 +20,17 @@ Now you are the server's owner. An MCP server is a small program that lists its 
 Paste this prompt into Codex:
 
 ```text
-Create web_tools.py with two plain functions. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env with python-dotenv at the top. web_search(query: str) -> str sends httpx.post("https://api.firecrawl.dev/v2/search", headers={"Authorization": "Bearer " + os.environ["FIRECRAWL_API_KEY"]}, json={"query": query, "limit": 3}, timeout=30) and returns json.dumps of the title, url and description of each result in response.json()["data"]["web"]. wikipedia_summary(topic: str) -> str sends httpx.get to https://en.wikipedia.org/api/rest_v1/page/summary/ plus the topic with spaces replaced by underscores, with follow_redirects=True, timeout=30 and the header User-Agent set to "CourseLab/1.0 (" + os.environ["WIKIPEDIA_CONTACT"] + ")", and returns json.dumps of the page's title and extract. (These are the two tools from Labs 1C and 1D.)
+Create tools.py with two plain functions. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env with python-dotenv at the top. web_search(query: str) -> str sends httpx.post("https://api.firecrawl.dev/v2/search", headers={"Authorization": "Bearer " + os.environ["FIRECRAWL_API_KEY"]}, json={"query": query, "limit": 3}, timeout=30) and returns json.dumps of the title, url and description of each result in response.json()["data"]["web"]. wikipedia_summary(topic: str) -> str sends httpx.get to https://en.wikipedia.org/api/rest_v1/page/summary/ plus the topic with spaces replaced by underscores, with follow_redirects=True, timeout=30 and the header User-Agent set to "CourseLab/1.0 (" + os.environ["WIKIPEDIA_CONTACT"] + ")", and returns json.dumps of the page's title and extract. (These are the two tools from Labs 1C and 1D.)
 ```
 
-**Checkpoint.** `web_tools.py` holds `web_search` and `wikipedia_summary`: the same two functions as Topic 1's `tools.py`, in a file of their own for this project.
+**Checkpoint.** `tools.py` holds `web_search` and `wikipedia_summary`, the same two functions as Topic 1's `tools.py`.
 
 ## Step 2 · Write mcp_server.py
 
 Paste this prompt into Codex:
 
 ```text
-Create mcp_server.py with the MCP Python SDK v2. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. from mcp.server.mcpserver import MCPServer, and import web_tools. server = MCPServer("web-tools"). Two functions decorated with @server.tool(): web_search(query: str) -> str and wikipedia_summary(topic: str) -> str, each with a one-line docstring that repeats the tool's description and a body that returns the matching web_tools function. End with server.run(), commented "stdio: wait for a client on stdin and stdout".
+Create mcp_server.py with the MCP Python SDK v2. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. from mcp.server.mcpserver import MCPServer, and import tools. server = MCPServer("web-tools"). Two functions decorated with @server.tool(): web_search(query: str) -> str and wikipedia_summary(topic: str) -> str, each with a one-line docstring that repeats the tool's description and a body that returns the matching tools function. End with server.run(), commented "stdio: wait for a client on stdin and stdout".
 ```
 
 **Checkpoint.** About 20 lines. Running it on its own does nothing visible: it waits for a client.

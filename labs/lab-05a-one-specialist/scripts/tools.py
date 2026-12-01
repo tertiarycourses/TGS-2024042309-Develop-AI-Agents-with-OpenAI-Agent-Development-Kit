@@ -1,4 +1,10 @@
-"""Labs 1C and 1D: two tools the model can ask for. Plain Python functions: no AI in this file."""
+"""tools.py: every tool the model may ask for, in one file. Plain Python: no AI here.
+
+Each tool has three parts:
+  1. the function: ordinary Python that does the work (here web_search and wikipedia_summary);
+  2. the schema: its name, a description and its parameters (JSON Schema). The model sees only this;
+  3. an entry in FUNCTIONS, so your program can find the function from the name the model asks for.
+Add as many tools as you like the same way. They need not be web tools: a calculator, a database lookup, a file reader."""
 import json
 import os
 

@@ -3325,17 +3325,17 @@ Now you are the server's owner. An MCP server is a small program that lists its 
 Paste this prompt into Codex:
 
 ```text
-Create web_tools.py with two plain functions. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env with python-dotenv at the top. web_search(query: str) -> str sends httpx.post("https://api.firecrawl.dev/v2/search", headers={"Authorization": "Bearer " + os.environ["FIRECRAWL_API_KEY"]}, json={"query": query, "limit": 3}, timeout=30) and returns json.dumps of the title, url and description of each result in response.json()["data"]["web"]. wikipedia_summary(topic: str) -> str sends httpx.get to https://en.wikipedia.org/api/rest_v1/page/summary/ plus the topic with spaces replaced by underscores, with follow_redirects=True, timeout=30 and the header User-Agent set to "CourseLab/1.0 (" + os.environ["WIKIPEDIA_CONTACT"] + ")", and returns json.dumps of the page's title and extract. (These are the two tools from Labs 1C and 1D.)
+Create tools.py with two plain functions. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env with python-dotenv at the top. web_search(query: str) -> str sends httpx.post("https://api.firecrawl.dev/v2/search", headers={"Authorization": "Bearer " + os.environ["FIRECRAWL_API_KEY"]}, json={"query": query, "limit": 3}, timeout=30) and returns json.dumps of the title, url and description of each result in response.json()["data"]["web"]. wikipedia_summary(topic: str) -> str sends httpx.get to https://en.wikipedia.org/api/rest_v1/page/summary/ plus the topic with spaces replaced by underscores, with follow_redirects=True, timeout=30 and the header User-Agent set to "CourseLab/1.0 (" + os.environ["WIKIPEDIA_CONTACT"] + ")", and returns json.dumps of the page's title and extract. (These are the two tools from Labs 1C and 1D.)
 ```
 
-**Checkpoint.** `web_tools.py` holds `web_search` and `wikipedia_summary`: the same two functions as Topic 1's `tools.py`, in a file of their own for this project.
+**Checkpoint.** `tools.py` holds `web_search` and `wikipedia_summary`, the same two functions as Topic 1's `tools.py`.
 
 ### Lab 4B · Step 2 · Write mcp_server.py
 
 Paste this prompt into Codex:
 
 ```text
-Create mcp_server.py with the MCP Python SDK v2. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. from mcp.server.mcpserver import MCPServer, and import web_tools. server = MCPServer("web-tools"). Two functions decorated with @server.tool(): web_search(query: str) -> str and wikipedia_summary(topic: str) -> str, each with a one-line docstring that repeats the tool's description and a body that returns the matching web_tools function. End with server.run(), commented "stdio: wait for a client on stdin and stdout".
+Create mcp_server.py with the MCP Python SDK v2. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. from mcp.server.mcpserver import MCPServer, and import tools. server = MCPServer("web-tools"). Two functions decorated with @server.tool(): web_search(query: str) -> str and wikipedia_summary(topic: str) -> str, each with a one-line docstring that repeats the tool's description and a body that returns the matching tools function. End with server.run(), commented "stdio: wait for a client on stdin and stdout".
 ```
 
 **Checkpoint.** About 20 lines. Running it on its own does nothing visible: it waits for a client.
@@ -3376,7 +3376,7 @@ uv run mcp_client.py
 **Reference solution written and checked on 1 Dec 2026.** The prompts were written from it; Codex's code will differ in detail. Model runs not yet recorded are marked pending in `sample-output.txt`.
 
 > **Test it: Lab 4B is done when**
-> - [ ] web_tools.py holds web_search and wikipedia_summary: the same two functions as Topic 1's tools.py, in a file of their own for this project.
+> - [ ] tools.py holds web_search and wikipedia_summary, the same two functions as Topic 1's tools.py.
 > - [ ] About 20 lines. Running it on its own does nothing visible: it waits for a client.
 > - [ ] Two tool: lines (web_search, wikipedia_summary), then the Merlion summary. No model was involved: MCP is just a protocol between programs.
 
@@ -3912,17 +3912,17 @@ Then tell me to open .env in the editor and paste my keys.
 Paste this prompt into Codex:
 
 ```text
-Create web_tools.py with two plain functions. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env with python-dotenv at the top. web_search(query: str) -> str sends httpx.post("https://api.firecrawl.dev/v2/search", headers={"Authorization": "Bearer " + os.environ["FIRECRAWL_API_KEY"]}, json={"query": query, "limit": 3}, timeout=30) and returns json.dumps of the title, url and description of each result in response.json()["data"]["web"]. wikipedia_summary(topic: str) -> str sends httpx.get to https://en.wikipedia.org/api/rest_v1/page/summary/ plus the topic with spaces replaced by underscores, with follow_redirects=True, timeout=30 and the header User-Agent set to "CourseLab/1.0 (" + os.environ["WIKIPEDIA_CONTACT"] + ")", and returns json.dumps of the page's title and extract. (These are the two tools from Labs 1C and 1D.)
+Create tools.py with two plain functions. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env with python-dotenv at the top. web_search(query: str) -> str sends httpx.post("https://api.firecrawl.dev/v2/search", headers={"Authorization": "Bearer " + os.environ["FIRECRAWL_API_KEY"]}, json={"query": query, "limit": 3}, timeout=30) and returns json.dumps of the title, url and description of each result in response.json()["data"]["web"]. wikipedia_summary(topic: str) -> str sends httpx.get to https://en.wikipedia.org/api/rest_v1/page/summary/ plus the topic with spaces replaced by underscores, with follow_redirects=True, timeout=30 and the header User-Agent set to "CourseLab/1.0 (" + os.environ["WIKIPEDIA_CONTACT"] + ")", and returns json.dumps of the page's title and extract. (These are the two tools from Labs 1C and 1D.)
 ```
 
-**Checkpoint.** `web_tools.py` holds `web_search` and `wikipedia_summary`.
+**Checkpoint.** `tools.py` holds `web_search` and `wikipedia_summary`.
 
 ### Lab 5A · Step 3 · Write one_specialist.py
 
 Paste this prompt into Codex:
 
 ```text
-Create one_specialist.py with the OpenAI Agents SDK. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env. Wrap web_tools.web_search in a function web_search(query: str) -> str decorated with @function_tool. researcher = Agent(name="Researcher", model="gpt-6-luna", instructions="Research the question with web_search. Reply with 3 short findings, each with its source URL.", tools=[web_search]). coordinator = Agent(name="Coordinator", model="gpt-6-luna", instructions="You lead a research team. Send the question to the researcher, then answer in 3 sentences and list the source URLs.", tools=[researcher.as_tool(tool_name="researcher", tool_description="Researches one question on the web and returns findings with source URLs.")]). Run result = Runner.run_sync(coordinator, sys.argv[1]) and print result.final_output.
+Create one_specialist.py with the OpenAI Agents SDK. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env. Wrap tools.web_search in a function web_search(query: str) -> str decorated with @function_tool. researcher = Agent(name="Researcher", model="gpt-6-luna", instructions="Research the question with web_search. Reply with 3 short findings, each with its source URL.", tools=[web_search]). coordinator = Agent(name="Coordinator", model="gpt-6-luna", instructions="You lead a research team. Send the question to the researcher, then answer in 3 sentences and list the source URLs.", tools=[researcher.as_tool(tool_name="researcher", tool_description="Researches one question on the web and returns findings with source URLs.")]). Run result = Runner.run_sync(coordinator, sys.argv[1]) and print result.final_output.
 ```
 
 Run it in your terminal:
@@ -3953,7 +3953,7 @@ uv run one_specialist.py "What did Singapore announce about AI in Budget 2026?"
 
 > **Test it: Lab 5A is done when**
 > - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example and AGENTS.md. The .venv/ and .vscode/ folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with .venv active. Check it with which python (Windows: where python): the path ends inside .venv. Open .env in the editor and paste your keys.
-> - [ ] web_tools.py holds web_search and wikipedia_summary.
+> - [ ] tools.py holds web_search and wikipedia_summary.
 > - [ ] Three sentences and a list of source URLs. The coordinator has no search tool: every fact came through the researcher.
 
 ### Lab 5B: A research team: decompose, delegate, combine
@@ -4182,7 +4182,7 @@ Paste this prompt into Codex:
 
 ```text
 Create two plain Python files. No AI in either file.
-1. web_tools.py: load .env with python-dotenv. web_search(query: str) -> str sends
+1. tools.py: load .env with python-dotenv. web_search(query: str) -> str sends
    httpx.post("https://api.firecrawl.dev/v2/search", headers={"Authorization": "Bearer " + os.environ["FIRECRAWL_API_KEY"]},
    json={"query": query, "limit": 3}, timeout=30) and returns json.dumps of the title, url and description of each result
    in response.json()["data"]["web"].
@@ -4208,7 +4208,7 @@ Paste this prompt into Codex:
 
 ```text
 Create team.py with the OpenAI Agents SDK. Plain code, top to bottom: no classes, no async.
-- Two tools with @function_tool: web_search(query) returns web_tools.web_search(query);
+- Two tools with @function_tool: web_search(query) returns tools.web_search(query);
   save_word_report(title, summary, sections_json) parses sections_json with json.loads and returns word_report.save_report(...).
 - researcher: instructions "Research ONE sub-question. Use web_search at most twice. Reply with 2 or 3 findings. Every finding
   names its source URL, copied exactly from a search result. Never invent a source." Tools: web_search.

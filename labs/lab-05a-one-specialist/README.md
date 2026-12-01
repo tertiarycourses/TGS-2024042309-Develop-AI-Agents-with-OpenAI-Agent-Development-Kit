@@ -54,17 +54,17 @@ Then tell me to open .env in the editor and paste my keys.
 Paste this prompt into Codex:
 
 ```text
-Create web_tools.py with two plain functions. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env with python-dotenv at the top. web_search(query: str) -> str sends httpx.post("https://api.firecrawl.dev/v2/search", headers={"Authorization": "Bearer " + os.environ["FIRECRAWL_API_KEY"]}, json={"query": query, "limit": 3}, timeout=30) and returns json.dumps of the title, url and description of each result in response.json()["data"]["web"]. wikipedia_summary(topic: str) -> str sends httpx.get to https://en.wikipedia.org/api/rest_v1/page/summary/ plus the topic with spaces replaced by underscores, with follow_redirects=True, timeout=30 and the header User-Agent set to "CourseLab/1.0 (" + os.environ["WIKIPEDIA_CONTACT"] + ")", and returns json.dumps of the page's title and extract. (These are the two tools from Labs 1C and 1D.)
+Create tools.py with two plain functions. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env with python-dotenv at the top. web_search(query: str) -> str sends httpx.post("https://api.firecrawl.dev/v2/search", headers={"Authorization": "Bearer " + os.environ["FIRECRAWL_API_KEY"]}, json={"query": query, "limit": 3}, timeout=30) and returns json.dumps of the title, url and description of each result in response.json()["data"]["web"]. wikipedia_summary(topic: str) -> str sends httpx.get to https://en.wikipedia.org/api/rest_v1/page/summary/ plus the topic with spaces replaced by underscores, with follow_redirects=True, timeout=30 and the header User-Agent set to "CourseLab/1.0 (" + os.environ["WIKIPEDIA_CONTACT"] + ")", and returns json.dumps of the page's title and extract. (These are the two tools from Labs 1C and 1D.)
 ```
 
-**Checkpoint.** `web_tools.py` holds `web_search` and `wikipedia_summary`.
+**Checkpoint.** `tools.py` holds `web_search` and `wikipedia_summary`.
 
 ## Step 3 · Write one_specialist.py
 
 Paste this prompt into Codex:
 
 ```text
-Create one_specialist.py with the OpenAI Agents SDK. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env. Wrap web_tools.web_search in a function web_search(query: str) -> str decorated with @function_tool. researcher = Agent(name="Researcher", model="gpt-6-luna", instructions="Research the question with web_search. Reply with 3 short findings, each with its source URL.", tools=[web_search]). coordinator = Agent(name="Coordinator", model="gpt-6-luna", instructions="You lead a research team. Send the question to the researcher, then answer in 3 sentences and list the source URLs.", tools=[researcher.as_tool(tool_name="researcher", tool_description="Researches one question on the web and returns findings with source URLs.")]). Run result = Runner.run_sync(coordinator, sys.argv[1]) and print result.final_output.
+Create one_specialist.py with the OpenAI Agents SDK. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env. Wrap tools.web_search in a function web_search(query: str) -> str decorated with @function_tool. researcher = Agent(name="Researcher", model="gpt-6-luna", instructions="Research the question with web_search. Reply with 3 short findings, each with its source URL.", tools=[web_search]). coordinator = Agent(name="Coordinator", model="gpt-6-luna", instructions="You lead a research team. Send the question to the researcher, then answer in 3 sentences and list the source URLs.", tools=[researcher.as_tool(tool_name="researcher", tool_description="Researches one question on the web and returns findings with source URLs.")]). Run result = Runner.run_sync(coordinator, sys.argv[1]) and print result.final_output.
 ```
 
 Run it in your terminal:

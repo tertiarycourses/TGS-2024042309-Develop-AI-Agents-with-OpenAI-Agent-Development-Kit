@@ -3,7 +3,7 @@ import sys
 from agents import Agent, Runner, function_tool, trace
 from dotenv import load_dotenv
 
-import web_tools
+import tools
 
 load_dotenv()
 
@@ -11,7 +11,7 @@ load_dotenv()
 @function_tool
 def web_search(query: str) -> str:
     """Search the web for current information. Use it for news, prices and anything recent."""
-    return web_tools.web_search(query)
+    return tools.web_search(query)
 
 
 researcher = Agent(

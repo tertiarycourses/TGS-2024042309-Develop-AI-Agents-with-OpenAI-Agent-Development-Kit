@@ -3,5 +3,11 @@ loop.py and agent_sdk.py (the same instructions, tools and Tool: lines) were che
 Below: a live run of loop.py recorded earlier on 1 Dec 2026, before the INSTRUCTIONS line was added and tool: became Tool:.
 ----------------------------------------------------------------------------------------------------
 
-$ uv run web_tools.py
-[{"title": "OpenAI Agents SDK", "url": "https://openai.github.io/openai-agents-python/", "description": "# OpenAI Agents SDK\nThe [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) enables you to build agentic AI 
+$ uv run loop.py
+You: Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences.
+2 items so far, 1 tool call(s)
+tool: wikipedia_summary {'topic': 'Merlion'}
+4 items so far, 1 tool call(s)
+tool: web_search {'query': 'where does original Merlion statue stand today original Merlion statue Singapore location'}
+6 items so far, 0 tool call(s)
+The Merlion is Singapore’s official mascot, depicted with a lion’s head and a fish’s body. The original statue now stands at Merlion Park near One Fullerton, overlooking Marina Bay.

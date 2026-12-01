@@ -82,7 +82,7 @@ Then tell me to open .env in the editor and paste my keys.</pre></div>
 <h2 id="step-2-the-two-tools-web-search-and-the-word-report">Step 2 · The two tools: web search and the Word report</h2>
 <p>Paste this prompt into Codex:</p>
 <div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p2">Copy prompt</button></div><pre id="p2">Create two plain Python files. No AI in either file.
-1. web_tools.py: load .env with python-dotenv. web_search(query: str) -&gt; str sends
+1. tools.py: load .env with python-dotenv. web_search(query: str) -&gt; str sends
    httpx.post(&quot;https://api.firecrawl.dev/v2/search&quot;, headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;FIRECRAWL_API_KEY&quot;]},
    json={&quot;query&quot;: query, &quot;limit&quot;: 3}, timeout=30) and returns json.dumps of the title, url and description of each result
    in response.json()[&quot;data&quot;][&quot;web&quot;].
@@ -98,7 +98,7 @@ Then tell me to open .env in the editor and paste my keys.</pre></div>
 <h2 id="step-3-the-team-one-hub-three-spokes">Step 3 · The team: one hub, three spokes</h2>
 <p>Paste this prompt into Codex:</p>
 <div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p3">Copy prompt</button></div><pre id="p3">Create team.py with the OpenAI Agents SDK. Plain code, top to bottom: no classes, no async.
-- Two tools with @function_tool: web_search(query) returns web_tools.web_search(query);
+- Two tools with @function_tool: web_search(query) returns tools.web_search(query);
   save_word_report(title, summary, sections_json) parses sections_json with json.loads and returns word_report.save_report(...).
 - researcher: instructions &quot;Research ONE sub-question. Use web_search at most twice. Reply with 2 or 3 findings. Every finding
   names its source URL, copied exactly from a search result. Never invent a source.&quot; Tools: web_search.

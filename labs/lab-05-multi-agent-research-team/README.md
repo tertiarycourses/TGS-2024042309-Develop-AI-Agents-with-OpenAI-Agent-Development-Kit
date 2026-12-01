@@ -76,7 +76,7 @@ Paste this prompt into Codex:
 
 ```text
 Create two plain Python files. No AI in either file.
-1. web_tools.py: load .env with python-dotenv. web_search(query: str) -> str sends
+1. tools.py: load .env with python-dotenv. web_search(query: str) -> str sends
    httpx.post("https://api.firecrawl.dev/v2/search", headers={"Authorization": "Bearer " + os.environ["FIRECRAWL_API_KEY"]},
    json={"query": query, "limit": 3}, timeout=30) and returns json.dumps of the title, url and description of each result
    in response.json()["data"]["web"].
@@ -102,7 +102,7 @@ Paste this prompt into Codex:
 
 ```text
 Create team.py with the OpenAI Agents SDK. Plain code, top to bottom: no classes, no async.
-- Two tools with @function_tool: web_search(query) returns web_tools.web_search(query);
+- Two tools with @function_tool: web_search(query) returns tools.web_search(query);
   save_word_report(title, summary, sections_json) parses sections_json with json.loads and returns word_report.save_report(...).
 - researcher: instructions "Research ONE sub-question. Use web_search at most twice. Reply with 2 or 3 findings. Every finding
   names its source URL, copied exactly from a search result. Never invent a source." Tools: web_search.

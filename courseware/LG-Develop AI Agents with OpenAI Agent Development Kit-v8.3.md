@@ -581,7 +581,7 @@ Watch it first: open the [simulation for Lab 1A](https://tertiarycourses.github.
 ### Lab 1A · Before you start
 
 - Open Codex in a new, empty folder called `llm-first-steps`. ChatGPT desktop app: sign in, choose **Codex**, open the folder as a local project and start a **New chat**. VS Code: open the folder, then the Codex extension's chat.
-- Have your OpenAI API key and your Firecrawl API key ready. You paste them into `.env` yourself, never into the chat.
+- Have your OpenAI API key ready. You paste it into `.env` yourself, never into the chat. (You get a free Firecrawl key in Lab 1C.)
 
 ### Lab 1A · Step 1 · Set up the project
 
@@ -614,10 +614,10 @@ Set up this empty folder as a Python project for a first-steps lab with the Open
    Create .vscode/tasks.json with one shell task labelled "Lab terminal (.venv)" that runs when the folder opens ("runOptions": {"runOn": "folderOpen"}, "presentation": {"panel": "dedicated", "focus": true}). Its command is `source .venv/bin/activate && exec "$SHELL" -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
 
 Then show me the file tree. Tell me to reopen this folder in VS Code (File > Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
-Then tell me to open .env in the editor and paste my OpenAI API key and my Firecrawl API key.
+Then tell me to open .env in the editor and paste my OpenAI API key. The Firecrawl key comes later: Lab 1C shows how to get a free one.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`. Now open `.env` in your editor and paste your OpenAI API key after `OPENAI_API_KEY=` and your Firecrawl API key after `FIRECRAWL_API_KEY=` (you use it from Lab 1C). Never paste a key into the AI chat.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`. Now open `.env` in your editor and paste your OpenAI API key after `OPENAI_API_KEY=`. Leave `FIRECRAWL_API_KEY` for now: Lab 1C shows you how to get a free key. Never paste a key into the AI chat.
 
 ### Lab 1A · Step 2 · Write hello.py
 
@@ -679,7 +679,7 @@ curl https://api.openai.com/v1/responses \
 **Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
 
 > **Test it: Lab 1A is done when**
-> - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example and AGENTS.md. The .venv/ and .vscode/ folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with .venv active. Check it with which python (Windows: where python): the path ends inside .venv. Now open .env in your editor and paste your OpenAI API key after OPENAI_API_KEY= and your Firecrawl API key after FIRECRAWL_API_KEY= (you use it from Lab 1C). Never paste a key into the AI chat.
+> - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example and AGENTS.md. The .venv/ and .vscode/ folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with .venv active. Check it with which python (Windows: where python): the path ends inside .venv. Now open .env in your editor and paste your OpenAI API key after OPENAI_API_KEY=. Leave FIRECRAWL_API_KEY for now: Lab 1C shows you how to get a free key. Never paste a key into the AI chat.
 > - [ ] You: appears and waits. Type In one sentence, what is an AI agent? and press Enter. You get AI: and one sentence, then a line such as 16 tokens in, 27 tokens out. About 12 lines of code.
 > - [ ] Type Shorter, please. and press Enter. The model does not know what to shorten: this run sent only those two words, and the model keeps nothing from the run before. Every call starts from nothing. Lab 1B fixes that with a list.
 > - [ ] A JSON document comes back. Find "output": a list of items, with your answer in a message item. Find "usage": the tokens you are billed for. On Windows PowerShell, skip this step and watch it in the simulation.
@@ -781,7 +781,23 @@ Watch it first: open the [simulation for Lab 1C](https://tertiarycourses.github.
 - Keep working in the `llm-first-steps` folder from Lab 1A, in the same chat.
 - Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
-### Lab 1C · Step 1 · Write the tool
+### Lab 1C · Step 1 · Get a free Firecrawl API key
+
+The web search tool in this lab runs on **Firecrawl**. Its free plan gives you **1,000 credits every month**, refreshed monthly, with no credit card. A search costs 2 credits for up to 10 results, so that is about 500 searches a month (firecrawl.dev/pricing, checked 1 Dec 2026).
+
+1. Go to [firecrawl.dev](https://www.firecrawl.dev/) and sign up for a free account. 2. In your Firecrawl dashboard, copy your API key. It starts with `fc-`. 3. Open `.env` in your editor, paste the key after `FIRECRAWL_API_KEY=` and save. Never paste the key into the AI chat.
+
+Check that Python can see it (this prints only found or missing, never the key):
+
+Run it in your terminal:
+
+```bash
+uv run python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('FIRECRAWL_API_KEY found' if os.getenv('FIRECRAWL_API_KEY', '').startswith('fc-') else 'FIRECRAWL_API_KEY missing: check .env')"
+```
+
+**Checkpoint.** `FIRECRAWL_API_KEY found`. Missing? Save `.env`, check there is no space or quote around the key, and run it again.
+
+### Lab 1C · Step 2 · Write the tool
 
 Paste this prompt into Codex:
 
@@ -797,7 +813,7 @@ uv run web_tools.py
 
 **Checkpoint.** A JSON list of three results with titles and URLs. No model was involved: a tool is ordinary code. A KeyError for FIRECRAWL_API_KEY means `.env` has no Firecrawl key yet: paste yours in.
 
-### Lab 1C · Step 2 · Let the model ask for it
+### Lab 1C · Step 3 · Let the model ask for it
 
 Paste this prompt into Codex:
 
@@ -833,6 +849,7 @@ uv run ask_web.py
 **Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail. The Lab 1C search was recorded earlier on 1 Dec 2026, when the script took the question on the command line; re-run it once FIRECRAWL_API_KEY is set.
 
 > **Test it: Lab 1C is done when**
+> - [ ] FIRECRAWL_API_KEY found. Missing? Save .env, check there is no space or quote around the key, and run it again.
 > - [ ] A JSON list of three results with titles and URLs. No model was involved: a tool is ordinary code. A KeyError for FIRECRAWL_API_KEY means .env has no Firecrawl key yet: paste yours in.
 > - [ ] At You: type Search the web and tell me in one sentence what Firecrawl is. and press Enter. A tool: web_search ... line, then a one-sentence answer built from the results. Two model calls, one tool run.
 

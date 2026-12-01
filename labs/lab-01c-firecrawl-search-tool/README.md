@@ -17,7 +17,25 @@ Watch it first: open the [simulation for Lab 1C](https://tertiarycourses.github.
 - Keep working in the `llm-first-steps` folder from Lab 1A, in the same chat.
 - Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
-## Step 1 · Write the tool
+## Step 1 · Get a free Firecrawl API key
+
+The web search tool in this lab runs on **Firecrawl**. Its free plan gives you **1,000 credits every month**, refreshed monthly, with no credit card. A search costs 2 credits for up to 10 results, so that is about 500 searches a month (firecrawl.dev/pricing, checked 1 Dec 2026).
+
+1. Go to [firecrawl.dev](https://www.firecrawl.dev/) and sign up for a free account.
+2. In your Firecrawl dashboard, copy your API key. It starts with `fc-`.
+3. Open `.env` in your editor, paste the key after `FIRECRAWL_API_KEY=` and save. Never paste the key into the AI chat.
+
+Check that Python can see it (this prints only found or missing, never the key):
+
+Run it in your terminal:
+
+```bash
+uv run python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('FIRECRAWL_API_KEY found' if os.getenv('FIRECRAWL_API_KEY', '').startswith('fc-') else 'FIRECRAWL_API_KEY missing: check .env')"
+```
+
+**Checkpoint.** `FIRECRAWL_API_KEY found`. Missing? Save `.env`, check there is no space or quote around the key, and run it again.
+
+## Step 2 · Write the tool
 
 Paste this prompt into Codex:
 
@@ -33,7 +51,7 @@ uv run web_tools.py
 
 **Checkpoint.** A JSON list of three results with titles and URLs. No model was involved: a tool is ordinary code. A KeyError for FIRECRAWL_API_KEY means `.env` has no Firecrawl key yet: paste yours in.
 
-## Step 2 · Let the model ask for it
+## Step 3 · Let the model ask for it
 
 Paste this prompt into Codex:
 

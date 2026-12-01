@@ -120,7 +120,7 @@ function setupPart(L, lab) {
          `<p class="tip">With the Codex app you do not need a terminal of your own: press <b>Copy as a Codex request</b> on any command in Part B and Codex runs it inside <code>.venv</code>. Prefer your own? Open Terminal (Mac) or PowerShell (Windows) in the folder; <code>uv run</code> always uses the project's <code>.venv</code>.</p>`));
   st("Get your API key" + (fc || wiki ? "s" : ""),
     `<ul><li><b>OpenAI:</b> sign in at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a> → <b>Create new secret key</b> → copy it. It starts with <code>sk-</code> and is shown only once. The key needs credit: <a href="https://platform.openai.com/settings/organization/billing" target="_blank" rel="noopener">Billing</a>.</li>` +
-    (fc ? `<li><b>Firecrawl</b> (web search): sign up at <a href="https://www.firecrawl.dev/" target="_blank" rel="noopener">firecrawl.dev</a> and copy the API key from your dashboard. It starts with <code>fc-</code>.</li>` : "") +
+    (fc ? `<li><b>Firecrawl</b> (web search, needed from Lab 1C): sign up for the free plan at <a href="https://www.firecrawl.dev/" target="_blank" rel="noopener">firecrawl.dev</a>: 1,000 credits every month, no credit card, about 500 searches. Copy the API key from your dashboard; it starts with <code>fc-</code>.</li>` : "") +
     (wiki ? `<li><b>WIKIPEDIA_CONTACT</b> is not a key: it is your email address. Wikipedia asks every program that calls it to say who is calling.</li>` : "") + `</ul>`);
   st("Put the keys in <code>.env</code>, never in the chat",
     `<div class="warn">Anything you type in the Codex chat leaves your computer. Your keys go only into the <code>.env</code> file, in an editor.</div>` +

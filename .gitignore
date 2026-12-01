@@ -36,3 +36,7 @@ labs/*/solution/
 # push_fgap record of trainer-only FG/AP Drive ids
 pushed_links.json
 **/pushed_links.json
+
+# iCloud/Finder conflict copies ("store 2.py", "pyproject 2.toml"): never courseware
+* [2-9].*
+* [2-9]

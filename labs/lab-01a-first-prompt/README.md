@@ -15,7 +15,7 @@ Watch it first: open the [simulation for Lab 1A](https://tertiarycourses.github.
 ## Before you start
 
 - Open Codex in a new, empty folder called `llm-first-steps`. ChatGPT desktop app: sign in, choose **Codex**, open the folder as a local project and start a **New chat**. VS Code: open the folder, then the Codex extension's chat.
-- Have your OpenAI API key and your Firecrawl API key ready. You paste them into `.env` yourself, never into the chat.
+- Have your OpenAI API key ready. You paste it into `.env` yourself, never into the chat. (You get a free Firecrawl key in Lab 1C.)
 
 ## Step 1 · Set up the project
 
@@ -48,10 +48,10 @@ Set up this empty folder as a Python project for a first-steps lab with the Open
    Create .vscode/tasks.json with one shell task labelled "Lab terminal (.venv)" that runs when the folder opens ("runOptions": {"runOn": "folderOpen"}, "presentation": {"panel": "dedicated", "focus": true}). Its command is `source .venv/bin/activate && exec "$SHELL" -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
 
 Then show me the file tree. Tell me to reopen this folder in VS Code (File > Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
-Then tell me to open .env in the editor and paste my OpenAI API key and my Firecrawl API key.
+Then tell me to open .env in the editor and paste my OpenAI API key. The Firecrawl key comes later: Lab 1C shows how to get a free one.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`. Now open `.env` in your editor and paste your OpenAI API key after `OPENAI_API_KEY=` and your Firecrawl API key after `FIRECRAWL_API_KEY=` (you use it from Lab 1C). Never paste a key into the AI chat.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`. Now open `.env` in your editor and paste your OpenAI API key after `OPENAI_API_KEY=`. Leave `FIRECRAWL_API_KEY` for now: Lab 1C shows you how to get a free key. Never paste a key into the AI chat.
 
 ## Step 2 · Write hello.py
 

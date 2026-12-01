@@ -26,7 +26,8 @@ const LOOP = [
   ["", "items = [{\"role\": \"user\", \"content\": message}]"],
   ["", "while True:"],
   ["call", "    response = client.responses.create("],
-  ["call", "        model=\"gpt-6-luna\", tools=TOOLS, input=items)"],
+  ["call", "        model=\"gpt-6-luna\", instructions=INSTRUCTIONS,"],
+  ["call", "        tools=TOOLS, input=items)"],
   ["check", "    items += response.output         # keep the model's turn"],
   ["check", "    calls = [i for i in response.output"],
   ["check", "             if i.type == \"function_call\"]"],
@@ -183,12 +184,12 @@ export async function lab() {
   const diagramTitle = { full: "The agentic loop: watch it go round", round: "One round of the loop, and no more", single: "One request, one answer: no tools, no loop", chat: "A chatbot: one call per message, the whole list every time", pipeline: spec.pipelineTitle || "The pipeline" }[mode];
   document.title = `Lab ${l.label}: ${l.title} · Simulator`;
   $("main").innerHTML = `
-    <div class="toprow"><a class="crumb" href="index.html">◀ All simulators</a>${next ? `<a class="crumb" href="lab.html?lab=${next.id}">Next lab: Lab ${next.label} ▶</a>` : ""}</div>
+    <div class="toprow"><a class="crumb" href="index.html">◀ All simulators</a><span class="labnav">${prev ? `<a class="crumb" href="lab.html?lab=${prev.id}">◀ Previous lab: Lab ${prev.label}</a>` : ""}${next ? `<a class="crumb" href="lab.html?lab=${next.id}">Next lab: Lab ${next.label} ▶</a>` : ""}</span></div>
     <div class="kicker" style="color:${COL[l.topic]}">Topic ${l.topic} · ${esc(topic?.name)} · Lab ${l.label}${l.main ? " · the main lab" : ""}</div>
     <h1>Lab ${l.label}: ${esc(l.title)}</h1>
-    <div class="labhead"><a class="btn" href="${l.prompts}">Open the prompts for this lab ↗</a>${next ? `<a class="btn" href="lab.html?lab=${next.id}">Next lab ▶</a>` : ""}<span class="caption">${esc(l.runs)}</span></div>
+    <div class="labhead"><a class="btn" href="${l.prompts}">Open the prompts for this lab ↗</a>${prev ? `<a class="btn" href="lab.html?lab=${prev.id}">◀ Previous lab</a>` : ""}${next ? `<a class="btn" href="lab.html?lab=${next.id}">Next lab ▶</a>` : ""}<span class="caption">${esc(l.runs)}</span></div>
     <div class="task-card" style="--c:${COL[l.topic]}"><div class="lbl">The idea</div><div><b>${md(l.idea)}</b></div></div>
-    <details><summary>How this page works</summary><ol>
+    <details><summary>Lab Instructions</summary><ol>
       <li>Read the scenario: who is asking, and what the code has to do.</li>
       <li>${usesModel ? "Press <b>Simulate it live</b>. Your browser calls <b>gpt-6-luna</b> with your API key, exactly as the lab's Python code does." : "Press <b>Simulate it live</b>. This lab needs no API key: the embedding model runs in your browser."} The scenario board tells the story, the diagram and the code light the step that is running, and the live output prints every line.</li>
       <li>${usesModel ? "Watch <b>the list of items</b>: it is everything the model sees. It grows with every function_call and function_call_output, and goes up again on every call." : "Watch the <b>tiles</b>: each chunk of text with its distance to your question."}</li>

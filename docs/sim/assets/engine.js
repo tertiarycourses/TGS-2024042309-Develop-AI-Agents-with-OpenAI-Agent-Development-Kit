@@ -164,7 +164,7 @@ export async function wikipediaSummary(s, topic) {
   return JSON.stringify({ title: page.title, summary: page.extract });
 }
 
-// The tool schemas, word for word from web_tools.py: the model reads only these, never the code.
+// The tool schemas, word for word from tools.py: the model reads only these, never the code.
 export const SEARCH_SCHEMA = {
   description: "Search the web for current information. Use it for news, prices and anything recent.",
   parameters: { type: "object", properties: { query: { type: "string", description: "What to search for." } }, required: ["query"] },

@@ -2,6 +2,7 @@
 //   while True: call the model -> keep its output -> no function_call? stop -> else run each tool, append, go again.
 // (Lab 1F and the RAG labs use the same loop from assets/engine.js: runAgent.)
 
+const INSTRUCTIONS = "Answer the question and name the sources you used. Check facts with your tools: pick the tool whose description fits.";   // the same in loop.py and agent_sdk.py
 const MERLION = "Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences.";
 
 export default {
@@ -27,33 +28,40 @@ export default {
         { id: "end", icon: "🏁", t: "The answer", s: "no function_call: break", out: true } ] },
     ],
   },
-  after: `<h4>Runner.run does the same loop for you</h4>
-    <p>Step 2 of the lab replaces the whole <code>while True</code> with one line. Same tools, same model, same exit.</p>
+  after: `<h4>The same agent with Agent and Runner (agent_sdk.py)</h4>
+    <p>Step 2 of the lab builds the same agent with the OpenAI Agents SDK: the same model, the same instructions, the same two tools. Ask it the Merlion question and you see the same two <code>Tool:</code> lines. The whole <code>while True</code> loop becomes one line.</p>
     <pre class="code">from agents import Agent, Runner, function_tool
 
-@function_tool
+import tools
+
+@function_tool                      # writes the schema for you, from the type hints and the docstring
 def web_search(query: str) -> str:
     """Search the web for current information. Use it for news, prices and anything recent."""
-    return web_tools.web_search(query)
+    print("Tool: web_search", {"query": query})
+    return tools.web_search(query)
 
 @function_tool
 def wikipedia_summary(topic: str) -> str:
     """Get the summary of one Wikipedia page. Use it for background facts about a person, place or thing."""
-    return web_tools.wikipedia_summary(topic)
+    print("Tool: wikipedia_summary", {"topic": topic})
+    return tools.wikipedia_summary(topic)
 
-agent = Agent(name="Researcher", model="gpt-6-luna",
-              instructions="Answer the question. Use your tools when you need facts. Name the source you used.",
+agent = Agent(name="Researcher", model="gpt-6-luna", instructions=INSTRUCTIONS,
               tools=[web_search, wikipedia_summary])
 
 question = input("You: ")
-result = Runner.run_sync(agent, question)           # call the model, run the tools, repeat until done
+result = Runner.run_sync(agent, question, max_turns=10)    # loop.py's whole while loop, plus a brake
 print(result.final_output)</pre>
-    <table class="cmpt"><tr><th>loop.py (what you just watched)</th><th>Runner.run</th></tr>
-      <tr><td><code>client.responses.create(…, tools=TOOLS, input=items)</code></td><td>the same call, every turn</td></tr>
-      <tr><td><code>if not calls: break</code></td><td>stops when the output has no function_call; the text is <code>result.final_output</code></td></tr>
-      <tr><td><code>FUNCTIONS[call.name](**json.loads(call.arguments))</code></td><td>runs your <code>@function_tool</code>; the docstring is the description</td></tr>
-      <tr><td><code>items.append({"type": "function_call_output", …})</code></td><td>done for you, same call_id</td></tr>
-      <tr><td>no brake at all</td><td><code>max_turns</code> (default 10), then MaxTurnsExceeded</td></tr></table>`,
+    <h4>Same answer, so why use Agent?</h4>
+    <table class="cmpt"><tr><th>loop.py: you write it</th><th>agent_sdk.py: Agent + Runner</th></tr>
+      <tr><td><code>while True</code> … <code>if not calls: break</code></td><td><code>Runner.run_sync(agent, question)</code>; the answer is <code>result.final_output</code></td></tr>
+      <tr><td><code>items</code>, <code>function_call_output</code> and the matching <code>call_id</code></td><td>kept for you, every turn</td></tr>
+      <tr><td>a JSON schema per tool, by hand, in tools.py</td><td><code>@function_tool</code> builds it from the type hints and the docstring</td></tr>
+      <tr><td><code>FUNCTIONS[call.name](**json.loads(call.arguments))</code></td><td>Runner finds and calls the right function</td></tr>
+      <tr><td>no brake at all</td><td><code>max_turns</code> (default 10), then MaxTurnsExceeded</td></tr>
+      <tr><td><code>tool_choice="required"</code> would loop forever</td><td>Runner resets it to auto after a tool call, so the run ends</td></tr>
+      <tr><td>your own print lines</td><td>tracing: every run appears under Traces in the OpenAI dashboard</td></tr></table>
+    <p><b>loop.py is how an agent works; Agent is what you build with.</b> Guardrails (Topic 3), MCP servers (Topic 4) and hand-offs to other agents (Topic 5) all plug into the Agent object, so you never rewrite the loop.</p>`,
 
   async run(s, E) {
     const question = s.question || MERLION;
@@ -69,7 +77,7 @@ print(result.final_output)</pre>
     await s.step("start");
     for (let turn = 1; turn <= 10; turn++) {               // loop.py says while True; we stop at 10, like Runner.run's max_turns
       await s.step("call");
-      response = await E.callModel(s, { tools: TOOLS, input: [...items] });
+      response = await E.callModel(s, { instructions: INSTRUCTIONS, tools: TOOLS, input: [...items] });
       items.push(...response.output);                      // items += response.output: keep the model's turn
       const calls = E.functionCalls(response);             // [item for item in response.output if item.type == "function_call"]
       await s.step("check");
@@ -82,7 +90,7 @@ print(result.final_output)</pre>
       }
       for (const call of calls) {                          // run every tool, report back under the same call_id
         const args = JSON.parse(call.arguments);
-        s.log(`tool: ${call.name} ${JSON.stringify(args)}`, "call");
+        s.log(`Tool: ${call.name} ${JSON.stringify(args)}`, "call");
         await s.step("tool");
         const result = await FUNCTIONS[call.name].run(args);
         s.log(`  <- ${E.short(result, 150)}`, "result");

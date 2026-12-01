@@ -36,14 +36,14 @@
    },
    {
     "label": "1D",
-    "title": "A second tool: Wikipedia",
+    "title": "A chatbot with two tools: web search and Wikipedia",
     "prompts": "../lab-01d.html",
     "sim": "1d",
     "status": "live"
    },
    {
     "label": "1E",
-    "title": "The agentic loop, then Runner.run",
+    "title": "The agentic loop by hand, then with Agent and Runner",
     "prompts": "../lab-01e.html",
     "sim": "1e",
     "status": "live"

@@ -196,7 +196,7 @@ export async function mountHandsOn(el, id, opts = {}) {
 export async function mainFile(id, prefer) {
   const L = (await handsOnData()).labs[String(id).toLowerCase()];
   if (!L || !L.files.length) return null;
-  return L.files.find((f) => f.name === prefer) || L.files.find((f) => f.name.endsWith(".py") && !/web_tools/.test(f.name)) || L.files[0];
+  return L.files.find((f) => f.name === prefer) || L.files.find((f) => f.name.endsWith(".py") && !/^(web_)?tools(_1c)?\.py$/.test(f.name)) || L.files[0];
 }
 
 // Pages that only need the section: <div data-handson="1a"></div> and this module.

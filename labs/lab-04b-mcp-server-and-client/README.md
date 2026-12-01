@@ -23,7 +23,7 @@ Paste this prompt into Codex:
 Create web_tools.py with two plain functions. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env with python-dotenv at the top. web_search(query: str) -> str sends httpx.post("https://api.firecrawl.dev/v2/search", headers={"Authorization": "Bearer " + os.environ["FIRECRAWL_API_KEY"]}, json={"query": query, "limit": 3}, timeout=30) and returns json.dumps of the title, url and description of each result in response.json()["data"]["web"]. wikipedia_summary(topic: str) -> str sends httpx.get to https://en.wikipedia.org/api/rest_v1/page/summary/ plus the topic with spaces replaced by underscores, with follow_redirects=True, timeout=30 and the header User-Agent set to "CourseLab/1.0 (" + os.environ["WIKIPEDIA_CONTACT"] + ")", and returns json.dumps of the page's title and extract. (These are the two tools from Labs 1C and 1D.)
 ```
 
-**Checkpoint.** `web_tools.py` holds `web_search` and `wikipedia_summary`, exactly as in Topic 1.
+**Checkpoint.** `web_tools.py` holds `web_search` and `wikipedia_summary`: the same two functions as Topic 1's `tools.py`, in a file of their own for this project.
 
 ## Step 2 · Write mcp_server.py
 

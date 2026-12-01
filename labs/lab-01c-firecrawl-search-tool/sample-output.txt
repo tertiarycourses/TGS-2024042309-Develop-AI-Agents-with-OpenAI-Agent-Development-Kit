@@ -1,6 +1,6 @@
 Reference runs, 1 Dec 2026.
-The chatbot version of ask_web.py (system prompt, tool_choice="required", history) was checked offline on 1 Dec 2026 against a stand-in API; a live run is pending (the course's OpenAI key was invalidated that day). Run it with your own key: your output is the reference.
-Below: a live run of web_tools.py (the search tool on its own), recorded earlier on 1 Dec 2026.
+The chatbot version of ask_llm.py (system prompt, tool_choice="auto", history) was checked offline on 1 Dec 2026 against a stand-in API; a live run is pending (the course's OpenAI key was invalidated that day). Run it with your own key: your output is the reference.
+Below: a live run of the search tool on its own, recorded earlier on 1 Dec 2026 when tools.py was still called web_tools.py (same function).
 ----------------------------------------------------------------------------------------------------
 
 $ uv run web_tools.py

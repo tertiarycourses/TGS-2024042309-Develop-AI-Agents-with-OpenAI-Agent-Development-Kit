@@ -11,12 +11,12 @@ const step = (plan, k) => plan[Math.min(k, plan.length - 1)];
 
 // Each plan: what the model "returns" after k function_call_outputs are in the list.
 const PLANS = [
-  [/What is Firecrawl\?/, [() => fc("web_search", { query: "Firecrawl web data API" }), () => msg("(mock) Firecrawl is a web data API for AI agents: it searches, scrapes and crawls websites (firecrawl.dev).")]],
-  [/Who makes it\?/, [() => fc("web_search", { query: "Firecrawl company who makes Firecrawl" }), () => msg("(mock) The search results name the company behind Firecrawl (firecrawl.dev).")]],
+  [/latest news about OpenAI/, [() => fc("web_search", { query: "OpenAI latest news announcements" }), () => msg("(mock) The search results list this week's OpenAI announcements, each with its source URL.")]],
+  [/What is 2 \+ 2/, [() => msg("4")]],
   [/what Firecrawl is/, [() => fc("web_search", { query: "Firecrawl what is Firecrawl official website" }), () => msg("Firecrawl is a web data API that lets developers search, scrape, and crawl websites to provide data for AI agents and applications.")]],
   [/latest release of the openai-agents/, [() => fc("web_search", { query: "openai-agents Python package latest release" }), () => fc("web_search", { query: "openai-agents latest release changelog what changed" })]],
-  [/Marina Bay Sands/, [() => fc("wikipedia_summary", { topic: "Marina Bay Sands" }), () => msg("Marina Bay Sands is an integrated resort and landmark in Singapore, featuring a hotel, casino, shopping mall, convention centre, museum, and the rooftop Sands SkyPark.")]],
-  [/newest version of the openai-agents/, [() => fc("web_search", { query: "openai-agents PyPI latest version" }), () => msg("PyPI lists the newest openai-agents release on its project page, pypi.org/project/openai-agents.")]],
+  [/first president of Singapore/, [() => fc("wikipedia_summary", { topic: "Yusof Ishak" }), () => msg("(mock) Yusof Ishak was the first President of Singapore, from 1965 to 1970 (Wikipedia: Yusof Ishak).")]],
+  [/Jensen Huang resign/, [() => fc("web_search", { query: "Nvidia CEO Jensen Huang resignation November 2026" }), () => msg("(mock) Nvidia announced on 12 Nov 2026 that Jensen Huang had resigned as CEO and named CFO Colette Kress interim CEO; reports tied it to his personal conduct. The board reinstated him about 11 days later (Reuters, CNN, BBC).")]],
   [/Look up the Merlion/, [() => fc("wikipedia_summary", { topic: "Merlion" }), () => fc("web_search", { query: "where does original Merlion statue stand today original Merlion statue Singapore location" }),
     () => msg("The Merlion is Singapore’s official mascot, depicted with a lion’s head and a fish’s body. The original statue now stands at Merlion Park near One Fullerton, overlooking Marina Bay.")]],
   [/what a merlion is/, [() => fc("wikipedia_summary", { topic: "Merlion" }), () => msg("According to Wikipedia, a merlion is a mythical creature with the head of a lion and the body of a fish, and the official mascot of Singapore.")]],

@@ -175,7 +175,17 @@ export async function lab() {
   const loopSrc = engineSrc.slice(engineSrc.indexOf("export async function runAgent"), engineSrc.indexOf("// ---- The two real tools"));
   const callSrc = engineSrc.slice(engineSrc.indexOf("export const MODEL"), engineSrc.indexOf("export function makeSession")) + "...\n\n" +
     engineSrc.slice(engineSrc.indexOf("// One Responses API call."), engineSrc.indexOf("export const short"));
-  const idx = D.labs.indexOf(l), prev = D.labs[idx - 1], next = D.labs[idx + 1];
+  // Previous/next follow the course order in topics.json, not just the labs that have a simulator:
+  // after the last simulator (2E) "Next lab" goes on to Lab 3A's prompt page.
+  const seq = D.topics.flatMap((t) => [...t.small, t.demo]);
+  const at = seq.findIndex((e) => e.label === l.label);
+  const nav = (e) => {
+    if (!e) return null;
+    const s = e.sim && D.labs.find((x) => x.id === e.sim);
+    return s ? { href: `lab.html?lab=${s.id}`, label: s.label, short: s.short, tip: "" }
+             : { href: e.prompts, label: e.label, short: e.title, tip: ' title="Simulator coming soon: opens this lab\'s prompt page"' };
+  };
+  const prev = nav(seq[at - 1]), next = nav(seq[at + 1]);
   const mode = spec.loop || "full";
   const usesModel = spec.model !== false;
   const code = spec.code || LOOP;
@@ -184,10 +194,10 @@ export async function lab() {
   const diagramTitle = { full: "The agentic loop: watch it go round", round: "One round of the loop, and no more", single: "One request, one answer: no tools, no loop", chat: "A chatbot: one call per message, the whole list every time", pipeline: spec.pipelineTitle || "The pipeline" }[mode];
   document.title = `Lab ${l.label}: ${l.title} · Simulator`;
   $("main").innerHTML = `
-    <div class="toprow"><a class="crumb" href="index.html">◀ All simulators</a><span class="labnav">${prev ? `<a class="crumb" href="lab.html?lab=${prev.id}">◀ Previous lab: Lab ${prev.label}</a>` : ""}${next ? `<a class="crumb" href="lab.html?lab=${next.id}">Next lab: Lab ${next.label} ▶</a>` : ""}</span></div>
+    <div class="toprow"><a class="crumb" href="index.html">◀ All simulators</a><span class="labnav">${prev ? `<a class="crumb" href="${prev.href}"${prev.tip}>◀ Previous lab: Lab ${prev.label}</a>` : ""}${next ? `<a class="crumb" href="${next.href}"${next.tip}>Next lab: Lab ${next.label} ▶</a>` : ""}</span></div>
     <div class="kicker" style="color:${COL[l.topic]}">Topic ${l.topic} · ${esc(topic?.name)} · Lab ${l.label}${l.main ? " · the main lab" : ""}</div>
     <h1>Lab ${l.label}: ${esc(l.title)}</h1>
-    <div class="labhead"><a class="btn" href="${l.prompts}">Open the prompts for this lab ↗</a>${prev ? `<a class="btn" href="lab.html?lab=${prev.id}">◀ Previous lab</a>` : ""}${next ? `<a class="btn" href="lab.html?lab=${next.id}">Next lab ▶</a>` : ""}<span class="caption">${esc(l.runs)}</span></div>
+    <div class="labhead"><a class="btn" href="${l.prompts}">Open the prompts for this lab ↗</a>${prev ? `<a class="btn" href="${prev.href}"${prev.tip}>◀ Previous lab</a>` : ""}${next ? `<a class="btn" href="${next.href}"${next.tip}>Next lab ▶</a>` : ""}<span class="caption">${esc(l.runs)}</span></div>
     <div class="task-card" style="--c:${COL[l.topic]}"><div class="lbl">The idea</div><div><b>${md(l.idea)}</b></div></div>
     <details><summary>Lab Instructions</summary><ol>
       <li>Read the scenario: who is asking, and what the code has to do.</li>
@@ -235,7 +245,7 @@ Content-Type: application/json
     </details>`}
     <div id="result"></div>
     <div id="handson"></div>
-    <div class="navrow">${prev ? `<a href="lab.html?lab=${prev.id}">◀ Lab ${prev.label}: ${esc(prev.short)}</a>` : "<span></span>"}${next ? `<a href="lab.html?lab=${next.id}">Lab ${next.label}: ${esc(next.short)} ▶</a>` : "<span></span>"}</div>
+    <div class="navrow">${prev ? `<a href="${prev.href}"${prev.tip}>◀ Lab ${prev.label}: ${esc(prev.short)}</a>` : "<span></span>"}${next ? `<a href="${next.href}"${next.tip}>Lab ${next.label}: ${esc(next.short)} ▶</a>` : "<span></span>"}</div>
     <footer>Built from <code>labs/${esc(l.folder)}</code>. © Tertiary Infotech Academy Pte Ltd · UEN 201200696W · CasaLuma Home and its customers are fictional.</footer>`;
 
   mountHandsOn($("#handson"), l.id);

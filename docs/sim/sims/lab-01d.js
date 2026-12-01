@@ -11,6 +11,7 @@ export default {
   codeCaption: "ask_two.py, with the line executing now highlighted",
   code: [
     ["", "TOOLS = [SEARCH_SCHEMA, WIKIPEDIA_SCHEMA]      # both descriptions go up"],
+    ["start", "question = input(\"You: \")             # type your question and press Enter"],
     ["start", "items = [{\"role\": \"user\", \"content\": question}]"],
     ["call", "first = client.responses.create(model=\"gpt-6-luna\", tools=TOOLS, input=items)"],
     ["check", "items += first.output"],
@@ -48,14 +49,14 @@ export default {
     const picked = (r) => r.calls1.map((c) => c.name);
 
     s.log("== Case 1: a background fact", "note");
-    s.log(`$ uv run ask_two.py "${CASE_1}"`, "note");
+    s.log("$ uv run ask_two.py", "note"); s.log(`You: ${CASE_1}`, "note");
     s.show("q1", "asked", "done");
     const r1 = await oneRound(s, E, CASE_1, tools);
     s.show("a1", picked(r1).join(", ") || "no tool", picked(r1).includes("wikipedia_summary") ? "good" : "bad");
     await s.pause({ title: "Case 1 finished", outcome: `The model named **${picked(r1).join(", ") || "no tool"}**. Answer: "${E.short(r1.text, 160)}"`, next: "Case 2: something recent" });
 
     s.log("== Case 2: something recent", "note");
-    s.log(`$ uv run ask_two.py "${CASE_2}"`, "note");
+    s.log("$ uv run ask_two.py", "note"); s.log(`You: ${CASE_2}`, "note");
     s.show("q2", "asked", "done");
     const r2 = await oneRound(s, E, CASE_2, tools);
     s.show("a2", picked(r2).join(", ") || "no tool", picked(r2).includes("web_search") ? "good" : "bad");

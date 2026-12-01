@@ -1,4 +1,4 @@
-# Develop AI Agents with OpenAI Agent Development Kit: Learner Guide v8.1
+# Develop AI Agents with OpenAI Agent Development Kit: Learner Guide v8.2
 
 Course code TGS-2024042309 · 1 Dec 2026 · Tertiary Infotech Academy Pte Ltd (UEN 201200696W)
 
@@ -16,7 +16,7 @@ You build one AI agent across two days: Luma, the customer support agent of Casa
 
 - Codex, which creates files and runs commands for you: in the ChatGPT desktop app, or the Codex extension in VS Code.
 - An OpenAI API key and a Firecrawl API key. Paste them into the project's .env file in your editor, never into the AI chat.
-- Each topic: a simulation first, small labs in their own folder, a demo lab, then your own build for the PP and a 5-question quiz. The demo labs 1F to 4D share one folder, casaluma-agent; Lab 5D starts a new one, research-team.
+- Each topic: a simulation first, small labs in their own folder, a demo lab, then your own build for the PP and a scenario quiz in the LMS. The demo labs 1F to 4D share one folder, casaluma-agent; Lab 5D starts a new one, research-team.
 - The lab prompt pages, one per lab, with a Copy button on every prompt and command: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/
 - The agents use gpt-6-luna, OpenAI's efficient GPT-6 model (US$0.10 per million input tokens, US$0.50 per million output tokens on 28 Nov 2026).
 
@@ -99,13 +99,14 @@ curl https://api.openai.com/v1/responses \
 
 *About 7 minutes. Copy the prompts from the Lab 1A page, run the command, match the checkpoint.*
 
-Lab 1A: Send your first prompt to gpt-6-luna. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01a.html, paste each prompt into Codex and run the command under it. Step the matching simulation first: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1a. The terminal panel is a live run of the reference solution on 1 Dec 2026; replies are worded differently on every run. One POST request: A prompt goes up, a response comes down. Nothing else happens. You pay in tokens: 16 in, 56 out. Every call reports its own cost. 13 lines of Python: Plain code: no functions, no error handling, nothing to hide the idea.
+Lab 1A: Send your first prompt to gpt-6-luna. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01a.html, paste each prompt into Codex and run the command under it. Step the matching simulation first: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1a. The terminal panel is a live run of the reference solution on 1 Dec 2026; replies are worded differently on every run. One POST request: A prompt goes up, a response comes down. Nothing else happens. You pay in tokens: 16 in, 27 out. Every call reports its own cost. 12 lines of Python: Type a prompt, read the answer. Plain code: no functions, no error handling.
 
 ```text
-$ uv run hello.py "In one sentence, what is an AI agent?"
-An AI agent is a system that perceives its environment
-and takes actions to achieve specified goals.
-16 tokens in, 56 tokens out
+$ uv run hello.py
+You: In one sentence, what is an AI agent?
+AI: An AI agent is a system that perceives its environment,
+makes decisions, and takes actions to achieve a goal.
+16 tokens in, 27 tokens out
 ```
 
 #### Sampling: how the model picks the next word
@@ -243,11 +244,12 @@ Lab 1C gives the model its first tool: a web search through Firecrawl. Firecrawl
 
 *About 7 minutes. Copy the prompts from the Lab 1C page, run the command, match the checkpoint.*
 
-Lab 1C: One tool: web search with Firecrawl. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01c.html, paste each prompt into Codex and run the command under it. Step the matching simulation first: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1c. The terminal panel is a live run of the reference solution on 1 Dec 2026; replies are worded differently on every run. A tool is a function: Plain Python plus a description the model can read. The model asks: It returns a function_call. Your code runs the search. Two calls, one answer: Call 2 carries the question, the request and the result.
+Lab 1C: One tool: web search with Firecrawl. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01c.html, paste each prompt into Codex and run the command under it. Step the matching simulation first: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1c. The terminal panel is a live run of the reference solution on 1 Dec 2026; replies are worded differently on every run. The Lab 1C search was recorded earlier on 1 Dec 2026, when the script took the question on the command line; re-run it once FIRECRAWL_API_KEY is set. A tool is a function: Plain Python plus a description the model can read. The model asks: It returns a function_call. Your code runs the search. Two calls, one answer: Call 2 carries the question, the request and the result.
 
 ```text
-$ uv run ask_web.py "Search the web and tell me in one
-  sentence what Firecrawl is."
+$ uv run ask_web.py
+You: Search the web and tell me in one
+  sentence what Firecrawl is.
 tool: web_search Firecrawl what is Firecrawl official website
 Firecrawl is a web data API that lets developers search,
 scrape, and crawl websites to provide data for AI agents
@@ -261,8 +263,9 @@ and applications.
 Lab 1D: A second tool: Wikipedia. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01d.html, paste each prompt into Codex and run the command under it. Step the matching simulation first: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1d. The terminal panel is a live run of the reference solution on 1 Dec 2026; replies are worded differently on every run. The description routes: Two tools, no if-statement. The model picks from your wording. One dict runs either: FUNCTIONS[item.name](**arguments): whichever tool it chose. Say who is calling: Wikipedia refuses scripts with no contact in the request.
 
 ```text
-$ uv run ask_two.py "In one sentence, what is Marina Bay
-  Sands? Use Wikipedia."
+$ uv run ask_two.py
+You: In one sentence, what is Marina Bay
+  Sands? Use Wikipedia.
 tool: wikipedia_summary {'topic': 'Marina Bay Sands'}
 Marina Bay Sands is an integrated resort and landmark in
 Singapore, featuring a hotel, casino, shopping mall,
@@ -294,7 +297,7 @@ This is the algorithm A1 asks you to analyse, and the idea the rest of the cours
 
 #### Watch one refund go round the loop
 
-*Open the loop simulator, answer the question, then step Mei Lin's cracked $120 lamp through Luma.*
+*Open the loop simulator, read the scenario, then step Mei Lin's cracked $120 lamp through Luma.*
 
 Run this before any code. The simulator replays the reference solution on the four Lab 1F customer cases: the tool calls, arguments and results are the real ones from the lab's sample output, and only the final reply wording is illustrative. Watch three things: the list of items grows by two for every tool call, the loop stops only when the output has no function_call, and in the $780 case the loop works perfectly while the business rule is broken. Open it at https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html
 
@@ -411,8 +414,9 @@ Runner.run(agent, input) is the agentic loop packaged. The SDK's own documentati
 Lab 1E: The agentic loop, then Runner.run. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01e.html, paste each prompt into Codex and run the command under it. Step the matching simulation first: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1e. The terminal panel is a live run of the reference solution on 1 Dec 2026; replies are worded differently on every run. Loop until no tool call: Three model calls, two tools, one answer. The list grows: 2, 4, 6 items: everything is resent each time. Runner.run_sync: agent_sdk.py does the same with no while loop of yours.
 
 ```text
-$ uv run loop.py "Look up the Merlion on Wikipedia, then
-  search the web for where the original statue stands."
+$ uv run loop.py
+You: Look up the Merlion on Wikipedia, then
+  search the web for where the original statue stands.
 2 items so far, 1 tool call(s)
 tool: wikipedia_summary {'topic': 'Merlion'}
 4 items so far, 1 tool call(s)
@@ -560,11 +564,11 @@ Analysing an LLM application means separating the model's judgement from determi
 
 ### Lab 1A: Send your first prompt to gpt-6-luna
 
-**Goal:** One prompt in, one answer out. The smallest program that talks to a large language model.
+**Goal:** Type a prompt, get an answer back. The smallest program that talks to a large language model.
 
 > Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Warm-up lab A of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
 
-**One prompt in, one answer out. The smallest program that talks to a large language model.**
+**Type a prompt, get an answer back. The smallest program that talks to a large language model.**
 
 **Lab page:** https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01a.html
 
@@ -613,18 +617,28 @@ Then show me the file tree, and tell me to open .env in the editor and paste my 
 Paste this prompt into Codex:
 
 ```text
-Create hello.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. It loads .env, creates client = OpenAI(), sends sys.argv[1] to the model with one call, response = client.responses.create(model="gpt-6-luna", input=sys.argv[1]), prints response.output_text, then prints response.usage.input_tokens and response.usage.output_tokens on one line.
+Create hello.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. It loads .env and creates client = OpenAI(). It asks the user for a prompt with prompt = input("You: "), sends it to the model with one call, response = client.responses.create(model="gpt-6-luna", input=prompt), prints "AI:" and response.output_text, then prints response.usage.input_tokens and response.usage.output_tokens on one line.
 ```
 
 Run it in your terminal:
 
 ```bash
-uv run hello.py "In one sentence, what is an AI agent?"
+uv run hello.py
 ```
 
-**Checkpoint.** One sentence of answer, then a line such as `16 tokens in, 56 tokens out`. About 13 lines of code.
+**Checkpoint.** `You:` appears and waits. Type `In one sentence, what is an AI agent?` and press Enter. You get `AI:` and one sentence, then a line such as `16 tokens in, 27 tokens out`. About 12 lines of code.
 
-### Lab 1A · Step 3 · Send the same request with curl
+### Lab 1A · Step 3 · Ask a follow-up
+
+Run it in your terminal:
+
+```bash
+uv run hello.py
+```
+
+**Checkpoint.** Type `Shorter, please.` and press Enter. The model does not know what to shorten: this run sent only those two words, and the model keeps nothing from the run before. Every call starts from nothing. Lab 1B fixes that with a list.
+
+### Lab 1A · Step 4 · Send the same request with curl
 
 Run it in your terminal:
 
@@ -658,7 +672,8 @@ curl https://api.openai.com/v1/responses \
 
 > **Test it: Lab 1A is done when**
 > - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example and AGENTS.md. Now open .env in your editor and paste your OpenAI API key after OPENAI_API_KEY= and your Firecrawl API key after FIRECRAWL_API_KEY= (you use it from Lab 1C). Never paste a key into the AI chat.
-> - [ ] One sentence of answer, then a line such as 16 tokens in, 56 tokens out. About 13 lines of code.
+> - [ ] You: appears and waits. Type In one sentence, what is an AI agent? and press Enter. You get AI: and one sentence, then a line such as 16 tokens in, 27 tokens out. About 12 lines of code.
+> - [ ] Type Shorter, please. and press Enter. The model does not know what to shorten: this run sent only those two words, and the model keeps nothing from the run before. Every call starts from nothing. Lab 1B fixes that with a list.
 > - [ ] A JSON document comes back. Find "output": a list of items, with your answer in a message item. Find "usage": the tokens you are billed for. On Windows PowerShell, skip this step and watch it in the simulation.
 
 ### Lab 1B: A terminal chatbot that remembers
@@ -778,16 +793,16 @@ uv run web_tools.py
 Paste this prompt into Codex:
 
 ```text
-Create ask_web.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. Start items as a list with the user's question from sys.argv[1]. Call 1: first = client.responses.create(model="gpt-6-luna", tools=[SEARCH_SCHEMA], input=items). Add first.output to items. For each item in first.output whose type is "function_call": read the query with json.loads(item.arguments)["query"], print it, call web_search(query), and append {"type": "function_call_output", "call_id": item.call_id, "output": result} to items. Call 2: call the model again with the longer list and print its output_text.
+Create ask_web.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. Ask for the question with question = input("You: ") and start items as a list with it as a user message. Call 1: first = client.responses.create(model="gpt-6-luna", tools=[SEARCH_SCHEMA], input=items). Add first.output to items. For each item in first.output whose type is "function_call": read the query with json.loads(item.arguments)["query"], print it, call web_search(query), and append {"type": "function_call_output", "call_id": item.call_id, "output": result} to items. Call 2: call the model again with the longer list and print its output_text.
 ```
 
 Run it in your terminal:
 
 ```bash
-uv run ask_web.py "Search the web and tell me in one sentence what Firecrawl is."
+uv run ask_web.py
 ```
 
-**Checkpoint.** A `tool: web_search ...` line, then a one-sentence answer built from the results. Two model calls, one tool run.
+**Checkpoint.** At `You:` type `Search the web and tell me in one sentence what Firecrawl is.` and press Enter. A `tool: web_search ...` line, then a one-sentence answer built from the results. Two model calls, one tool run.
 
 ### Lab 1C · What just happened
 
@@ -805,11 +820,11 @@ uv run ask_web.py "Search the web and tell me in one sentence what Firecrawl is.
 | `sample-output.txt` | a live run on gpt-6-luna |
 | `Lab-01c-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail. The Lab 1C search was recorded earlier on 1 Dec 2026, when the script took the question on the command line; re-run it once FIRECRAWL_API_KEY is set.
 
 > **Test it: Lab 1C is done when**
 > - [ ] A JSON list of three results with titles and URLs. No model was involved: a tool is ordinary code. A KeyError for FIRECRAWL_API_KEY means .env has no Firecrawl key yet: paste yours in.
-> - [ ] A tool: web_search ... line, then a one-sentence answer built from the results. Two model calls, one tool run.
+> - [ ] At You: type Search the web and tell me in one sentence what Firecrawl is. and press Enter. A tool: web_search ... line, then a one-sentence answer built from the results. Two model calls, one tool run.
 
 ### Lab 1D: A second tool: Wikipedia
 
@@ -859,10 +874,10 @@ Copy ask_web.py to ask_two.py and change it to offer both tools: TOOLS = [SEARCH
 Run it in your terminal:
 
 ```bash
-uv run ask_two.py "In one sentence, what is Marina Bay Sands? Use Wikipedia."
+uv run ask_two.py
 ```
 
-**Checkpoint.** `tool: wikipedia_summary {'topic': 'Marina Bay Sands'}`, then a one-sentence answer. Ask for something recent instead and it picks `web_search`.
+**Checkpoint.** At `You:` type `In one sentence, what is Marina Bay Sands? Use Wikipedia.` and press Enter. `tool: wikipedia_summary {'topic': 'Marina Bay Sands'}`, then a one-sentence answer. Run it again and ask for something recent, such as `What is the newest version of the openai-agents package?`: it picks `web_search`.
 
 ### Lab 1D · What just happened
 
@@ -883,7 +898,7 @@ uv run ask_two.py "In one sentence, what is Marina Bay Sands? Use Wikipedia."
 
 > **Test it: Lab 1D is done when**
 > - [ ] Two lines: the search results and the Singapore summary. A KeyError for WIKIPEDIA_CONTACT means .env has no contact yet: put your own email there. Wikipedia refuses scripts that do not say who is calling.
-> - [ ] tool: wikipedia_summary {'topic': 'Marina Bay Sands'}, then a one-sentence answer. Ask for something recent instead and it picks web_search.
+> - [ ] At You: type In one sentence, what is Marina Bay Sands? Use Wikipedia. and press Enter. tool: wikipedia_summary {'topic': 'Marina Bay Sands'}, then a one-sentence answer. Run it again and ask for something recent, such as What is the newest version of the openai-agents package?: it picks web_search.
 
 ### Lab 1E: The agentic loop, then Runner.run
 
@@ -911,32 +926,32 @@ Watch it first: open the [simulation for Lab 1E](https://tertiarycourses.github.
 Paste this prompt into Codex:
 
 ```text
-Create loop.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. Start items with the user's question from sys.argv[1]. In a while True loop: response = client.responses.create(model="gpt-6-luna", tools=[SEARCH_SCHEMA, WIKIPEDIA_SCHEMA], input=items); add response.output to items; collect the function_call items into calls; print how many items there are so far and how many tool calls; break if there are no calls; otherwise for each call read the arguments with json.loads, print the tool name and arguments, run FUNCTIONS[call.name](**arguments) and append the function_call_output with the same call_id. After the loop print response.output_text.
+Create loop.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. Ask for the question with question = input("You: ") and start items with it as a user message. In a while True loop: response = client.responses.create(model="gpt-6-luna", tools=[SEARCH_SCHEMA, WIKIPEDIA_SCHEMA], input=items); add response.output to items; collect the function_call items into calls; print how many items there are so far and how many tool calls; break if there are no calls; otherwise for each call read the arguments with json.loads, print the tool name and arguments, run FUNCTIONS[call.name](**arguments) and append the function_call_output with the same call_id. After the loop print response.output_text.
 ```
 
 Run it in your terminal:
 
 ```bash
-uv run loop.py "Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences."
+uv run loop.py
 ```
 
-**Checkpoint.** `2 items so far, 1 tool call(s)`, then 4, then `6 items so far, 0 tool call(s)` and the answer. Two tools, one after the other, and no code of yours chose the order.
+**Checkpoint.** At `You:` type `Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences.` and press Enter. `2 items so far, 1 tool call(s)`, then 4, then `6 items so far, 0 tool call(s)` and the answer. Two tools, one after the other, and no code of yours chose the order.
 
 ### Lab 1E · Step 2 · Let the Agents SDK run the loop
 
 Paste this prompt into Codex:
 
 ```text
-Create agent_sdk.py with the OpenAI Agents SDK. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. from agents import Agent, Runner, function_tool. Write two functions decorated with @function_tool, web_search(query: str) -> str and wikipedia_summary(topic: str) -> str, each with a one-line docstring that repeats the tool's description and a body that returns the matching web_tools function. Create agent = Agent(name="Researcher", model="gpt-6-luna", instructions="Answer the question. Use your tools when you need facts. Name the source you used.", tools=[web_search, wikipedia_summary]). Then result = Runner.run_sync(agent, sys.argv[1]) and print result.final_output.
+Create agent_sdk.py with the OpenAI Agents SDK. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. from agents import Agent, Runner, function_tool. Write two functions decorated with @function_tool, web_search(query: str) -> str and wikipedia_summary(topic: str) -> str, each with a one-line docstring that repeats the tool's description and a body that returns the matching web_tools function. Create agent = Agent(name="Researcher", model="gpt-6-luna", instructions="Answer the question. Use your tools when you need facts. Name the source you used.", tools=[web_search, wikipedia_summary]). Ask for the question with question = input("You: "), then result = Runner.run_sync(agent, question) and print result.final_output.
 ```
 
 Run it in your terminal:
 
 ```bash
-uv run agent_sdk.py "Use Wikipedia to tell me in one sentence what a merlion is."
+uv run agent_sdk.py
 ```
 
-**Checkpoint.** A one-sentence answer that names Wikipedia. No while loop in your file: `Runner.run_sync` ran it.
+**Checkpoint.** At `You:` type `Use Wikipedia to tell me in one sentence what a merlion is.` and press Enter. A one-sentence answer that names Wikipedia. No while loop in your file: `Runner.run_sync` ran it.
 
 ### Lab 1E · What just happened
 
@@ -957,8 +972,8 @@ uv run agent_sdk.py "Use Wikipedia to tell me in one sentence what a merlion is.
 **Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
 
 > **Test it: Lab 1E is done when**
-> - [ ] 2 items so far, 1 tool call(s), then 4, then 6 items so far, 0 tool call(s) and the answer. Two tools, one after the other, and no code of yours chose the order.
-> - [ ] A one-sentence answer that names Wikipedia. No while loop in your file: Runner.run_sync ran it.
+> - [ ] At You: type Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences. and press Enter. 2 items so far, 1 tool call(s), then 4, then 6 items so far, 0 tool call(s) and the answer. Two tools, one after the other, and no code of yours chose the order.
+> - [ ] At You: type Use Wikipedia to tell me in one sentence what a merlion is. and press Enter. A one-sentence answer that names Wikipedia. No while loop in your file: Runner.run_sync ran it.
 
 ### Lab 1F: Customer resolution agent and shop chatbot
 

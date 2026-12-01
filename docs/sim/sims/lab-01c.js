@@ -11,6 +11,7 @@ export default {
   labels: { tool: "web_search → Firecrawl" },
   codeCaption: "ask_web.py, with the line executing now highlighted",
   code: [
+    ["start", "question = input(\"You: \")             # type your question and press Enter"],
     ["start", "items = [{\"role\": \"user\", \"content\": question}]"],
     ["call", "first = client.responses.create(model=\"gpt-6-luna\", tools=[SEARCH_SCHEMA], input=items)"],
     ["check", "items += first.output                 # keep whatever the model returned"],
@@ -48,7 +49,7 @@ export default {
     const tools = { web_search: E.webTools(s).web_search };   // the schema from web_tools.py + a real Firecrawl call
 
     s.log("== Case 1: one search is enough", "note");
-    s.log(`$ uv run ask_web.py "${CASE_1}"`, "note");
+    s.log("$ uv run ask_web.py", "note"); s.log(`You: ${CASE_1}`, "note");
     s.show("q1", "asked", "done");
     const r1 = await oneRound(s, E, CASE_1, tools);
     s.show("s1", r1.ran.length ? `query: ${E.short(r1.ran[0].args.query, 40)}` : "no search asked for", r1.ran.length ? "done" : "bad");
@@ -56,7 +57,7 @@ export default {
     await s.pause({ title: "Case 1 finished", outcome: r1.calls2.length ? "Even case 1 wanted a second search this time. Read the live output." : `Two calls, ${r1.ran.length} search. The answer: "${E.short(r1.text, 160)}"`, next: "Case 2: a question that needs a second search" });
 
     s.log("== Case 2: a question that needs a second search", "note");
-    s.log(`$ uv run ask_web.py "${CASE_2}"`, "note");
+    s.log("$ uv run ask_web.py", "note"); s.log(`You: ${CASE_2}`, "note");
     s.show("q2", "asked", "done");
     const r2 = await oneRound(s, E, CASE_2, tools);
     const stuck = r2.calls2.length > 0;

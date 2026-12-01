@@ -8,7 +8,7 @@ export default {
   loop: "full",
   codeCaption: "loop.py, with the line executing now highlighted",
   ask: {
-    label: "The question (sys.argv[1])",
+    label: "Your question (what you type after You:)",
     presets: [
       { key: "merlion", label: "Two tools, one after the other", value: MERLION },
       { key: "one", label: "One tool", value: "Use Wikipedia to tell me in one sentence what a merlion is." },
@@ -45,7 +45,8 @@ agent = Agent(name="Researcher", model="gpt-6-luna",
               instructions="Answer the question. Use your tools when you need facts. Name the source you used.",
               tools=[web_search, wikipedia_summary])
 
-result = Runner.run_sync(agent, sys.argv[1])        # call the model, run the tools, repeat until done
+question = input("You: ")
+result = Runner.run_sync(agent, question)           # call the model, run the tools, repeat until done
 print(result.final_output)</pre>
     <table class="cmpt"><tr><th>loop.py (what you just watched)</th><th>Runner.run</th></tr>
       <tr><td><code>client.responses.create(…, tools=TOOLS, input=items)</code></td><td>the same call, every turn</td></tr>
@@ -58,7 +59,7 @@ print(result.final_output)</pre>
     const question = s.question || MERLION;
     const FUNCTIONS = E.webTools(s);                       // web_search -> Firecrawl, wikipedia_summary -> Wikipedia (both real)
     const TOOLS = Object.entries(FUNCTIONS).map(([name, t]) => ({ type: "function", name, description: t.description, parameters: t.parameters }));
-    s.log(`$ uv run loop.py "${question}"`, "note");
+    s.log("$ uv run loop.py", "note"); s.log(`You: ${question}`, "note");
     s.show("q", "1 item in the list", "done");
 
     const items = [{ role: "user", content: question }];

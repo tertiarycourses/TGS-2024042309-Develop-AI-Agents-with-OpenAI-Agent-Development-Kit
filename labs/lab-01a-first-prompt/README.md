@@ -2,7 +2,7 @@
 
 > Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Warm-up lab A of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
 
-**One prompt in, one answer out. The smallest program that talks to a large language model.**
+**Type a prompt, get an answer back. The smallest program that talks to a large language model.**
 
 **Lab page:** https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01a.html
 
@@ -51,18 +51,28 @@ Then show me the file tree, and tell me to open .env in the editor and paste my 
 Paste this prompt into Codex:
 
 ```text
-Create hello.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. It loads .env, creates client = OpenAI(), sends sys.argv[1] to the model with one call, response = client.responses.create(model="gpt-6-luna", input=sys.argv[1]), prints response.output_text, then prints response.usage.input_tokens and response.usage.output_tokens on one line.
+Create hello.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. It loads .env and creates client = OpenAI(). It asks the user for a prompt with prompt = input("You: "), sends it to the model with one call, response = client.responses.create(model="gpt-6-luna", input=prompt), prints "AI:" and response.output_text, then prints response.usage.input_tokens and response.usage.output_tokens on one line.
 ```
 
 Run it in your terminal:
 
 ```bash
-uv run hello.py "In one sentence, what is an AI agent?"
+uv run hello.py
 ```
 
-**Checkpoint.** One sentence of answer, then a line such as `16 tokens in, 56 tokens out`. About 13 lines of code.
+**Checkpoint.** `You:` appears and waits. Type `In one sentence, what is an AI agent?` and press Enter. You get `AI:` and one sentence, then a line such as `16 tokens in, 27 tokens out`. About 12 lines of code.
 
-## Step 3 · Send the same request with curl
+## Step 3 · Ask a follow-up
+
+Run it in your terminal:
+
+```bash
+uv run hello.py
+```
+
+**Checkpoint.** Type `Shorter, please.` and press Enter. The model does not know what to shorten: this run sent only those two words, and the model keeps nothing from the run before. Every call starts from nothing. Lab 1B fixes that with a list.
+
+## Step 4 · Send the same request with curl
 
 Run it in your terminal:
 

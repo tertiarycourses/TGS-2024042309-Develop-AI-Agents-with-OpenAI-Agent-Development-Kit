@@ -1,30 +1,30 @@
 // Lab 1A · one prompt in, one answer out. hello.py in the browser:
-//   response = client.responses.create(model="gpt-6-luna", input=sys.argv[1])
+//   prompt = input("You: ");  response = client.responses.create(model="gpt-6-luna", input=prompt)
 // One HTTPS POST to the Responses API with your key; the JSON that comes back holds the answer and the token count.
 
 export default {
   loop: "single",
   codeCaption: "hello.py, with the line executing now highlighted",
   code: [
-    ["", "import sys"],
     ["", "from dotenv import load_dotenv"],
     ["", "from openai import OpenAI"],
     ["", ""],
     ["start", "load_dotenv()                    # reads OPENAI_API_KEY from .env"],
     ["start", "client = OpenAI()"],
     ["", ""],
-    ["call", "response = client.responses.create(model=\"gpt-6-luna\", input=sys.argv[1])"],
+    ["start", "prompt = input(\"You: \")                # type your prompt and press Enter"],
+    ["call", "response = client.responses.create(model=\"gpt-6-luna\", input=prompt)"],
     ["", ""],
-    ["stop", "print(response.output_text)"],
+    ["stop", "print(\"AI:\", response.output_text)"],
     ["stop", "print(response.usage.input_tokens, \"tokens in,\", response.usage.output_tokens, \"tokens out\")"],
   ],
   ask: {
-    label: "Your prompt (sys.argv[1])",
+    label: "Your prompt (what you type after You:)",
     presets: [
       { key: "agent", label: "What is an AI agent?", value: "In one sentence, what is an AI agent?" },
       { key: "followup", label: "A follow-up, on its own", value: "Shorter, please." },
     ],
-    note: "Try the follow-up: it goes up alone, with nothing before it.",
+    note: "Then run it again and type the follow-up: it goes up alone, with nothing before it.",
   },
   viz: [{ kind: "json", title: "The whole exchange, as JSON", caption: "Left: everything the POST carries. Right: the raw reply. The SDK's <code>output_text</code> is not in it: your answer sits inside <code>output → content → text</code>." }],
   scene: {
@@ -32,7 +32,7 @@ export default {
     caption: "Nothing is remembered: the next run starts from nothing.",
     lanes: [
       { key: "one", label: "hello.py", sub: "no tools, no memory, no loop", stages: [
-        { id: "prompt", icon: "⌨️", t: "Your prompt", s: "input = sys.argv[1]" },
+        { id: "prompt", icon: "⌨️", t: "Your prompt", s: "prompt = input(\"You: \")" },
         { id: "post", icon: "📮", t: "POST /v1/responses", s: "model + input, your key in a header", model: true },
         { id: "answer", icon: "💬", t: "output: one message", s: "no function_call, so it is final" },
         { id: "bill", icon: "🧾", t: "usage", s: "the tokens you pay for", out: true } ] },
@@ -41,7 +41,7 @@ export default {
 
   async run(s, E) {
     const prompt = s.question || "In one sentence, what is an AI agent?";
-    s.log(`$ uv run hello.py "${prompt}"`, "note");
+    s.log("$ uv run hello.py", "note"); s.log(`You: ${prompt}`, "note");
     s.show("prompt", E.short(prompt, 40), "done");
     await s.step("start");
 
@@ -58,7 +58,7 @@ export default {
     s.trace.push({ turn: 1, calls: [], text, status: r.status, cut: E.cutOff(r), items: 1, usage: r.usage });
     await s.step("stop");
     s.log(`output: [${types.join(", ")}]`, "stop");
-    s.log(text, "reply");
+    s.log(`AI: ${text}`, "reply");
     s.log(`${r.usage.input_tokens} tokens in, ${r.usage.output_tokens} tokens out`, "result");
     s.show("answer", E.short(text, 60), "done");
     s.show("bill", `${r.usage.input_tokens} in · ${r.usage.output_tokens} out`, text ? "good" : "bad");

@@ -44,10 +44,10 @@ Copy ask_web.py to ask_two.py and change it to offer both tools: TOOLS = [SEARCH
 Run it in your terminal:
 
 ```bash
-uv run ask_two.py "In one sentence, what is Marina Bay Sands? Use Wikipedia."
+uv run ask_two.py
 ```
 
-**Checkpoint.** `tool: wikipedia_summary {'topic': 'Marina Bay Sands'}`, then a one-sentence answer. Ask for something recent instead and it picks `web_search`.
+**Checkpoint.** At `You:` type `In one sentence, what is Marina Bay Sands? Use Wikipedia.` and press Enter. `tool: wikipedia_summary {'topic': 'Marina Bay Sands'}`, then a one-sentence answer. Run it again and ask for something recent, such as `What is the newest version of the openai-agents package?`: it picks `web_search`.
 
 ## What just happened
 

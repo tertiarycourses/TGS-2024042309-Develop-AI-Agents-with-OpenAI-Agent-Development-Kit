@@ -1,7 +1,8 @@
 Live run of the reference solution on gpt-6-luna, 1 Dec 2026. Replies are worded differently on every run; the tool calls should match.
 ----------------------------------------------------------------------------------------------------
 
-$ uv run loop.py "Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences."
+$ uv run loop.py
+You: Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences.
 2 items so far, 1 tool call(s)
 tool: wikipedia_summary {'topic': 'Merlion'}
 4 items so far, 1 tool call(s)
@@ -9,5 +10,6 @@ tool: web_search {'query': 'where does original Merlion statue stand today origi
 6 items so far, 0 tool call(s)
 The Merlion is Singapore’s official mascot, depicted with a lion’s head and a fish’s body. The original statue now stands at Merlion Park near One Fullerton, overlooking Marina Bay.
 
-$ uv run agent_sdk.py "Use Wikipedia to tell me in one sentence what a merlion is."
+$ uv run agent_sdk.py
+You: Use Wikipedia to tell me in one sentence what a merlion is.
 According to Wikipedia, a merlion is a mythical creature with the head of a lion and the body of a fish, and the official mascot of Singapore.

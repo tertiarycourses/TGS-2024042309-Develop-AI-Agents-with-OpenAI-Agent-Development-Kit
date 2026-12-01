@@ -32,3 +32,7 @@ courseware/qa-*
 # lab solutions are trainer-only (owner, 30 Nov 2026): Drive trainer folder, never GitHub
 /trainer/
 labs/*/solution/
+
+# push_fgap record of trainer-only FG/AP Drive ids
+pushed_links.json
+**/pushed_links.json

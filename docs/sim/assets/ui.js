@@ -4,6 +4,7 @@ import { loopSvg, pipelineSvg, VOCAB } from "./diagrams.js";
 import { sceneBox, sceneLive } from "./scene.js";
 import { vizBox, vizLive } from "./viz.js";
 import { embed as browserEmbed } from "./embed.js";
+import { mountHandsOn } from "./handson.js";
 
 // Eye icons for the key fields (show / hide the key).
 const EYE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -188,16 +189,14 @@ export async function lab() {
     <div class="labhead"><a class="btn" href="${l.prompts}">Open the prompts for this lab ↗</a>${next ? `<a class="btn" href="lab.html?lab=${next.id}">Next lab ▶</a>` : ""}<span class="caption">${esc(l.runs)}</span></div>
     <div class="task-card" style="--c:${COL[l.topic]}"><div class="lbl">The idea</div><div><b>${md(l.idea)}</b></div></div>
     <details><summary>How this page works</summary><ol>
-      <li>Answer the question. The page tells you at once whether you are right, and why the other answers fall short.</li>
+      <li>Read the scenario: who is asking, and what the code has to do.</li>
       <li>${usesModel ? "Press <b>Simulate it live</b>. Your browser calls <b>gpt-6-luna</b> with your API key, exactly as the lab's Python code does." : "Press <b>Simulate it live</b>. This lab needs no API key: the embedding model runs in your browser."} The scenario board tells the story, the diagram and the code light the step that is running, and the live output prints every line.</li>
       <li>${usesModel ? "Watch <b>the list of items</b>: it is everything the model sees. It grows with every function_call and function_call_output, and goes up again on every call." : "Watch the <b>tiles</b>: each chunk of text with its distance to your question."}</li>
       <li>Read the <b>final output</b>, then <b>the observation explained</b>, and the <b>checks</b> on what actually happened.</li>
-      <li>Then <a href="${l.prompts}">open the prompts</a> and build it yourself in Codex.</li></ol>
+      <li>Then open <b>Step-by-step lab instructions</b> at the end of this page and build it yourself in VS Code or the Codex app.</li></ol>
       <div class="caption">Source of truth: <code>labs/${esc(l.folder)}/</code> (README, solution/ and sample-output.txt).</div></details>
-    <h2>1 · The question</h2>
-    <p>${md(l.stem)}</p>
-    <div class="opts">${Object.entries(l.options).map(([k, v]) => `<label data-k="${k}"><input type="radio" name="pick" value="${k}"> <span><b>${k}.</b> ${md(v)}</span></label>`).join("")}</div>
-    <div id="fb"></div>
+    <h2>1 · The scenario</h2>
+    <div class="task-card scenario" style="--c:${COL[l.topic]}"><div class="lbl">The scenario</div><div>${md(l.scenario)}</div></div>
     <h2>2 · Simulate it live</h2>
     <p><b>What to look for:</b> ${md(l.see)}</p>
     ${spec.ask ? `<div class="askbox"><label for="ask">${esc(spec.ask.label)}</label>
@@ -227,26 +226,18 @@ Content-Type: application/json
     </div>` : ""}
     ${spec.talk ? `<div class="chatbox" id="talk"><b>Keep chatting</b> <span class="caption">Each message is one more real call: the list grows and goes up again.</span>
       <div class="chatin"><input id="talkin" placeholder="Type a message for Luma…" aria-label="Your message"><button id="talksend">Send</button><button id="talknew" title="Start over with an empty list">New chat</button></div></div>` : ""}
-    <details><summary>See the full code this lab runs</summary>
+    ${l.main ? `<p class="caption">A demo lab: you build it yourself from the prompts in the step-by-step instructions below, so its finished code stays with your trainer.</p>` : `<details><summary>See the full code this lab runs</summary>
       <div class="caption"><b>1. How every call reaches gpt-6-luna</b> (assets/engine.js): the model is pinned to <code>gpt-6-luna</code>, and your API key from the sidebar goes in the <code>Authorization</code> header.</div><pre class="code wrap">${esc(callSrc)}</pre>
       <div class="caption"><b>2. This lab</b> (sims/${file(id)}.js): the case, the tools and the checks.</div><pre class="code wrap">${esc(src)}</pre>
       ${shared.map((f, i) => `<details><summary>Shared simulator code: sims/shared/${f}</summary><pre class="code wrap">${esc(sharedSrc[i])}</pre></details>`).join("")}
       <details><summary><b>3. The agentic loop</b>: runAgent() in assets/engine.js</summary><pre class="code wrap">${esc(loopSrc)}</pre></details>
-    </details>
+    </details>`}
     <div id="result"></div>
+    <div id="handson"></div>
     <div class="navrow">${prev ? `<a href="lab.html?lab=${prev.id}">◀ Lab ${prev.label}: ${esc(prev.short)}</a>` : "<span></span>"}${next ? `<a href="lab.html?lab=${next.id}">Lab ${next.label}: ${esc(next.short)} ▶</a>` : "<span></span>"}</div>
     <footer>Built from <code>labs/${esc(l.folder)}</code>. © Tertiary Infotech Academy Pte Ltd · UEN 201200696W · CasaLuma Home and its customers are fictional.</footer>`;
 
-  // The question: feedback at once, with why the other answers fall short.
-  for (const opt of $$(".opts label")) opt.onclick = () => {
-    const k = opt.dataset.k; opt.querySelector("input").checked = true;
-    $$(".opts label").forEach((x) => x.classList.remove("right", "wrong"));
-    opt.classList.add(k === l.answer ? "right" : "wrong");
-    $(`.opts label[data-k="${l.answer}"]`).classList.add("right");
-    const wrong = Object.entries(l.wrong || {});
-    $("#fb").innerHTML = `<div class="fb ${k === l.answer ? "ok" : "no"}"><b>${k === l.answer ? `Yes, ${k} is right.` : `Not quite. The answer is ${l.answer}.`}</b> ${md(l.why)}</div>` +
-      (wrong.length ? `<details><summary>Why the other answers fall short</summary>${wrong.map(([w, t]) => `<p><b>${w}.</b> ${md(t)}</p>`).join("")}</details>` : "");
-  };
+  mountHandsOn($("#handson"), l.id);
   // The question box: a chip fills in a preset case.
   let preset = spec.ask?.presets[0];
   for (const b of $$(".askbox .chips button")) b.onclick = () => {

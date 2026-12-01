@@ -38,16 +38,16 @@ uv run web_tools.py
 Paste this prompt into Codex:
 
 ```text
-Create ask_web.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. Start items as a list with the user's question from sys.argv[1]. Call 1: first = client.responses.create(model="gpt-6-luna", tools=[SEARCH_SCHEMA], input=items). Add first.output to items. For each item in first.output whose type is "function_call": read the query with json.loads(item.arguments)["query"], print it, call web_search(query), and append {"type": "function_call_output", "call_id": item.call_id, "output": result} to items. Call 2: call the model again with the longer list and print its output_text.
+Create ask_web.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. Ask for the question with question = input("You: ") and start items as a list with it as a user message. Call 1: first = client.responses.create(model="gpt-6-luna", tools=[SEARCH_SCHEMA], input=items). Add first.output to items. For each item in first.output whose type is "function_call": read the query with json.loads(item.arguments)["query"], print it, call web_search(query), and append {"type": "function_call_output", "call_id": item.call_id, "output": result} to items. Call 2: call the model again with the longer list and print its output_text.
 ```
 
 Run it in your terminal:
 
 ```bash
-uv run ask_web.py "Search the web and tell me in one sentence what Firecrawl is."
+uv run ask_web.py
 ```
 
-**Checkpoint.** A `tool: web_search ...` line, then a one-sentence answer built from the results. Two model calls, one tool run.
+**Checkpoint.** At `You:` type `Search the web and tell me in one sentence what Firecrawl is.` and press Enter. A `tool: web_search ...` line, then a one-sentence answer built from the results. Two model calls, one tool run.
 
 ## What just happened
 
@@ -65,4 +65,4 @@ uv run ask_web.py "Search the web and tell me in one sentence what Firecrawl is.
 | `sample-output.txt` | a live run on gpt-6-luna |
 | `Lab-01c-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail. The Lab 1C search was recorded earlier on 1 Dec 2026, when the script took the question on the command line; re-run it once FIRECRAWL_API_KEY is set.

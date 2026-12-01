@@ -22,32 +22,32 @@ Watch it first: open the [simulation for Lab 1E](https://tertiarycourses.github.
 Paste this prompt into Codex:
 
 ```text
-Create loop.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. Start items with the user's question from sys.argv[1]. In a while True loop: response = client.responses.create(model="gpt-6-luna", tools=[SEARCH_SCHEMA, WIKIPEDIA_SCHEMA], input=items); add response.output to items; collect the function_call items into calls; print how many items there are so far and how many tool calls; break if there are no calls; otherwise for each call read the arguments with json.loads, print the tool name and arguments, run FUNCTIONS[call.name](**arguments) and append the function_call_output with the same call_id. After the loop print response.output_text.
+Create loop.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. Ask for the question with question = input("You: ") and start items with it as a user message. In a while True loop: response = client.responses.create(model="gpt-6-luna", tools=[SEARCH_SCHEMA, WIKIPEDIA_SCHEMA], input=items); add response.output to items; collect the function_call items into calls; print how many items there are so far and how many tool calls; break if there are no calls; otherwise for each call read the arguments with json.loads, print the tool name and arguments, run FUNCTIONS[call.name](**arguments) and append the function_call_output with the same call_id. After the loop print response.output_text.
 ```
 
 Run it in your terminal:
 
 ```bash
-uv run loop.py "Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences."
+uv run loop.py
 ```
 
-**Checkpoint.** `2 items so far, 1 tool call(s)`, then 4, then `6 items so far, 0 tool call(s)` and the answer. Two tools, one after the other, and no code of yours chose the order.
+**Checkpoint.** At `You:` type `Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences.` and press Enter. `2 items so far, 1 tool call(s)`, then 4, then `6 items so far, 0 tool call(s)` and the answer. Two tools, one after the other, and no code of yours chose the order.
 
 ## Step 2 · Let the Agents SDK run the loop
 
 Paste this prompt into Codex:
 
 ```text
-Create agent_sdk.py with the OpenAI Agents SDK. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. from agents import Agent, Runner, function_tool. Write two functions decorated with @function_tool, web_search(query: str) -> str and wikipedia_summary(topic: str) -> str, each with a one-line docstring that repeats the tool's description and a body that returns the matching web_tools function. Create agent = Agent(name="Researcher", model="gpt-6-luna", instructions="Answer the question. Use your tools when you need facts. Name the source you used.", tools=[web_search, wikipedia_summary]). Then result = Runner.run_sync(agent, sys.argv[1]) and print result.final_output.
+Create agent_sdk.py with the OpenAI Agents SDK. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. from agents import Agent, Runner, function_tool. Write two functions decorated with @function_tool, web_search(query: str) -> str and wikipedia_summary(topic: str) -> str, each with a one-line docstring that repeats the tool's description and a body that returns the matching web_tools function. Create agent = Agent(name="Researcher", model="gpt-6-luna", instructions="Answer the question. Use your tools when you need facts. Name the source you used.", tools=[web_search, wikipedia_summary]). Ask for the question with question = input("You: "), then result = Runner.run_sync(agent, question) and print result.final_output.
 ```
 
 Run it in your terminal:
 
 ```bash
-uv run agent_sdk.py "Use Wikipedia to tell me in one sentence what a merlion is."
+uv run agent_sdk.py
 ```
 
-**Checkpoint.** A one-sentence answer that names Wikipedia. No while loop in your file: `Runner.run_sync` ran it.
+**Checkpoint.** At `You:` type `Use Wikipedia to tell me in one sentence what a merlion is.` and press Enter. A one-sentence answer that names Wikipedia. No while loop in your file: `Runner.run_sync` ran it.
 
 ## What just happened
 

@@ -7,7 +7,7 @@ Start with one prompt to gpt-6-luna and finish with a team of agents that resear
 | Course code | `TGS-2024042309` |
 | Programme | WSQ |
 | Duration | 2 days / 16 hours (14 hours of training, 2 hours of assessment) |
-| Courseware release | Trainer slides v8.1, Lesson Plan v8.1, Learner Guide v8.1 (1 Dec 2026) |
+| Courseware release | Trainer slides v8.2, Lesson Plan v8.2, Learner Guide v8.2 (1 Dec 2026) |
 | Labs and simulators | [One page for every topic: simulation, small labs, demo, your turn, quiz. Topic 1 and 2 simulations run live on gpt-6-luna with your own key; Topics 3 to 5 follow](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/sim/) |
 | Lab prompt pages | [All 22 labs with copy-ready prompts](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/labs.html) |
 | Registration | [View course details and register](https://www.tertiarycourses.com.sg/wsq-develop-ai-agents-with-openai-agent-development-kit.html) |
@@ -25,7 +25,7 @@ A two-day WSQ course for people who want to build AI agents, not just chat with 
 2. **Small labs, plain code.** Each one adds one idea, in 15 to 40 lines you can read top to bottom.
 3. **Demo of the PP task.** The realistic version, vibe-coded: a customer resolution agent, a RAG chatbot, hooks, an MCP server, a multi-agent research team.
 4. **Your turn.** Vibe-code your own system with Codex and paste a screenshot into the Practical Performance (PP) assessment.
-5. **Quiz.** Five scenario questions in the LMS.
+5. **Quiz.** A scenario quiz in the LMS: 8 questions for Topic 1, 7 for Topic 2 (each includes the question behind every lab simulator) and 5 for Topics 3 to 5.
 
 Every lab uses **Codex**: in the ChatGPT desktop app or the Codex extension in VS Code. You paste a prompt, read the code Codex writes, run it, and check it against the lab's checkpoint. The code uses OpenAI's **Agents SDK for Python** (`pip install openai-agents`) and runs on **gpt-6-luna**.
 
@@ -67,9 +67,9 @@ Every lab folder holds `README.md` (the instructions), `Lab-…-Instructions.pdf
 
 ## In this repository
 
-- [Trainer slides, PowerPoint](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.1.pptx) and [PDF](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.1.pdf)
-- [Lesson Plan, Word](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.1.docx) and [PDF](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.1.pdf)
-- [Learner Guide, Word](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.1.docx), [PDF](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.1.pdf) and [Markdown](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.1.md)
+- [Trainer slides, PowerPoint](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.pptx) and [PDF](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.pdf)
+- [Lesson Plan, Word](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.docx) and [PDF](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.pdf)
+- [Learner Guide, Word](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.docx), [PDF](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.pdf) and [Markdown](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.md)
 - [`labs/`](labs/): one folder per lab, 22 in all
 - [`docs/`](docs/): the source of the [lab prompt pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/) (GitHub Pages)
 

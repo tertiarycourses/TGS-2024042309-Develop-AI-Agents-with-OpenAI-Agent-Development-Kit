@@ -60,7 +60,7 @@
    "task": "PP Task 1",
    "text": "Vibe-code your own customer support agent with Codex and paste a screenshot into the PP."
   },
-  "quiz": "5 scenario questions in the LMS after the topic."
+  "quiz": "8 scenario questions in the LMS after the topic, including the question behind each lab simulator."
  },
  {
   "n": 2,
@@ -116,7 +116,7 @@
    "task": "PP Task 2",
    "text": "Vibe-code your own RAG chatbot with Codex and paste a screenshot into the PP."
   },
-  "quiz": "5 scenario questions in the LMS after the topic."
+  "quiz": "7 scenario questions in the LMS after the topic, including the question behind each lab simulator."
  },
  {
   "n": 3,

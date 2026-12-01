@@ -66,6 +66,7 @@ li.user{border-left-color:#8A867D} li.call{border-left-color:var(--orange)} li.o
 <p class="kick">Topic 2 · RAG · watch it before you write any code</p>
 <h1 id="title">RAG, one step at a time</h1>
 <p class="lede" id="lede"></p>
+<div class="card" style="border-left:6px solid #D97757"><p style="font:700 12px system-ui;letter-spacing:.06em;text-transform:uppercase;color:#C9603A;margin:0 0 4px">The scenario</p><p id="scenario" style="margin:0"></p></div>
 <div class="scen" role="group" aria-label="Choose a lab">
 <button data-lab="2a">2A · Vector store</button><button data-lab="2b">2B · RAG as a tool</button><button data-lab="2c">2C · Chunking</button><button data-lab="2d">2D · Re-ranking</button></div>
 
@@ -250,5 +251,19 @@ $("reset").onclick = () => { stop(); step = 0; draw(); };
 $("play").onclick = () => { if (timer) return stop(); if (step >= LABS[lab].steps.length - 1) step = 0; draw(); $("play").textContent = "Pause"; timer = setInterval(next, 3200); };
 document.querySelectorAll(".scen button").forEach(b => b.onclick = () => { stop(); lab = b.dataset.lab; step = 0; history.replaceState(null, "", "?lab=" + lab); draw(); });
 draw();
+</script>
+<div style="max-width:1180px;margin:0 auto;padding:0 20px 40px"><div id="handson"></div></div>
+<script type="module">
+// The scenario (sim/data/labs.json) and the step-by-step lab instructions (sim/assets/handson.js), redrawn when the lab changes.
+import { mountHandsOn } from "./sim/assets/handson.js";
+const labs = await fetch("sim/data/labs.json").then((r) => r.json());
+function show() {
+  const id = (new URLSearchParams(location.search).get("lab") || "2a").toLowerCase();
+  const L = labs.find((x) => x.id === id) || labs.find((x) => x.id === "2a");
+  document.getElementById("scenario").textContent = L.scenario;
+  mountHandsOn(document.getElementById("handson"), L.id);
+}
+document.querySelectorAll(".scen button").forEach((b) => b.addEventListener("click", () => setTimeout(show, 0)));
+show();
 </script>
 </body></html>

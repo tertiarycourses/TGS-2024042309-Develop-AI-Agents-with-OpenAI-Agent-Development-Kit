@@ -16,12 +16,10 @@ h1{font:700 32px/1.15 Cambria,Georgia,serif;margin:6px 0 4px} h2{font:700 21px C
 button{font:600 14px system-ui,sans-serif;border-radius:8px;border:1px solid var(--teal);background:#fff;color:var(--teal);padding:8px 14px;cursor:pointer}
 button:hover{background:var(--mint)} button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button.primary{background:var(--teal);color:#fff} button.primary:hover{background:#24585a} button:disabled{opacity:.45;cursor:default}
-/* quiz */
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.opt{text-align:left;font-weight:400;color:var(--ink);border-color:var(--line);display:flex;gap:10px;align-items:flex-start;line-height:1.4}
-.opt b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}
-.opt.right{border-color:var(--teal);background:var(--mint)} .opt.wrong{border-color:#A8402F;background:#F9E7E2}
-#verdict{margin:10px 0 0;font-weight:600}
+/* scenario card + copy button */
+.scard{border-left:6px solid var(--acc)} .scard .lbl{font:700 12px system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);margin:0 0 4px}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.codebar .tabs{margin:0} button.copy{background:var(--acc);border-color:var(--acc);color:#fff} button.copy.ok{background:var(--teal);border-color:var(--teal)}
 /* scenario + controls */
 .scen{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .scen button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -75,17 +73,7 @@ table{border-collapse:collapse;width:100%;font-size:14.5px} th{text-align:left;b
 <h1 id="h1">Watch one refund go round the agentic loop</h1>
 <p class="lede" id="lede"></p>
 
-<section class="card" aria-labelledby="qh" id="quiz">
-<h2 id="qh">1 · The question</h2>
-<p>Your agent has its tools and a loop that keeps calling gpt-6-luna. <strong>When should that loop stop?</strong></p>
-<div class="opts" id="opts">
-<button class="opt" data-k="A"><b>A</b><span>As soon as the model writes something that sounds finished.</span></button>
-<button class="opt" data-k="B"><b>B</b><span>Keep going while the model's output contains a <code>function_call</code>, sending every tool result back, and stop when it answers with none.</span></button>
-<button class="opt" data-k="C"><b>C</b><span>After a fixed three turns, whatever comes back, to cap the cost.</span></button>
-<button class="opt" data-k="D"><b>D</b><span>As soon as the first tool returns a result: send that result to the customer.</span></button>
-</div>
-<p id="verdict" role="status"></p>
-</section>
+<section class="card scard" aria-labelledby="qh"><h2 id="qh">1 · The scenario</h2><p id="scenario"></p></section>
 
 <section class="card" aria-labelledby="sh">
 <h2 id="sh">2 · Simulate it</h2>
@@ -129,13 +117,15 @@ table{border-collapse:collapse;width:100%;font-size:14.5px} th{text-align:left;b
 <p class="note" style="margin:0 0 6px">Every item below is sent again on every call. The model keeps nothing between calls.</p>
 <ol id="items" aria-live="polite"></ol></section>
 <section class="card" aria-labelledby="ch"><h2 id="ch">4 · The code that is running</h2>
-<div class="tabs" role="tablist" aria-label="Code view">
-<button role="tab" id="t-curl" aria-selected="true">1 · curl</button><button role="tab" id="t-py" aria-selected="false">2 · Python loop</button><button role="tab" id="t-sdk" aria-selected="false">3 · Agents SDK</button></div>
+<div class="codebar"><div class="tabs" role="tablist" aria-label="Code view">
+<button role="tab" id="t-curl" aria-selected="true">1 · curl</button><button role="tab" id="t-py" aria-selected="false">2 · Python</button><button role="tab" id="t-sdk" aria-selected="false">3 · Agents SDK</button></div><button class="copy" id="copycode" title="Copy the complete code, ready to paste into VS Code or the Codex chat">Copy code</button></div>
 <div class="codebox"><pre id="code"></pre></div>
-<p class="note" id="codenote"></p></section>
+<p class="note" id="codenote"></p><p class="note" id="copynote"></p></section>
 </div>
 
-<section class="card" aria-labelledby="vh"><h2 id="vh">5 · Two dialects, one loop</h2>
+<div id="handson"></div>
+
+<section class="card" aria-labelledby="vh"><h2 id="vh">6 · Two dialects, one loop</h2>
 <p>If you know Claude's <code>tool_use</code> and <code>end_turn</code>, this is how OpenAI says the same things.</p>
 <div style="overflow-x:auto"><table>
 <tr><th>What happens</th><th>Claude · Messages API</th><th>OpenAI · Responses API</th><th>OpenAI Agents SDK</th></tr>
@@ -157,19 +147,16 @@ const J = o => JSON.stringify(o);
 const T_WEB = ["web_search"], T_TWO = ["web_search", "wikipedia_summary"], T_SHOP = ["get_customer", "lookup_order", "process_refund", "escalate_to_human"];
 const PY_LOOP = ["from openai import OpenAI","client = OpenAI()","","items = [{\"role\": \"user\", \"content\": message}]","while True:","    r = client.responses.create(","        model=\"gpt-6-luna\", instructions=RULES,","        tools=TOOLS, input=items)","    items += r.output                 # keep the model's turn","    calls = [i for i in r.output","             if i.type == \"function_call\"]","    if not calls:                     # the only normal exit","        break","    for c in calls:","        items.append({\"type\": \"function_call_output\",","                      \"call_id\": c.call_id,","                      \"output\": run(c)})","print(r.output_text)"];
 const HOT_LOOP = {send:[5,6,7],ask:[8,9,10],run:[13,16],append:[14,15,16],final:[11,12,17],user:[3]};
-const PY_ROUND = ["items = [{\"role\": \"user\", \"content\": question}]","first = client.responses.create(model=\"gpt-6-luna\", tools=TOOLS, input=items)","items += first.output                 # keep whatever the model returned","","for item in first.output:","    if item.type == \"function_call\":  # the model asked for a tool","        arguments = json.loads(item.arguments)","        result = FUNCTIONS[item.name](**arguments)   # our code runs it","        items.append({\"type\": \"function_call_output\",","                      \"call_id\": item.call_id, \"output\": result})","","second = client.responses.create(model=\"gpt-6-luna\", tools=TOOLS, input=items)","print(second.output_text)"];
-const HOT_ROUND = {send:[1],ask:[2,4,5],run:[6,7],append:[8,9],final:[11,12],user:[0]};
-const SDK_SHOP = ["from agents import Agent, Runner, function_tool","","@function_tool","def lookup_order(order_id: str, customer_id: str) -> str:","    \"\"\"Look up one order for a verified customer.\"\"\"","    ...","","luma = Agent(","    name=\"CasaLuma support\",","    instructions=RULES,","    model=\"gpt-6-luna\",","    tools=[get_customer, lookup_order,","           process_refund, escalate_to_human])","","# Runner.run IS the loop: call the model, run the tools,","# send the results back, repeat until a final answer.","result = await Runner.run(luma, message, max_turns=10)","print(result.final_output)"];
-const SDK_WEB = ["from agents import Agent, Runner, function_tool","","@function_tool","def web_search(query: str) -> str:","    \"\"\"Search the web for current information.\"\"\"","    return web_tools.web_search(query)","","@function_tool","def wikipedia_summary(topic: str) -> str:","    \"\"\"Get the summary of one Wikipedia page.\"\"\"","    return web_tools.wikipedia_summary(topic)","","agent = Agent(name=\"Researcher\", model=\"gpt-6-luna\",","              instructions=RULES,","              tools=[web_search, wikipedia_summary])","","# Runner.run_sync IS the loop from loop.py","result = Runner.run_sync(agent, question)","print(result.final_output)"];
-const HOT_SDK = {send:[16],ask:[16],run:[2,3,16],append:[16],final:[17],user:[16]};
-const HOT_SDKW = {send:[17],ask:[17],run:[2,3,7,8,17],append:[17],final:[18],user:[17]};
-const QUIZ = true;
+const PY_ROUND = ["question = input(\"You: \")   # type your question","items = [{\"role\": \"user\", \"content\": question}]","first = client.responses.create(model=\"gpt-6-luna\", tools=TOOLS, input=items)","items += first.output                 # keep whatever the model returned","","for item in first.output:","    if item.type == \"function_call\":  # the model asked for a tool","        arguments = json.loads(item.arguments)","        result = FUNCTIONS[item.name](**arguments)   # our code runs it","        items.append({\"type\": \"function_call_output\",","                      \"call_id\": item.call_id, \"output\": result})","","second = client.responses.create(model=\"gpt-6-luna\", tools=TOOLS, input=items)","print(second.output_text)"];
+const HOT_ROUND = {send:[2],ask:[3,5,6],run:[7,8],append:[9,10],final:[12,13],user:[0,1]};
+const SDK_WEB = ["from agents import Agent, Runner, function_tool","","@function_tool","def web_search(query: str) -> str:","    \"\"\"Search the web for current information.\"\"\"","    return web_tools.web_search(query)","","@function_tool","def wikipedia_summary(topic: str) -> str:","    \"\"\"Get the summary of one Wikipedia page.\"\"\"","    return web_tools.wikipedia_summary(topic)","","agent = Agent(name=\"Researcher\", model=\"gpt-6-luna\",","              instructions=RULES,","              tools=[web_search, wikipedia_summary])","","# Runner.run_sync IS the loop from loop.py","question = input(\"You: \")","result = Runner.run_sync(agent, question)","print(result.final_output)"];
+const HOT_SDKW = {send:[18],ask:[18],run:[2,3,7,8,18],append:[18],final:[19],user:[17]};
 const LABCFG = {
- "1a": {name:"1A", h1:"One prompt in, one answer out", instr:null, tools:[], dim:["n-run","n-append","e-call","l-call","e-run","e-loop","l-loop","e-stop","l-stop","n-stop"],
+ "1a": {name:"1A", h1:"Type a prompt, get an answer back", instr:null, tools:[], dim:["n-run","n-append","e-call","l-call","e-run","e-loop","l-loop","e-stop","l-stop","n-stop"],
    lede:"The smallest thing you can do with a large language model: send one prompt in a POST request and read the answer. No memory, no tools, no loop. Only two boxes of the diagram light up.",
-   py:["import sys","from dotenv import load_dotenv","from openai import OpenAI","","load_dotenv()                  # reads OPENAI_API_KEY from .env","client = OpenAI()","","response = client.responses.create(model=\"gpt-6-luna\", input=sys.argv[1])","","print(response.output_text)","print(response.usage.input_tokens, \"tokens in,\", response.usage.output_tokens, \"tokens out\")"], hot:{send:[7],final:[9,10],user:[7]},
+   py:["from dotenv import load_dotenv","from openai import OpenAI","","load_dotenv()                  # reads OPENAI_API_KEY from .env","client = OpenAI()","","prompt = input(\"You: \")         # type your prompt and press Enter","response = client.responses.create(model=\"gpt-6-luna\", input=prompt)","","print(\"AI:\", response.output_text)","print(response.usage.input_tokens, \"tokens in,\", response.usage.output_tokens, \"tokens out\")"], hot:{send:[7],final:[9,10],user:[6]},
    cases:[{label:"Ask one question", outcome:"Answered", turns:[["In one sentence, what is an AI agent?","An AI agent is a system that perceives its environment, makes decisions, and takes actions to achieve a goal."]],
-     end:"One request, one response: 16 tokens in, 56 tokens out in our live run. Ask a follow-up and the model will not know what you asked before."}]},
+     end:"One request, one response: 16 tokens in, 27 tokens out in our live run. Run it again and type a follow-up: the model will not know what you asked before."}]},
  "1b": {name:"1B", h1:"A chatbot is one call in a loop, with a list for memory", instr:"You are Luma, a friendly assistant for CasaLuma Home…", tools:[], dim:["n-run","n-append","e-call","l-call","e-run","e-stop","l-stop","n-stop"],
    lede:"The model keeps nothing between calls. chat.py keeps a list of every message and sends the whole list each time, with a system prompt on top. Watch the number of items sent grow.",
    py:["history = []","while True:","    user = input(\"You: \")","    history.append({\"role\": \"user\", \"content\": user})","    response = client.responses.create(","        model=\"gpt-6-luna\",","        instructions=SYSTEM_PROMPT,   # who the model is","        input=history,                # everything so far","        max_output_tokens=1000)","    reply = response.output_text","    history.append({\"role\": \"assistant\", \"content\": reply})","    print(\"Luma:\", reply)"], hot:{user:[2,3],send:[4,5,6,7,8],final:[9,10,11]},
@@ -195,7 +182,7 @@ const LABCFG = {
       calls:[["web_search",{query:"PyPI openai-agents latest version"},[{title:"openai-agents · PyPI",url:"https://pypi.org/project/openai-agents/",description:"OpenAI Agents SDK…"}]]],
       reply:"PyPI lists the current openai-agents release on its project page: pypi.org/project/openai-agents.",
       end:"'Newest' means recent, and the web_search description says 'news, prices and anything recent'. Same code, a different choice."}]},
- "1e": {name:"1E", h1:"The agentic loop: keep going until no tool call comes back", instr:null, tools:T_TWO, dim:[], quiz:QUIZ,
+ "1e": {name:"1E", h1:"The agentic loop: keep going until no tool call comes back", instr:null, tools:T_TWO, dim:[],
    lede:"Put the round from Lab 1C inside a loop. The model can now use one tool, read the result and decide to use another. The loop stops only when the output has no function_call. Then see the same thing as Runner.run.",
    py:PY_LOOP, hot:HOT_LOOP, sdk:SDK_WEB, hotsdk:HOT_SDKW,
    cases:[{label:"Two tools, one after the other", outcome:"Answered", msg:"Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences.",
@@ -203,9 +190,9 @@ const LABCFG = {
              ["web_search",{query:"where does original Merlion statue stand today"},[{title:"Merlion Park",url:"https://www.visitsingapore.com/",description:"The original Merlion statue stands at Merlion Park, near One Fullerton…"}]]],
       reply:"The Merlion is Singapore's official mascot, depicted with a lion's head and a fish's body. The original statue now stands at Merlion Park, near One Fullerton at the mouth of the Singapore River.",
       end:"Three turns in our live run: 2, 4, then 6 items. The second tool call used what the first one returned. No code of yours decided the order."}]},
- "1f": {name:"1F", h1:"Watch one refund go round the agentic loop", instr:"You are the customer resolution agent…", tools:T_SHOP, dim:[], quiz:QUIZ,
-   lede:"The main lab. Luma is CasaLuma Home's support agent: four tools, a set of rules and the same loop. Step four real customer cases through it, first as raw curl calls, then in Python, then in the OpenAI Agents SDK.",
-   py:PY_LOOP, hot:HOT_LOOP, sdk:SDK_SHOP, hotsdk:HOT_SDK,
+ "1f": {name:"1F", h1:"Watch one refund go round the agentic loop", instr:"You are the customer resolution agent…", tools:T_SHOP, dim:[],
+   lede:"The main lab. Luma is CasaLuma Home's support agent: four tools, a set of rules and the same loop. Step four real customer cases through it, first as raw curl calls, then in Python. You build the Agents SDK version yourself in the lab.",
+   py:PY_LOOP, hot:HOT_LOOP,
    cases:[
  {label:"A · Cracked lamp, $120", outcome:"Resolved",
   msg:"Hi, I'm meilin@example.com. My lamp in ORD-7101 arrived cracked, photo attached. Refund please.",
@@ -361,24 +348,40 @@ function renderCode(m){
 const TABS=CFG.sdk?["curl","py","sdk"]:["curl","py"]; if(!CFG.sdk) $("t-sdk").style.display="none";
 TABS.forEach(t=>$("t-"+t).addEventListener("click",()=>{tab=t; TABS.forEach(x=>$("t-"+x).setAttribute("aria-selected",x===t)); renderCode(pos>=0?moves[pos]:null);}));
 
-// ---- page set-up: lab buttons, texts, dimmed parts of the diagram, cases, quiz
+// ---- page set-up: lab buttons, texts, dimmed parts of the diagram, cases
 Object.keys(LABCFG).forEach(k=>{const a=document.createElement("a"); a.href="loop.html?lab="+k; const b=document.createElement("button"); b.textContent="Lab "+LABCFG[k].name; b.setAttribute("aria-pressed",k===LAB||(!LABCFG[LAB]&&k==="1f")); b.tabIndex=-1; a.append(b); $("labs").append(a);});
 $("kick").textContent="Topic 1 · OpenAI LLM and Agentic Loop · Lab "+CFG.name; $("h1").textContent=CFG.h1; $("lede").textContent=CFG.lede; document.title="Lab "+CFG.name+" simulation · Develop AI Agents with OpenAI Agent Development Kit";
 CFG.dim.forEach(i=>{const e=$(i); if(e) e.classList.add("dim");});
-if(!CFG.quiz) $("quiz").style.display="none";
 CASES.forEach(c=>{const b=document.createElement("button"); b.textContent=c.label; b.setAttribute("aria-pressed",c===cur);
   b.addEventListener("click",()=>{cur=c; moves=movesFor(c); document.querySelectorAll("#scen button").forEach(x=>x.setAttribute("aria-pressed",x===b)); resetRun();}); $("scen").append(b);});
-const WHY={A:"Wording is not a control signal. A reply can sound finished and still carry a tool call.",
-  B:"The shape of the output is the signal: a function_call means run it and call again; none means the model has finished.",
-  C:"A fixed cap cuts the job off mid-task. A turn limit is a safety net, not the stop condition.",
-  D:"The first tool result is only an input to the model's next turn. The task is not done yet."};
-document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll(".opt").forEach(x=>x.classList.remove("right","wrong"));
-  const k=b.dataset.k; b.classList.add(k==="B"?"right":"wrong"); if(k!=="B") document.querySelector('.opt[data-k="B"]').classList.add("right");
-  $("verdict").textContent=k==="B"?"B is correct. "+WHY.B:"Not "+k+". "+WHY[k]+" The answer is B. "+WHY.B;}));
 $("play").addEventListener("click",play); $("step").addEventListener("click",()=>{stop();step();}); $("reset").addEventListener("click",resetRun);
 $("speed").addEventListener("change",()=>{ if(timer){stop();play();} });
 resetRun();
+</script>
+<script type="module">
+// The scenario (sim/data/labs.json), the Copy button and the step-by-step lab instructions (sim/assets/handson.js).
+import { mountHandsOn, mainFile, copyText } from "./sim/assets/handson.js";
+const lab = (new URLSearchParams(location.search).get("lab") || "1f").toLowerCase();
+const labs = await fetch("sim/data/labs.json").then((r) => r.json());
+const L = labs.find((x) => x.id === lab) || labs.find((x) => x.id === "1f");
+document.getElementById("scenario").textContent = L.scenario;
+mountHandsOn(document.getElementById("handson"), L.id, { num: "5" });
+const btn = document.getElementById("copycode"), note = document.getElementById("copynote");
+async function what() {
+  const t = document.querySelector('.tabs [aria-selected="true"]').id;
+  if (t === "t-curl") {
+    const msg = (document.getElementById("cmsg").textContent || "Hello").replace(/'/g, "");
+    return { text: `set -a; source .env; set +a\ncurl https://api.openai.com/v1/responses \\\n  -H "Authorization: Bearer $OPENAI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model": "gpt-6-luna", "input": "${msg}"}'\n`,
+             note: "Copies one runnable request with this case's message. Run it in the project folder in a Mac or Linux terminal (or Git Bash): it reads your key from .env." };
+  }
+  const f = await mainFile(L.id, t === "t-sdk" ? "agent_sdk.py" : null);
+  if (f && !(t === "t-sdk" && f.name !== "agent_sdk.py")) return { text: f.code, note: `Copies the complete ${f.name}. Save it in your project folder as ${f.name} (VS Code: File → New File), or paste it into the Codex chat with "Create ${f.name} with exactly this code". Run it as Part B below shows.` };
+  return { text: document.getElementById("code").innerText, note: "This demo lab is vibe-coded: the panel shows the shape of the loop, not a file to run. Build it with the prompts in Part B below." };
+}
+async function refresh() { note.textContent = (await what()).note; }
+btn.onclick = async () => copyText((await what()).text, btn);
+document.querySelectorAll(".tabs [role=tab]").forEach((b) => b.addEventListener("click", refresh));
+refresh();
 </script>
 
 </body></html>

@@ -20,10 +20,8 @@ export default {
     ],
   },
   after: `<h4>The same agent on the OpenAI Agents SDK (agent.py)</h4>
-    <p>In the lab, Codex writes this. <code>Runner.run</code> is the loop you just watched; <code>LoopPrinter</code> prints one line per turn and per tool.</p>
-    <pre class="code">agent = Agent(name="CasaLuma support", instructions=INSTRUCTIONS, model="gpt-6-luna", tools=TOOLS)
-result = await Runner.run(agent, message, max_turns=10, hooks=LoopPrinter(), session=session)
-print(result.final_output)</pre>
+    <p>In the lab, Codex writes it from your prompts. <code>Runner.run</code> is the loop you just watched; a hooks class prints one line per turn and per tool.</p>
+    <p>One Agent holds the rules, gpt-6-luna and the four tools; one call to <code>Runner.run</code> runs the whole loop for each customer message. You write it yourself from the prompts in the step-by-step instructions below.</p>
     <p class="caption">The shop website (app.py + static/) sends each chat message to the same function, and draws one chip per tool call: ✓ get_customer ✓ lookup_order ✓ process_refund.</p>`,
 
   async run(s, E) {

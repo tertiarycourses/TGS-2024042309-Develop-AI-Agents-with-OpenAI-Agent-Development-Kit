@@ -46,14 +46,16 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
 <p>Paste this prompt into Codex:</p>
 <div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p2">Copy prompt</button></div><pre id="p2">Copy ask_web.py to ask_two.py and change it to offer both tools: TOOLS = [SEARCH_SCHEMA, WIKIPEDIA_SCHEMA] in both calls. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. For each function_call item, read arguments = json.loads(item.arguments), print item.name and the arguments, and run result = FUNCTIONS[item.name](**arguments).</pre></div>
 <p>Run it in your terminal:</p>
-<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c2">Copy command</button></div><pre id="c2">uv run ask_two.py &quot;In one sentence, what is Marina Bay Sands? Use Wikipedia.&quot;</pre></div>
-<p class="check"><strong>Checkpoint.</strong> <code>tool: wikipedia_summary {&#x27;topic&#x27;: &#x27;Marina Bay Sands&#x27;}</code>, then a one-sentence answer. Ask for something recent instead and it picks <code>web_search</code>.</p>
+<div class="prompt cmd"><div class="bar"><span>Terminal</span><button type="button" class="copy" data-for="c2">Copy command</button></div><pre id="c2">uv run ask_two.py</pre></div>
+<p class="check"><strong>Checkpoint.</strong> At <code>You:</code> type <code>In one sentence, what is Marina Bay Sands? Use Wikipedia.</code> and press Enter. <code>tool: wikipedia_summary {&#x27;topic&#x27;: &#x27;Marina Bay Sands&#x27;}</code>, then a one-sentence answer. Run it again and ask for something recent, such as <code>What is the newest version of the openai-agents package?</code>: it picks <code>web_search</code>.</p>
 <h2 id="what-just-happened">What just happened</h2>
 <ul><li>You wrote no rule for which tool to use. The model chose from the two descriptions.</li><li>These labs keep the code bare, so a failed request shows a Python error. Lab 1F shows how a real tool reports an error the model can read.</li><li>Still one round only. A question that needs both tools, one after the other, will not finish.</li></ul>
 <h2 id="in-this-folder">In this folder</h2>
 <div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>README.md</code></td><td>this page</td></tr><tr><td><code>prompts.html</code></td><td>the prompts with Copy buttons</td></tr><tr><td><code>sample-output.txt</code></td><td>a live run on gpt-6-luna</td></tr><tr><td><code>Lab-01d-Instructions.pdf</code></td><td>this page as a PDF</td></tr></table></div>
 <p><strong>Tested on 1 Dec 2026</strong>: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in <code>sample-output.txt</code>. The prompts were written from that solution; Codex's code will differ in detail.</p>
 <p class="note">2 prompts and 2 terminal commands on this page. Built from the lab's README.md.</p>
+
+<div data-handson="1d" data-steps="0"></div><script type="module" src="sim/assets/handson.js"></script>
 </main>
 <footer class="powered-by">Powered by <a href="https://www.tertiaryinfotech.com/" target="_blank" rel="noopener">Tertiary Infotech Academy Pte Ltd</a></footer>
 <script>

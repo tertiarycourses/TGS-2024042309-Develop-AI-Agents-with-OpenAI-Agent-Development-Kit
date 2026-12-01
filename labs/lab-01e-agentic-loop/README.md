@@ -15,7 +15,7 @@ Watch it first: open the [simulation for Lab 1E](https://tertiarycourses.github.
 ## Before you start
 
 - Keep working in the `llm-first-steps` folder from Lab 1A, in the same chat.
-- Behind? Ask your trainer for the previous lab's finished files.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
 ## Step 1 · Write the loop by hand
 
@@ -61,8 +61,9 @@ uv run agent_sdk.py
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | a live run on gpt-6-luna |
 | `Lab-01e-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.

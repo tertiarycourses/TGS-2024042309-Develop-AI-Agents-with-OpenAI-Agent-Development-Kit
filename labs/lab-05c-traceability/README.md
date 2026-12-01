@@ -13,7 +13,7 @@
 ## Before you start
 
 - Keep working in the `agents-first-steps` folder from the previous lab, in the same Codex chat (desktop app or VS Code).
-- Behind? Ask your trainer for the previous lab's finished files.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
 ## Step 1 · Trace the research team
 
@@ -72,6 +72,7 @@ ls ~/.codex/sessions/$(date +%Y/%m/%d)/
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-05c-Instructions.pdf` | this page as a PDF |

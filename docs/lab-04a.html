@@ -41,6 +41,7 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
 1. Check that uv is installed (run `uv --version`). If it is missing, install it:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. Run `uv init --bare`, then `uv add openai openai-agents python-dotenv httpx mcp`.
 3. Create .gitignore with: .env, .venv/, __pycache__/
 4. Create .env.example with these lines:
@@ -54,8 +55,14 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
    - Keep every script short and plain: no try/except, no classes, no helper functions, no argparse.
    - Never open, print or ask for .env or the API keys.
 
-Then show me the file tree, and tell me to open .env in the editor and paste my keys.</pre></div>
-<p class="check"><strong>Checkpoint.</strong> You see <code>pyproject.toml</code>, <code>uv.lock</code>, <code>.gitignore</code>, <code>.env.example</code> and <code>AGENTS.md</code>. Open <code>.env</code> in the editor and paste your keys.</p>
+6. Make VS Code run every terminal in this project&#x27;s .venv.
+   Create .vscode/settings.json with &quot;python.defaultInterpreterPath&quot; set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), &quot;python.terminal.activateEnvironment&quot;: true and &quot;python.terminal.activateEnvInCurrentTerminal&quot;: true.
+   Create .vscode/extensions.json recommending &quot;ms-python.python&quot;.
+   Create .vscode/tasks.json with one shell task labelled &quot;Lab terminal (.venv)&quot; that runs when the folder opens (&quot;runOptions&quot;: {&quot;runOn&quot;: &quot;folderOpen&quot;}, &quot;presentation&quot;: {&quot;panel&quot;: &quot;dedicated&quot;, &quot;focus&quot;: true}). Its command is `source .venv/bin/activate &amp;&amp; exec &quot;$SHELL&quot; -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File &gt; Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and paste my keys.</pre></div>
+<p class="check"><strong>Checkpoint.</strong> You see <code>pyproject.toml</code>, <code>uv.lock</code>, <code>.gitignore</code>, <code>.env.example</code> and <code>AGENTS.md</code>. The <code>.venv/</code> and <code>.vscode/</code> folders are there too. Reopen the folder in VS Code and click <strong>Allow</strong> for the automatic task: the <strong>Lab terminal (.venv)</strong> opens with <code>.venv</code> active. Check it with <code>which python</code> (Windows: <code>where python</code>): the path ends inside <code>.venv</code>. Open <code>.env</code> in the editor and paste your keys.</p>
 <h2 id="step-2-write-third-party-mcp-py">Step 2 · Write third_party_mcp.py</h2>
 <p>Paste this prompt into Codex:</p>
 <div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p2">Copy prompt</button></div><pre id="p2">Create third_party_mcp.py. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env and create client = OpenAI(). Define DEEPWIKI = {&quot;type&quot;: &quot;mcp&quot;, &quot;server_label&quot;: &quot;deepwiki&quot;, &quot;server_url&quot;: &quot;https://mcp.deepwiki.com/mcp&quot;, &quot;require_approval&quot;: &quot;never&quot;}. Call client.responses.create(model=&quot;gpt-6-luna&quot;, tools=[DEEPWIKI], input=sys.argv[1]). Loop over response.output: for an item of type mcp_list_tools print the names of its tools; for an item of type mcp_call print &quot;tool:&quot;, its name and its arguments. Then print response.output_text.</pre></div>
@@ -65,7 +72,7 @@ Then show me the file tree, and tell me to open .env in the editor and paste my 
 <h2 id="what-just-happened">What just happened</h2>
 <ul><li>You did not write, install or run the tools. The server's owner did. That is the point of MCP: write a tool once, use it from any MCP client.</li><li>The model saw the tools the server listed (<code>mcp_list_tools</code>), chose one and called it (<code>mcp_call</code>). Same idea as Lab 1C, a different place for the tool to live.</li><li><code>require_approval: &quot;never&quot;</code> lets every call through. For a server that can change data, ask for approval or restrict <code>allowed_tools</code>.</li><li>Only connect servers you trust: a server's tool descriptions and results go straight to your model.</li></ul>
 <h2 id="in-this-folder">In this folder</h2>
-<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>README.md</code></td><td>this page</td></tr><tr><td><code>prompts.html</code></td><td>the prompts with Copy buttons</td></tr><tr><td><code>sample-output.txt</code></td><td>runs of the reference solution (model runs marked pending until recorded)</td></tr><tr><td><code>Lab-04a-Instructions.pdf</code></td><td>this page as a PDF</td></tr></table></div>
+<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>README.md</code></td><td>this page</td></tr><tr><td><code>scripts/</code></td><td>the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind</td></tr><tr><td><code>prompts.html</code></td><td>the prompts with Copy buttons</td></tr><tr><td><code>sample-output.txt</code></td><td>runs of the reference solution (model runs marked pending until recorded)</td></tr><tr><td><code>Lab-04a-Instructions.pdf</code></td><td>this page as a PDF</td></tr></table></div>
 <p><strong>Reference solution written and checked on 1 Dec 2026.</strong> The prompts were written from it; Codex's code will differ in detail. Model runs not yet recorded are marked pending in <code>sample-output.txt</code>.</p>
 <p class="note">2 prompts and 1 terminal commands on this page. Built from the lab's README.md.</p>
 

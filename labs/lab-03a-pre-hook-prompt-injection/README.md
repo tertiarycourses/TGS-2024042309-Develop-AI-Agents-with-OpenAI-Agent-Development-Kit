@@ -24,6 +24,7 @@ Set up this empty folder as a Python project for a first-steps lab on agent hook
 1. Check that uv is installed (run `uv --version`). If it is missing, install it:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. Run `uv init --bare`, then `uv add openai python-dotenv`.
 3. Create .gitignore with: .env, .venv/, __pycache__/
 4. Create .env.example with these lines:
@@ -35,10 +36,16 @@ Set up this empty folder as a Python project for a first-steps lab on agent hook
    - Keep every script short and plain: no try/except, no classes, no helper functions, no argparse.
    - Never open, print or ask for .env or the API keys.
 
-Then show me the file tree, and tell me to open .env in the editor and paste my keys.
+6. Make VS Code run every terminal in this project's .venv.
+   Create .vscode/settings.json with "python.defaultInterpreterPath" set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), "python.terminal.activateEnvironment": true and "python.terminal.activateEnvInCurrentTerminal": true.
+   Create .vscode/extensions.json recommending "ms-python.python".
+   Create .vscode/tasks.json with one shell task labelled "Lab terminal (.venv)" that runs when the folder opens ("runOptions": {"runOn": "folderOpen"}, "presentation": {"panel": "dedicated", "focus": true}). Its command is `source .venv/bin/activate && exec "$SHELL" -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File > Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and paste my keys.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. Open `.env` in the editor and paste your keys.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`. Open `.env` in the editor and paste your keys.
 
 ## Step 2 · Write pre_hook.py
 
@@ -106,6 +113,7 @@ uv run pre_hook.py "Where is my order ORD-5501?"
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-03a-Instructions.pdf` | this page as a PDF |

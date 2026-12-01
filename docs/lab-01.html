@@ -59,8 +59,7 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
 1. Check uv with `uv --version`. If uv is missing, install it with its official installer:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;
-   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe
-   on Windows) for the rest of this chat.
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. If backend.json is not in this folder, download it into this folder from
    https://raw.githubusercontent.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/main/labs/lab-01-customer-resolution-agent-and-chatbot/starter/backend.json
 3. Run `uv init --bare`, then `uv add openai-agents python-dotenv fastapi uvicorn`.
@@ -74,8 +73,14 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
    - Run Python with `uv run`.
    - Never open, print or ask for .env or the API key.
 
-Then show me the file tree, and tell me to open .env in the editor and replace paste-your-key-here with my API key.</pre></div>
-<p class="check"><strong>Checkpoint.</strong> You see <code>pyproject.toml</code>, <code>uv.lock</code>, <code>.gitignore</code>, <code>.env.example</code>, <code>AGENTS.md</code> and <code>backend.json</code>.</p>
+7. Make VS Code run every terminal in this project&#x27;s .venv.
+   Create .vscode/settings.json with &quot;python.defaultInterpreterPath&quot; set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), &quot;python.terminal.activateEnvironment&quot;: true and &quot;python.terminal.activateEnvInCurrentTerminal&quot;: true.
+   Create .vscode/extensions.json recommending &quot;ms-python.python&quot;.
+   Create .vscode/tasks.json with one shell task labelled &quot;Lab terminal (.venv)&quot; that runs when the folder opens (&quot;runOptions&quot;: {&quot;runOn&quot;: &quot;folderOpen&quot;}, &quot;presentation&quot;: {&quot;panel&quot;: &quot;dedicated&quot;, &quot;focus&quot;: true}). Its command is `source .venv/bin/activate &amp;&amp; exec &quot;$SHELL&quot; -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File &gt; Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and replace paste-your-key-here with my API key.</pre></div>
+<p class="check"><strong>Checkpoint.</strong> You see <code>pyproject.toml</code>, <code>uv.lock</code>, <code>.gitignore</code>, <code>.env.example</code>, <code>AGENTS.md</code> and <code>backend.json</code>. The <code>.venv/</code> and <code>.vscode/</code> folders are there too. Reopen the folder in VS Code and click <strong>Allow</strong> for the automatic task: the <strong>Lab terminal (.venv)</strong> opens with <code>.venv</code> active. Check it with <code>which python</code> (Windows: <code>where python</code>): the path ends inside <code>.venv</code>.</p>
 <p><strong>Now the one thing you type yourself:</strong> open <code>.env</code> in your editor, replace <code>paste-your-key-here</code> with your OpenAI API key and save. Never paste the key into the AI chat: anything you type there goes to the coding tool's servers.</p>
 <p class="note">Why AGENTS.md? It is the project rules file that Codex reads at the start of every chat. Write a rule once and it holds for every lab in this folder.</p>
 <h2 id="step-2-write-the-four-tools-10-minutes">Step 2 · Write the four tools (10 minutes)</h2>

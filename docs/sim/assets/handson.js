@@ -106,34 +106,18 @@ function setupPart(L, lab) {
   const setup = L.first ? L.steps.find((s) => /set ?up/i.test(s.title)) : L.setup;
   const S = []; let n = 0;
   const st = (title, body) => S.push(`<div class="st"><h4><span class="n">${++n}</span>${title}</h4>${body}</div>`);
-  st("Install your coding tool", both(
-    `<ol><li>Install <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">Visual Studio Code</a> and open it.</li>
-     <li>Open <b>Extensions</b> (Ctrl+Shift+X on Windows, Cmd+Shift+X on a Mac), search for <b>Codex</b> and install the extension published by <b>OpenAI</b>.</li>
-     <li>Click the Codex icon in the side bar and sign in with your ChatGPT account.</li></ol>`,
-    `<ol><li>Install the <a href="https://chatgpt.com/download" target="_blank" rel="noopener">ChatGPT desktop app</a> and sign in.</li>
-     <li>Choose <b>Codex</b>. Codex writes the files; you run them in your computer's terminal (or ask Codex to run them).</li></ol>`));
-  st(`Open the project folder <code>${esc(L.project)}</code>`, both(
-    `<ol><li><b>File → Open Folder…</b>, create a new folder called <code>${esc(L.project)}</code> (anywhere you like, such as Documents) and open it. Choose <b>Yes, I trust the authors</b> if asked.</li>
+  st(`Open the project folder <code>${esc(L.project)}</code> in your coding tool`, both(
+    `<ol><li>Have <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VS Code</a> with the <b>Codex</b> extension by OpenAI installed and signed in.</li>
+     <li><b>File → Open Folder…</b>, create a new folder called <code>${esc(L.project)}</code> and open it (choose <b>Yes, I trust the authors</b> if asked).</li>
      <li>Open the Codex chat from the side bar. Every prompt on this page goes there.</li></ol>`,
-    `<ol><li>Create a new, empty folder called <code>${esc(L.project)}</code> (for example in Documents).</li>
-     <li>In Codex, open that folder as a <b>local project</b> (or create a project and add the folder with <b>Edit project → Add folder</b>), then start a <b>New chat</b> in it. Every prompt on this page goes there.</li></ol>`) +
-    (L.first ? "" : `<div class="tip">Already done in Lab ${esc(L.setup?.from || L.series_first.toUpperCase())}? Open the same folder and skip to <b>Do this lab</b>.</div>`));
-  st("Open a terminal in that folder", both(
-    `<p><b>Terminal → New Terminal</b> (Ctrl+\` ). It opens in the project folder: the prompt line ends with <code>${esc(L.project)}</code>.</p>`,
-    `<ul><li><b>Mac:</b> open the Terminal app, type <code>cd </code> (with a space), drag the <code>${esc(L.project)}</code> folder into the window and press Return.</li>
-     <li><b>Windows:</b> open the folder in File Explorer, click the address bar, type <code>powershell</code> and press Enter.</li>
-     <li>Or skip the terminal: every command below has <b>Copy as a Codex request</b>, and Codex runs it and shows you the output.</li></ul>`) +
-    block("bash", "pwd", "Check where you are (it should end with " + L.project + ")"));
-  st("Install uv: it installs Python for you",
-    `<p>uv is the Python manager every lab uses. It downloads the right Python the first time you run <code>uv run</code>.</p>` +
-    block("bash", "curl -LsSf https://astral.sh/uv/install.sh | sh", "Mac or Linux") +
-    block("bash", 'powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"', "Windows (PowerShell)") +
-    `<p>Close the terminal, open a new one in the folder, then check:</p>` + block("bash", "uv --version") +
-    check("You see a version number such as <code>uv 0.9.x</code>. <code>command not found</code>? Open a new terminal, or see <b>If something goes wrong</b>."));
-  st("Set up the Python project",
-    (setup ? `<p><b>Way 1 (recommended): let Codex do it.</b> Paste this prompt into the Codex chat${L.first ? "" : ` (it is Step 1 of Lab ${esc(L.setup.from)})`}:</p>` + parts(setup.parts) : "") +
-    (L.uvadd ? `<p><b>Way 2: by hand,</b> in the terminal:</p>` + block("bash", "uv init --bare\n" + L.uvadd) : "") +
-    check("The folder holds <code>pyproject.toml</code> and <code>uv.lock</code>, and a hidden <code>.venv</code> folder: that is your Python environment. You never activate it: <code>uv run</code> uses it for you."));
+    `<ol><li>Have the <a href="https://chatgpt.com/download" target="_blank" rel="noopener">ChatGPT desktop app</a> installed and signed in, and choose <b>Codex</b>.</li>
+     <li>Create a new, empty folder called <code>${esc(L.project)}</code> and open it as a <b>local project</b> (or <b>Edit project → Add folder</b>), then start a <b>New chat</b>. Every prompt on this page goes there.</li></ol>`) +
+    (L.first ? "" : `<div class="tip">Already set up in Lab ${esc(L.setup?.from || L.series_first.toUpperCase())}? Open the same folder and skip to <b>Part B</b>.</div>`));
+  st("Set up the Python environment: one prompt does it all",
+    `<p>Paste this prompt into the Codex chat${L.first ? "" : ` (it is Step 1 of Lab ${esc(L.setup?.from || "")})`}. Codex checks whether <b>uv</b> is installed and installs it if not, creates the project and its <code>.venv</code> Python environment with the packages, and sets VS Code up so its terminal always opens inside <code>.venv</code>. Approve each command Codex asks to run.</p>` +
+    (setup ? parts(setup.parts) : "") +
+    both(`<p class="tip">Then reopen the folder (<b>File → Open Recent</b>) and click <b>Allow</b> if VS Code asks about automatic tasks. The <b>Lab terminal (.venv)</b> opens by itself with <code>.venv</code> active, and new terminals (<b>Terminal → New Terminal</b>) use it too once the recommended Python extension is installed. Check with <code>which python</code> (Windows: <code>where python</code>): the path ends inside <code>.venv</code>.</p>`,
+         `<p class="tip">With the Codex app you do not need a terminal of your own: press <b>Copy as a Codex request</b> on any command in Part B and Codex runs it inside <code>.venv</code>. Prefer your own? Open Terminal (Mac) or PowerShell (Windows) in the folder; <code>uv run</code> always uses the project's <code>.venv</code>.</p>`));
   st("Get your API key" + (fc || wiki ? "s" : ""),
     `<ul><li><b>OpenAI:</b> sign in at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a> → <b>Create new secret key</b> → copy it. It starts with <code>sk-</code> and is shown only once. The key needs credit: <a href="https://platform.openai.com/settings/organization/billing" target="_blank" rel="noopener">Billing</a>.</li>` +
     (fc ? `<li><b>Firecrawl</b> (web search): sign up at <a href="https://www.firecrawl.dev/" target="_blank" rel="noopener">firecrawl.dev</a> and copy the API key from your dashboard. It starts with <code>fc-</code>.</li>` : "") +
@@ -148,7 +132,7 @@ function setupPart(L, lab) {
     block("env", tmpl));
   st("Check that Python can see your key",
     `<p>This prints only whether the key was found, never the key itself.</p>` + block("bash", keyCheck) +
-    check("<code>OPENAI_API_KEY found</code>. If it says missing, the file is not saved, is not named exactly <code>.env</code>, or sits in another folder."));
+    check("`OPENAI_API_KEY found`. If it says missing, the file is not saved, is not named exactly `.env`, or sits in another folder."));
   return `<details class="part"${L.first ? " open" : ""}><summary>Part A · Set up once: Python, the project and your API keys <small>${L.first ? "· start here" : `· done it in Lab ${esc(L.setup?.from || L.series_first.toUpperCase())}? skip to Part B`}</small></summary><div class="part-in">${S.join("")}</div></details>`;
 }
 
@@ -157,7 +141,7 @@ function labPart(L) {
   const runNote = both(`<p class="tip">Prompts go into the <b>Codex chat</b>. Commands go into the <b>terminal</b> (Terminal → New Terminal). Codex may ask to run a command or edit a file: read what it wants to do, then approve.</p>`,
                        `<p class="tip">Prompts go into the <b>Codex chat</b>. Commands go into your <b>terminal</b> in the project folder, or press <b>Copy as a Codex request</b> and paste it into the chat: Codex runs the command and shows the output. Approve each action after reading it.</p>`);
   const body = steps.map((s, i) => `<div class="st"><h4><span class="n">${i + 1}</span>${inline(s.title)}</h4>${parts(s.parts)}</div>`).join("");
-  return `<details class="part" open><summary>Part B · Do Lab ${esc(L.label)}, step by step <small>· one prompt at a time; match each checkpoint before you move on</small></summary><div class="part-in">${L.before ? md(L.before.replace(/Behind\? Ask your trainer for the previous lab's finished files\./, "Behind? Copy the previous lab's code from its page (Part C).")) : ""}${runNote}${body}</div></details>`;
+  return `<details class="part" open><summary>Part B · Do Lab ${esc(L.label)}, step by step <small>· one prompt at a time; match each checkpoint before you move on</small></summary><div class="part-in">${L.before ? md(L.before) : ""}${runNote}${body}</div></details>`;
 }
 
 function codePart(L) {
@@ -168,7 +152,7 @@ function codePart(L) {
     return `<h5>${esc(f.name)}</h5>` + block("code", f.code, f.name, prompt);
   }).join("");
   return `<details class="part"><summary>Part C · The finished code, ready to copy <small>· ${L.files.map((f) => esc(f.name)).join(", ")}</small></summary><div class="part-in">
-    <p>Try the prompts in Part B first: you learn more from reading what Codex writes. Short of time, or want to compare? Copy the finished code.</p>
+    <p>Try the prompts in Part B first: you learn more from reading what Codex writes. Short of time, or want to compare? Copy the finished code below; the same files are in the lab folder's <code>scripts/</code> folder.</p>
     ${both(`<ol><li><b>File → New File</b>, name it exactly as shown (for example <code>${esc(L.files[0]?.name || "")}</code>) and save it in the <code>${esc(L.project)}</code> folder.</li><li>Press <b>Copy</b>, paste into the file and save (Ctrl+S / Cmd+S).</li><li>Or press <b>Copy as a Codex prompt</b> and paste it into the Codex chat: Codex creates the file.</li></ol>`,
             `<ol><li>Press <b>Copy as a Codex prompt</b> and paste it into the Codex chat: Codex creates the file in your project.</li><li>Or press <b>Copy</b>, paste into a new plain-text file in the <code>${esc(L.project)}</code> folder and save it with the exact name shown.</li></ol>`)}
     ${files}<p>Then run it with the command in Part B.</p></div></details>`;
@@ -177,7 +161,8 @@ function codePart(L) {
 function troublePart(L) {
   const fc = L.env.some((l) => l.startsWith("FIRECRAWL"));
   const rows = [
-    ["<code>uv: command not found</code>", "Open a new terminal after installing uv. Still missing? Use its full path: <code>~/.local/bin/uv</code> (Mac) or <code>%USERPROFILE%\\.local\\bin\\uv.exe</code> (Windows)."],
+    ["Codex could not install uv, or <code>uv: command not found</code>", "Install it yourself in a terminal, then open a new terminal: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code> (Mac or Linux) or <code>powershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\"</code> (Windows). Still missing? Use its full path: <code>~/.local/bin/uv</code> or <code>%USERPROFILE%\\.local\\bin\\uv.exe</code>."],
+    ["<code>which python</code> does not point inside <code>.venv</code>", "Run the task by hand: <b>Terminal → Run Task… → Lab terminal (.venv)</b>. Or install the Python extension (by Microsoft) and pick the <code>.venv</code> interpreter (<b>Python: Select Interpreter</b>). <code>uv run</code> uses <code>.venv</code> either way."],
     ["<code>The api_key client option must be set</code> or <code>KeyError: 'OPENAI_API_KEY'</code>", "Python cannot see your key. Run the key check in Part A: <code>.env</code> must be saved, named exactly <code>.env</code>, and sit in the folder you run from."],
     ["<code>401 Incorrect API key provided</code>", "Copy the key again from platform.openai.com. No spaces, quotes or line breaks around it."],
     ["<code>429 insufficient_quota</code> or <code>rate limit</code>", "The key has no credit, or you hit a limit. Add credit under Billing, or wait a minute and try again."],

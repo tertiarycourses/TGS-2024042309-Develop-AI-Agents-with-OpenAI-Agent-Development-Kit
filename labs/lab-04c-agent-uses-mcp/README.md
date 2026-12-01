@@ -13,7 +13,7 @@ Hand the server to the OpenAI Agents SDK with `mcp_servers=[...]`. The SDK start
 ## Before you start
 
 - Keep working in the `mcp-first-steps` folder from the previous lab, in the same Codex chat (desktop app or VS Code).
-- Behind? Ask your trainer for the previous lab's finished files.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
 ## Step 1 · Write agent_mcp.py
 
@@ -42,6 +42,7 @@ uv run agent_mcp.py "Look up the Merlion on Wikipedia, then search the web for w
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-04c-Instructions.pdf` | this page as a PDF |

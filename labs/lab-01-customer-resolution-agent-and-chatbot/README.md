@@ -67,8 +67,7 @@ Set up this folder as a new Python project for a customer support agent. Do each
 1. Check uv with `uv --version`. If uv is missing, install it with its official installer:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe
-   on Windows) for the rest of this chat.
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. If backend.json is not in this folder, download it into this folder from
    https://raw.githubusercontent.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/main/labs/lab-01-customer-resolution-agent-and-chatbot/starter/backend.json
 3. Run `uv init --bare`, then `uv add openai-agents python-dotenv fastapi uvicorn`.
@@ -82,10 +81,16 @@ Set up this folder as a new Python project for a customer support agent. Do each
    - Run Python with `uv run`.
    - Never open, print or ask for .env or the API key.
 
-Then show me the file tree, and tell me to open .env in the editor and replace paste-your-key-here with my API key.
+7. Make VS Code run every terminal in this project's .venv.
+   Create .vscode/settings.json with "python.defaultInterpreterPath" set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), "python.terminal.activateEnvironment": true and "python.terminal.activateEnvInCurrentTerminal": true.
+   Create .vscode/extensions.json recommending "ms-python.python".
+   Create .vscode/tasks.json with one shell task labelled "Lab terminal (.venv)" that runs when the folder opens ("runOptions": {"runOn": "folderOpen"}, "presentation": {"panel": "dedicated", "focus": true}). Its command is `source .venv/bin/activate && exec "$SHELL" -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File > Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and replace paste-your-key-here with my API key.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example`, `AGENTS.md` and `backend.json`.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example`, `AGENTS.md` and `backend.json`. The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`.
 
 **Now the one thing you type yourself:** open `.env` in your editor, replace `paste-your-key-here` with your OpenAI API key and save. Never paste the key into the AI chat: anything you type there goes to the coding tool's servers.
 

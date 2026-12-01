@@ -42,6 +42,7 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
 1. Check that uv is installed (run `uv --version`). If it is missing, install it:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. Run `uv init --bare`, then `uv add openai openai-agents python-dotenv httpx`.
 3. Create .gitignore with: .env, .venv/, __pycache__/
 4. Create .env.example with three lines:
@@ -57,8 +58,14 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
    - Keep every script short and plain: no try/except, no classes, no helper wrappers, no argparse, no async. A one-line docstring says how to run it.
    - Never open, print or ask for .env or the API key.
 
-Then show me the file tree, and tell me to open .env in the editor and paste my OpenAI API key and my Firecrawl API key.</pre></div>
-<p class="check"><strong>Checkpoint.</strong> You see <code>pyproject.toml</code>, <code>uv.lock</code>, <code>.gitignore</code>, <code>.env.example</code> and <code>AGENTS.md</code>. Now open <code>.env</code> in your editor and paste your OpenAI API key after <code>OPENAI_API_KEY=</code> and your Firecrawl API key after <code>FIRECRAWL_API_KEY=</code> (you use it from Lab 1C). Never paste a key into the AI chat.</p>
+6. Make VS Code run every terminal in this project&#x27;s .venv.
+   Create .vscode/settings.json with &quot;python.defaultInterpreterPath&quot; set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), &quot;python.terminal.activateEnvironment&quot;: true and &quot;python.terminal.activateEnvInCurrentTerminal&quot;: true.
+   Create .vscode/extensions.json recommending &quot;ms-python.python&quot;.
+   Create .vscode/tasks.json with one shell task labelled &quot;Lab terminal (.venv)&quot; that runs when the folder opens (&quot;runOptions&quot;: {&quot;runOn&quot;: &quot;folderOpen&quot;}, &quot;presentation&quot;: {&quot;panel&quot;: &quot;dedicated&quot;, &quot;focus&quot;: true}). Its command is `source .venv/bin/activate &amp;&amp; exec &quot;$SHELL&quot; -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File &gt; Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and paste my OpenAI API key and my Firecrawl API key.</pre></div>
+<p class="check"><strong>Checkpoint.</strong> You see <code>pyproject.toml</code>, <code>uv.lock</code>, <code>.gitignore</code>, <code>.env.example</code> and <code>AGENTS.md</code>. The <code>.venv/</code> and <code>.vscode/</code> folders are there too. Reopen the folder in VS Code and click <strong>Allow</strong> for the automatic task: the <strong>Lab terminal (.venv)</strong> opens with <code>.venv</code> active. Check it with <code>which python</code> (Windows: <code>where python</code>): the path ends inside <code>.venv</code>. Now open <code>.env</code> in your editor and paste your OpenAI API key after <code>OPENAI_API_KEY=</code> and your Firecrawl API key after <code>FIRECRAWL_API_KEY=</code> (you use it from Lab 1C). Never paste a key into the AI chat.</p>
 <h2 id="step-2-write-hello-py">Step 2 · Write hello.py</h2>
 <p>Paste this prompt into Codex:</p>
 <div class="prompt"><div class="bar"><span>Paste into your AI coding tool's chat</span><button type="button" class="copy" data-for="p2">Copy prompt</button></div><pre id="p2">Create hello.py. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. It loads .env and creates client = OpenAI(). It asks the user for a prompt with prompt = input(&quot;You: &quot;), sends it to the model with one call, response = client.responses.create(model=&quot;gpt-6-luna&quot;, input=prompt), prints &quot;AI:&quot; and response.output_text, then prints response.usage.input_tokens and response.usage.output_tokens on one line.</pre></div>
@@ -80,8 +87,8 @@ curl https://api.openai.com/v1/responses \
 <h2 id="what-just-happened">What just happened</h2>
 <ul><li><strong>POST</strong> means your program sends data to the server and waits for a reply.</li><li><strong>Authorization: Bearer</strong> carries your API key. That is why the key stays in <code>.env</code> and never in a chat.</li><li>The <strong>body</strong> is JSON: <code>model</code> names the model, <code>input</code> is your prompt.</li><li><code>hello.py</code> is the same request. The OpenAI SDK writes the HTTP for you.</li></ul>
 <h2 id="in-this-folder">In this folder</h2>
-<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>README.md</code></td><td>this page</td></tr><tr><td><code>prompts.html</code></td><td>the prompts with Copy buttons</td></tr><tr><td><code>sample-output.txt</code></td><td>a live run on gpt-6-luna</td></tr><tr><td><code>Lab-01a-Instructions.pdf</code></td><td>this page as a PDF</td></tr></table></div>
-<p><strong>Tested on 1 Dec 2026</strong>: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in <code>sample-output.txt</code>. The prompts were written from that solution; Codex's code will differ in detail.</p>
+<div class="tw"><table><tr><th>File</th><th>What it is</th></tr><tr><td><code>README.md</code></td><td>this page</td></tr><tr><td><code>scripts/</code></td><td>the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind</td></tr><tr><td><code>prompts.html</code></td><td>the prompts with Copy buttons</td></tr><tr><td><code>sample-output.txt</code></td><td>a live run on gpt-6-luna</td></tr><tr><td><code>Lab-01a-Instructions.pdf</code></td><td>this page as a PDF</td></tr></table></div>
+<p><strong>Tested on 1 Dec 2026</strong>: the reference solution (in <code>scripts/</code>) was run live on gpt-6-luna and the output saved in <code>sample-output.txt</code>. The prompts were written from that solution; Codex's code will differ in detail.</p>
 <p class="note">2 prompts and 3 terminal commands on this page. Built from the lab's README.md.</p>
 
 </main>

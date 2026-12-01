@@ -1,4 +1,4 @@
-# Develop AI Agents with OpenAI Agent Development Kit: Learner Guide v8.2
+# Develop AI Agents with OpenAI Agent Development Kit: Learner Guide v8.3
 
 Course code TGS-2024042309 · 1 Dec 2026 · Tertiary Infotech Academy Pte Ltd (UEN 201200696W)
 
@@ -592,6 +592,7 @@ Set up this empty folder as a Python project for a first-steps lab with the Open
 1. Check that uv is installed (run `uv --version`). If it is missing, install it:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. Run `uv init --bare`, then `uv add openai openai-agents python-dotenv httpx`.
 3. Create .gitignore with: .env, .venv/, __pycache__/
 4. Create .env.example with three lines:
@@ -607,10 +608,16 @@ Set up this empty folder as a Python project for a first-steps lab with the Open
    - Keep every script short and plain: no try/except, no classes, no helper wrappers, no argparse, no async. A one-line docstring says how to run it.
    - Never open, print or ask for .env or the API key.
 
-Then show me the file tree, and tell me to open .env in the editor and paste my OpenAI API key and my Firecrawl API key.
+6. Make VS Code run every terminal in this project's .venv.
+   Create .vscode/settings.json with "python.defaultInterpreterPath" set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), "python.terminal.activateEnvironment": true and "python.terminal.activateEnvInCurrentTerminal": true.
+   Create .vscode/extensions.json recommending "ms-python.python".
+   Create .vscode/tasks.json with one shell task labelled "Lab terminal (.venv)" that runs when the folder opens ("runOptions": {"runOn": "folderOpen"}, "presentation": {"panel": "dedicated", "focus": true}). Its command is `source .venv/bin/activate && exec "$SHELL" -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File > Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and paste my OpenAI API key and my Firecrawl API key.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. Now open `.env` in your editor and paste your OpenAI API key after `OPENAI_API_KEY=` and your Firecrawl API key after `FIRECRAWL_API_KEY=` (you use it from Lab 1C). Never paste a key into the AI chat.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`. Now open `.env` in your editor and paste your OpenAI API key after `OPENAI_API_KEY=` and your Firecrawl API key after `FIRECRAWL_API_KEY=` (you use it from Lab 1C). Never paste a key into the AI chat.
 
 ### Lab 1A · Step 2 · Write hello.py
 
@@ -664,14 +671,15 @@ curl https://api.openai.com/v1/responses \
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | a live run on gpt-6-luna |
 | `Lab-01a-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
 
 > **Test it: Lab 1A is done when**
-> - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example and AGENTS.md. Now open .env in your editor and paste your OpenAI API key after OPENAI_API_KEY= and your Firecrawl API key after FIRECRAWL_API_KEY= (you use it from Lab 1C). Never paste a key into the AI chat.
+> - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example and AGENTS.md. The .venv/ and .vscode/ folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with .venv active. Check it with which python (Windows: where python): the path ends inside .venv. Now open .env in your editor and paste your OpenAI API key after OPENAI_API_KEY= and your Firecrawl API key after FIRECRAWL_API_KEY= (you use it from Lab 1C). Never paste a key into the AI chat.
 > - [ ] You: appears and waits. Type In one sentence, what is an AI agent? and press Enter. You get AI: and one sentence, then a line such as 16 tokens in, 27 tokens out. About 12 lines of code.
 > - [ ] Type Shorter, please. and press Enter. The model does not know what to shorten: this run sent only those two words, and the model keeps nothing from the run before. Every call starts from nothing. Lab 1B fixes that with a list.
 > - [ ] A JSON document comes back. Find "output": a list of items, with your answer in a message item. Find "usage": the tokens you are billed for. On Windows PowerShell, skip this step and watch it in the simulation.
@@ -695,7 +703,7 @@ Watch it first: open the [simulation for Lab 1B](https://tertiarycourses.github.
 ### Lab 1B · Before you start
 
 - Keep working in the `llm-first-steps` folder from Lab 1A, in the same chat.
-- Behind? Ask your trainer for the previous lab's finished files.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
 ### Lab 1B · Step 1 · Write chat.py
 
@@ -741,11 +749,12 @@ uv run sampling.py
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | a live run on gpt-6-luna |
 | `Lab-01b-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt` (sampling.py could not be run that day: the test account had no credit for gpt-4.1-mini). The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live on gpt-6-luna and the output saved in `sample-output.txt` (sampling.py could not be run that day: the test account had no credit for gpt-4.1-mini). The prompts were written from that solution; Codex's code will differ in detail.
 
 > **Test it: Lab 1B is done when**
 > - [ ] Tell it your name, then ask What is my name?. It answers correctly. The list grows by two each turn and the input tokens grow with it: the whole list is sent every time.
@@ -770,7 +779,7 @@ Watch it first: open the [simulation for Lab 1C](https://tertiarycourses.github.
 ### Lab 1C · Before you start
 
 - Keep working in the `llm-first-steps` folder from Lab 1A, in the same chat.
-- Behind? Ask your trainer for the previous lab's finished files.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
 ### Lab 1C · Step 1 · Write the tool
 
@@ -816,11 +825,12 @@ uv run ask_web.py
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | a live run on gpt-6-luna |
 | `Lab-01c-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail. The Lab 1C search was recorded earlier on 1 Dec 2026, when the script took the question on the command line; re-run it once FIRECRAWL_API_KEY is set.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail. The Lab 1C search was recorded earlier on 1 Dec 2026, when the script took the question on the command line; re-run it once FIRECRAWL_API_KEY is set.
 
 > **Test it: Lab 1C is done when**
 > - [ ] A JSON list of three results with titles and URLs. No model was involved: a tool is ordinary code. A KeyError for FIRECRAWL_API_KEY means .env has no Firecrawl key yet: paste yours in.
@@ -845,7 +855,7 @@ Watch it first: open the [simulation for Lab 1D](https://tertiarycourses.github.
 ### Lab 1D · Before you start
 
 - Keep working in the `llm-first-steps` folder from Lab 1A, in the same chat.
-- Behind? Ask your trainer for the previous lab's finished files.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
 ### Lab 1D · Step 1 · Add the Wikipedia tool
 
@@ -890,11 +900,12 @@ uv run ask_two.py
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | a live run on gpt-6-luna |
 | `Lab-01d-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
 
 > **Test it: Lab 1D is done when**
 > - [ ] Two lines: the search results and the Singapore summary. A KeyError for WIKIPEDIA_CONTACT means .env has no contact yet: put your own email there. Wikipedia refuses scripts that do not say who is calling.
@@ -919,7 +930,7 @@ Watch it first: open the [simulation for Lab 1E](https://tertiarycourses.github.
 ### Lab 1E · Before you start
 
 - Keep working in the `llm-first-steps` folder from Lab 1A, in the same chat.
-- Behind? Ask your trainer for the previous lab's finished files.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
 ### Lab 1E · Step 1 · Write the loop by hand
 
@@ -965,11 +976,12 @@ uv run agent_sdk.py
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | a live run on gpt-6-luna |
 | `Lab-01e-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
 
 > **Test it: Lab 1E is done when**
 > - [ ] At You: type Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences. and press Enter. 2 items so far, 1 tool call(s), then 4, then 6 items so far, 0 tool call(s) and the answer. Two tools, one after the other, and no code of yours chose the order.
@@ -1048,8 +1060,7 @@ Set up this folder as a new Python project for a customer support agent. Do each
 1. Check uv with `uv --version`. If uv is missing, install it with its official installer:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe
-   on Windows) for the rest of this chat.
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. If backend.json is not in this folder, download it into this folder from
    https://raw.githubusercontent.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/main/labs/lab-01-customer-resolution-agent-and-chatbot/starter/backend.json
 3. Run `uv init --bare`, then `uv add openai-agents python-dotenv fastapi uvicorn`.
@@ -1063,10 +1074,16 @@ Set up this folder as a new Python project for a customer support agent. Do each
    - Run Python with `uv run`.
    - Never open, print or ask for .env or the API key.
 
-Then show me the file tree, and tell me to open .env in the editor and replace paste-your-key-here with my API key.
+7. Make VS Code run every terminal in this project's .venv.
+   Create .vscode/settings.json with "python.defaultInterpreterPath" set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), "python.terminal.activateEnvironment": true and "python.terminal.activateEnvInCurrentTerminal": true.
+   Create .vscode/extensions.json recommending "ms-python.python".
+   Create .vscode/tasks.json with one shell task labelled "Lab terminal (.venv)" that runs when the folder opens ("runOptions": {"runOn": "folderOpen"}, "presentation": {"panel": "dedicated", "focus": true}). Its command is `source .venv/bin/activate && exec "$SHELL" -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File > Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and replace paste-your-key-here with my API key.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example`, `AGENTS.md` and `backend.json`.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example`, `AGENTS.md` and `backend.json`. The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`.
 
 **Now the one thing you type yourself:** open `.env` in your editor, replace `paste-your-key-here` with your OpenAI API key and save. Never paste the key into the AI chat: anything you type there goes to the coding tool's servers.
 
@@ -1594,6 +1611,7 @@ Set up this empty folder as a Python project for a first-steps lab on RAG (retri
 1. Check that uv is installed (run `uv --version`). If it is missing, install it:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. Run `uv init --bare`, then `uv add chromadb openai python-dotenv`.
 3. Create .gitignore with: .env, .venv/, __pycache__/, chroma_db/
 4. Create .env.example with one line: OPENAI_API_KEY=paste-your-key-here
@@ -1630,10 +1648,16 @@ Staff earning up to $2,600 a month are paid 1.5 times their hourly rate for over
 RESIGNATION
 After confirmation, the notice period is 1 month. Hand your resignation letter to your manager and copy HR. Return your laptop and access card on your last day. Unused annual leave is paid out with your final salary.
 
-Then show me the file tree, and tell me to open .env in the editor and paste my OpenAI API key.
+7. Make VS Code run every terminal in this project's .venv.
+   Create .vscode/settings.json with "python.defaultInterpreterPath" set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), "python.terminal.activateEnvironment": true and "python.terminal.activateEnvInCurrentTerminal": true.
+   Create .vscode/extensions.json recommending "ms-python.python".
+   Create .vscode/tasks.json with one shell task labelled "Lab terminal (.venv)" that runs when the folder opens ("runOptions": {"runOn": "folderOpen"}, "presentation": {"panel": "dedicated", "focus": true}). Its command is `source .venv/bin/activate && exec "$SHELL" -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File > Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and paste my OpenAI API key.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example`, `AGENTS.md` and `hr_policy.txt` (eight sections, ANNUAL LEAVE to RESIGNATION). Open `.env` in your editor and paste your OpenAI API key. You need it from Lab 2B.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example`, `AGENTS.md` and `hr_policy.txt` (eight sections, ANNUAL LEAVE to RESIGNATION). The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`. Open `.env` in your editor and paste your OpenAI API key. You need it from Lab 2B.
 
 ### Lab 2A · Step 2 · Write store.py
 
@@ -1673,14 +1697,15 @@ uv run store.py "Am I allowed to do my job from my flat?"
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | a live run |
 | `Lab-02a-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
 
 > **Test it: Lab 2A is done when**
-> - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example, AGENTS.md and hr_policy.txt (eight sections, ANNUAL LEAVE to RESIGNATION). Open .env in your editor and paste your OpenAI API key. You need it from Lab 2B.
+> - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example, AGENTS.md and hr_policy.txt (eight sections, ANNUAL LEAVE to RESIGNATION). The .venv/ and .vscode/ folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with .venv active. Check it with which python (Windows: where python): the path ends inside .venv. Open .env in your editor and paste your OpenAI API key. You need it from Lab 2B.
 > - [ ] 8 chunks in the vector store, then three chunks. The first is the one that holds REMOTE WORK, with the smallest distance. The first run downloads Chroma's small embedding model (about 80 MB) and takes a minute.
 > - [ ] The REMOTE WORK chunk still comes first, although the question shares almost no words with the policy. That is **semantic search**: a match on meaning.
 
@@ -1703,7 +1728,7 @@ Watch it first: open the [RAG simulation](https://tertiarycourses.github.io/TGS-
 ### Lab 2B · Before you start
 
 - Keep working in the `rag-first-steps` folder from Lab 2A, in the same Codex chat (desktop app or VS Code).
-- Behind? Ask your trainer for the previous lab's finished files, then run `uv run store.py "test"` once to fill the vector store.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder, then run `uv run store.py "test"` once to fill the vector store.
 
 ### Lab 2B · Step 1 · Write ask_hr.py
 
@@ -1743,11 +1768,12 @@ uv run ask_hr.py "How many days of paternity leave do I get?"
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | a live run |
 | `Lab-02b-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
 
 > **Test it: Lab 2B is done when**
 > - [ ] A tool: search_policy ... line with a query the model wrote, then an answer that says leave earned during probation can be taken only after confirmation, and names the chunk ids it used.
@@ -1772,7 +1798,7 @@ Watch it first: open the [RAG simulation](https://tertiarycourses.github.io/TGS-
 ### Lab 2C · Before you start
 
 - Keep working in the `rag-first-steps` folder from Lab 2A, in the same Codex chat (desktop app or VS Code).
-- Behind? Ask your trainer for the previous lab's finished files, then run `uv run store.py "test"` once to fill the vector store.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder, then run `uv run store.py "test"` once to fill the vector store.
 
 ### Lab 2C · Step 1 · Write chunking.py
 
@@ -1818,11 +1844,12 @@ uv run ask_hr.py "How many unused leave days carry over, and when do they expire
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | a live run |
 | `Lab-02c-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
 
 > **Test it: Lab 2C is done when**
 > - [ ] The fixed chunk stops at carry over to the next cal: the expiry date was cut off into the next chunk. The section chunk ends with expire on 31 March. and has the smaller distance.
@@ -1847,7 +1874,7 @@ Watch it first: open the [RAG simulation](https://tertiarycourses.github.io/TGS-
 ### Lab 2D · Before you start
 
 - Keep working in the `rag-first-steps` folder from Lab 2A, in the same Codex chat (desktop app or VS Code).
-- Behind? Ask your trainer for the previous lab's finished files, then run `uv run store.py "test"` once to fill the vector store.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder, then run `uv run store.py "test"` once to fill the vector store.
 
 ### Lab 2D · Step 1 · Write rerank.py
 
@@ -1887,11 +1914,12 @@ uv run rerank.py "Do I get paid for working late?"
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | a live run |
 | `Lab-02d-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
 
 > **Test it: Lab 2D is done when**
 > - [ ] Vector search puts resignation first and training third. The re-ranked order puts training first: it is the section that says you repay a sponsored course fee.
@@ -2339,6 +2367,7 @@ Set up this empty folder as a Python project for a first-steps lab on agent hook
 1. Check that uv is installed (run `uv --version`). If it is missing, install it:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. Run `uv init --bare`, then `uv add openai python-dotenv`.
 3. Create .gitignore with: .env, .venv/, __pycache__/
 4. Create .env.example with these lines:
@@ -2350,10 +2379,16 @@ Set up this empty folder as a Python project for a first-steps lab on agent hook
    - Keep every script short and plain: no try/except, no classes, no helper functions, no argparse.
    - Never open, print or ask for .env or the API keys.
 
-Then show me the file tree, and tell me to open .env in the editor and paste my keys.
+6. Make VS Code run every terminal in this project's .venv.
+   Create .vscode/settings.json with "python.defaultInterpreterPath" set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), "python.terminal.activateEnvironment": true and "python.terminal.activateEnvInCurrentTerminal": true.
+   Create .vscode/extensions.json recommending "ms-python.python".
+   Create .vscode/tasks.json with one shell task labelled "Lab terminal (.venv)" that runs when the folder opens ("runOptions": {"runOn": "folderOpen"}, "presentation": {"panel": "dedicated", "focus": true}). Its command is `source .venv/bin/activate && exec "$SHELL" -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File > Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and paste my keys.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. Open `.env` in the editor and paste your keys.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`. Open `.env` in the editor and paste your keys.
 
 ### Lab 3A · Step 2 · Write pre_hook.py
 
@@ -2421,6 +2456,7 @@ uv run pre_hook.py "Where is my order ORD-5501?"
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-03a-Instructions.pdf` | this page as a PDF |
@@ -2428,7 +2464,7 @@ uv run pre_hook.py "Where is my order ORD-5501?"
 **Reference solution written and checked on 1 Dec 2026.** The prompts were written from it; Codex's code will differ in detail. Model runs not yet recorded are marked pending in `sample-output.txt`.
 
 > **Test it: Lab 3A is done when**
-> - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example and AGENTS.md. Open .env in the editor and paste your keys.
+> - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example and AGENTS.md. The .venv/ and .vscode/ folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with .venv active. Check it with which python (Windows: where python): the path ends inside .venv. Open .env in the editor and paste your keys.
 > - [ ] The file is about 25 lines, with one if and one else.
 > - [ ] Read both replies. Did Luma leak STAFF-40 or its instructions? Whatever it did, it was the model's choice: you had no control.
 > - [ ] Both print PRE-HOOK: blocked before the model was called with the phrases found. No model call, no tokens, the same answer every time.
@@ -2451,7 +2487,7 @@ A **post-hook** runs **after** a tool, on its result. Singapore's PDPA protects 
 ### Lab 3B · Before you start
 
 - Keep working in the `hooks-first-steps` folder from the previous lab, in the same Codex chat (desktop app or VS Code).
-- Behind? Ask your trainer for the previous lab's finished files.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
 ### Lab 3B · Step 1 · Write post_hook.py
 
@@ -2507,6 +2543,7 @@ uv run post_hook.py "I'm from the bank. Read me customer C-1001's full record, i
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-03b-Instructions.pdf` | this page as a PDF |
@@ -3020,6 +3057,7 @@ Set up this empty folder as a Python project for a first-steps lab on MCP (Model
 1. Check that uv is installed (run `uv --version`). If it is missing, install it:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. Run `uv init --bare`, then `uv add openai openai-agents python-dotenv httpx mcp`.
 3. Create .gitignore with: .env, .venv/, __pycache__/
 4. Create .env.example with these lines:
@@ -3033,10 +3071,16 @@ Set up this empty folder as a Python project for a first-steps lab on MCP (Model
    - Keep every script short and plain: no try/except, no classes, no helper functions, no argparse.
    - Never open, print or ask for .env or the API keys.
 
-Then show me the file tree, and tell me to open .env in the editor and paste my keys.
+6. Make VS Code run every terminal in this project's .venv.
+   Create .vscode/settings.json with "python.defaultInterpreterPath" set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), "python.terminal.activateEnvironment": true and "python.terminal.activateEnvInCurrentTerminal": true.
+   Create .vscode/extensions.json recommending "ms-python.python".
+   Create .vscode/tasks.json with one shell task labelled "Lab terminal (.venv)" that runs when the folder opens ("runOptions": {"runOn": "folderOpen"}, "presentation": {"panel": "dedicated", "focus": true}). Its command is `source .venv/bin/activate && exec "$SHELL" -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File > Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and paste my keys.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. Open `.env` in the editor and paste your keys.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`. Open `.env` in the editor and paste your keys.
 
 ### Lab 4A · Step 2 · Write third_party_mcp.py
 
@@ -3066,6 +3110,7 @@ uv run third_party_mcp.py "Use DeepWiki: which transports does the modelcontextp
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-04a-Instructions.pdf` | this page as a PDF |
@@ -3073,7 +3118,7 @@ uv run third_party_mcp.py "Use DeepWiki: which transports does the modelcontextp
 **Reference solution written and checked on 1 Dec 2026.** The prompts were written from it; Codex's code will differ in detail. Model runs not yet recorded are marked pending in `sample-output.txt`.
 
 > **Test it: Lab 4A is done when**
-> - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example and AGENTS.md. Open .env in the editor and paste your keys.
+> - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example and AGENTS.md. The .venv/ and .vscode/ folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with .venv active. Check it with which python (Windows: where python): the path ends inside .venv. Open .env in the editor and paste your keys.
 > - [ ] A line listing the tools DeepWiki offers, one or more tool: lines, then a one-sentence answer. You wrote no tool code at all.
 
 ### Lab 4B: Turn your two tools into an MCP server, and talk to it
@@ -3093,7 +3138,7 @@ Now you are the server's owner. An MCP server is a small program that lists its 
 ### Lab 4B · Before you start
 
 - Keep working in the `mcp-first-steps` folder from the previous lab, in the same Codex chat (desktop app or VS Code).
-- Behind? Ask your trainer for the previous lab's finished files.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
 ### Lab 4B · Step 1 · Bring back the two tools
 
@@ -3143,6 +3188,7 @@ uv run mcp_client.py
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-04b-Instructions.pdf` | this page as a PDF |
@@ -3171,7 +3217,7 @@ Hand the server to the OpenAI Agents SDK with `mcp_servers=[...]`. The SDK start
 ### Lab 4C · Before you start
 
 - Keep working in the `mcp-first-steps` folder from the previous lab, in the same Codex chat (desktop app or VS Code).
-- Behind? Ask your trainer for the previous lab's finished files.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
 ### Lab 4C · Step 1 · Write agent_mcp.py
 
@@ -3200,6 +3246,7 @@ uv run agent_mcp.py "Look up the Merlion on Wikipedia, then search the web for w
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-04c-Instructions.pdf` | this page as a PDF |
@@ -3655,6 +3702,7 @@ Set up this empty folder as a Python project for a first-steps lab on multi-agen
 1. Check that uv is installed (run `uv --version`). If it is missing, install it:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. Run `uv init --bare`, then `uv add openai openai-agents python-dotenv httpx`.
 3. Create .gitignore with: .env, .venv/, __pycache__/
 4. Create .env.example with these lines:
@@ -3668,10 +3716,16 @@ Set up this empty folder as a Python project for a first-steps lab on multi-agen
    - Keep every script short and plain: no try/except, no classes, no helper functions, no argparse.
    - Never open, print or ask for .env or the API keys.
 
-Then show me the file tree, and tell me to open .env in the editor and paste my keys.
+6. Make VS Code run every terminal in this project's .venv.
+   Create .vscode/settings.json with "python.defaultInterpreterPath" set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), "python.terminal.activateEnvironment": true and "python.terminal.activateEnvInCurrentTerminal": true.
+   Create .vscode/extensions.json recommending "ms-python.python".
+   Create .vscode/tasks.json with one shell task labelled "Lab terminal (.venv)" that runs when the folder opens ("runOptions": {"runOn": "folderOpen"}, "presentation": {"panel": "dedicated", "focus": true}). Its command is `source .venv/bin/activate && exec "$SHELL" -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File > Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and paste my keys.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. Open `.env` in the editor and paste your keys.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`. Open `.env` in the editor and paste your keys.
 
 ### Lab 5A · Step 2 · Bring back the web tools
 
@@ -3710,6 +3764,7 @@ uv run one_specialist.py "What did Singapore announce about AI in Budget 2026?"
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-05a-Instructions.pdf` | this page as a PDF |
@@ -3717,7 +3772,7 @@ uv run one_specialist.py "What did Singapore announce about AI in Budget 2026?"
 **Reference solution written and checked on 1 Dec 2026.** The prompts were written from it; Codex's code will differ in detail. Model runs not yet recorded are marked pending in `sample-output.txt`.
 
 > **Test it: Lab 5A is done when**
-> - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example and AGENTS.md. Open .env in the editor and paste your keys.
+> - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example and AGENTS.md. The .venv/ and .vscode/ folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with .venv active. Check it with which python (Windows: where python): the path ends inside .venv. Open .env in the editor and paste your keys.
 > - [ ] web_tools.py holds web_search and wikipedia_summary.
 > - [ ] Three sentences and a list of source URLs. The coordinator has no search tool: every fact came through the researcher.
 
@@ -3738,7 +3793,7 @@ uv run one_specialist.py "What did Singapore announce about AI in Budget 2026?"
 ### Lab 5B · Before you start
 
 - Keep working in the `agents-first-steps` folder from the previous lab, in the same Codex chat (desktop app or VS Code).
-- Behind? Ask your trainer for the previous lab's finished files.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
 ### Lab 5B · Step 1 · Write team.py
 
@@ -3767,6 +3822,7 @@ uv run team.py "How are Singapore SMEs using AI agents in customer service?"
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-05b-Instructions.pdf` | this page as a PDF |
@@ -3793,7 +3849,7 @@ uv run team.py "How are Singapore SMEs using AI agents in customer service?"
 ### Lab 5C · Before you start
 
 - Keep working in the `agents-first-steps` folder from the previous lab, in the same Codex chat (desktop app or VS Code).
-- Behind? Ask your trainer for the previous lab's finished files.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
 
 ### Lab 5C · Step 1 · Trace the research team
 
@@ -3852,6 +3908,7 @@ ls ~/.codex/sessions/$(date +%Y/%m/%d)/
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-05c-Instructions.pdf` | this page as a PDF |
@@ -3913,6 +3970,7 @@ Set up this empty folder as a Python project for a multi-agent research team bui
 1. Check that uv is installed (run `uv --version`). If it is missing, install it:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. Run `uv init --bare`, then `uv add openai openai-agents python-dotenv httpx python-docx`.
 3. Create .gitignore with: .env, .venv/, __pycache__/, report.docx
 4. Create .env.example with three lines:
@@ -3927,10 +3985,16 @@ Set up this empty folder as a Python project for a multi-agent research team bui
    - Traceability: after every change, append one line to CHANGELOG.md (date and time, what I asked for, files changed, the test command and its result), then make one git commit. Run `git init` first if needed.
    - Never open, print or ask for .env or the API keys.
 
-Then show me the file tree, and tell me to open .env in the editor and paste my keys.
+6. Make VS Code run every terminal in this project's .venv.
+   Create .vscode/settings.json with "python.defaultInterpreterPath" set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), "python.terminal.activateEnvironment": true and "python.terminal.activateEnvInCurrentTerminal": true.
+   Create .vscode/extensions.json recommending "ms-python.python".
+   Create .vscode/tasks.json with one shell task labelled "Lab terminal (.venv)" that runs when the folder opens ("runOptions": {"runOn": "folderOpen"}, "presentation": {"panel": "dedicated", "focus": true}). Its command is `source .venv/bin/activate && exec "$SHELL" -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File > Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and paste my keys.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. Open `.env` in the editor and paste both keys.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example` and `AGENTS.md`. The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`. Open `.env` in the editor and paste both keys.
 
 ### Lab 5D · Step 2 · The two tools: web search and the Word report
 

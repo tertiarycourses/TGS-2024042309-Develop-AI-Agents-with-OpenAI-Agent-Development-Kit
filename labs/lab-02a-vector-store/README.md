@@ -26,6 +26,7 @@ Set up this empty folder as a Python project for a first-steps lab on RAG (retri
 1. Check that uv is installed (run `uv --version`). If it is missing, install it:
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
 2. Run `uv init --bare`, then `uv add chromadb openai python-dotenv`.
 3. Create .gitignore with: .env, .venv/, __pycache__/, chroma_db/
 4. Create .env.example with one line: OPENAI_API_KEY=paste-your-key-here
@@ -62,10 +63,16 @@ Staff earning up to $2,600 a month are paid 1.5 times their hourly rate for over
 RESIGNATION
 After confirmation, the notice period is 1 month. Hand your resignation letter to your manager and copy HR. Return your laptop and access card on your last day. Unused annual leave is paid out with your final salary.
 
-Then show me the file tree, and tell me to open .env in the editor and paste my OpenAI API key.
+7. Make VS Code run every terminal in this project's .venv.
+   Create .vscode/settings.json with "python.defaultInterpreterPath" set to the .venv Python (.venv/bin/python on macOS or Linux, .venv\Scripts\python.exe on Windows), "python.terminal.activateEnvironment": true and "python.terminal.activateEnvInCurrentTerminal": true.
+   Create .vscode/extensions.json recommending "ms-python.python".
+   Create .vscode/tasks.json with one shell task labelled "Lab terminal (.venv)" that runs when the folder opens ("runOptions": {"runOn": "folderOpen"}, "presentation": {"panel": "dedicated", "focus": true}). Its command is `source .venv/bin/activate && exec "$SHELL" -i` on macOS or Linux, and `powershell -NoExit -ExecutionPolicy Bypass -File .venv\Scripts\Activate.ps1` on Windows (write each backslash as \\ inside the JSON).
+
+Then show me the file tree. Tell me to reopen this folder in VS Code (File > Open Recent), click Allow if VS Code asks about automatic tasks, and install the recommended Python extension if VS Code offers it.
+Then tell me to open .env in the editor and paste my OpenAI API key.
 ```
 
-**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example`, `AGENTS.md` and `hr_policy.txt` (eight sections, ANNUAL LEAVE to RESIGNATION). Open `.env` in your editor and paste your OpenAI API key. You need it from Lab 2B.
+**Checkpoint.** You see `pyproject.toml`, `uv.lock`, `.gitignore`, `.env.example`, `AGENTS.md` and `hr_policy.txt` (eight sections, ANNUAL LEAVE to RESIGNATION). The `.venv/` and `.vscode/` folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with `.venv` active. Check it with `which python` (Windows: `where python`): the path ends inside `.venv`. Open `.env` in your editor and paste your OpenAI API key. You need it from Lab 2B.
 
 ## Step 2 · Write store.py
 
@@ -105,8 +112,9 @@ uv run store.py "Am I allowed to do my job from my flat?"
 | File | What it is |
 |---|---|
 | `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | a live run |
 | `Lab-02a-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (held by your trainer) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.

@@ -7,7 +7,7 @@ Start with one prompt to gpt-6-luna and finish with a team of agents that resear
 | Course code | `TGS-2024042309` |
 | Programme | WSQ |
 | Duration | 2 days / 16 hours (14 hours of training, 2 hours of assessment) |
-| Courseware release | Trainer slides v8.2, Lesson Plan v8.2, Learner Guide v8.2 (1 Dec 2026) |
+| Courseware release | Trainer slides v8.3, Lesson Plan v8.3, Learner Guide v8.3 (1 Dec 2026) |
 | Labs and simulators | [One page for every topic: simulation, small labs, demo, your turn, quiz. Topic 1 and 2 simulations run live on gpt-6-luna with your own key; Topics 3 to 5 follow](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/sim/) |
 | Lab prompt pages | [All 22 labs with copy-ready prompts](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/labs.html) |
 | Registration | [View course details and register](https://www.tertiarycourses.com.sg/wsq-develop-ai-agents-with-openai-agent-development-kit.html) |
@@ -51,7 +51,7 @@ By the end of the course you will be able to:
 
 Simulations: [the labs and simulators hub](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/sim/) (live, with your own OpenAI key) · step-through replays for [Topic 1](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html) and [Topic 2](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/rag.html).
 
-Every lab folder holds `README.md` (the instructions), `Lab-…-Instructions.pdf`, `prompts.html` (the prompts with Copy buttons), `solution/` (the reference code) and `sample-output.txt` (a reference run).
+Every lab folder holds `README.md` (the instructions), `Lab-…-Instructions.pdf`, `prompts.html` (the prompts with Copy buttons) and `sample-output.txt` (a reference run). The 17 small labs also hold `scripts/`, the finished code of that lab (for example Lab 1A `hello.py`, Lab 1B `chat.py`); the five demo labs are vibe-coded from their prompts. Each series' first prompt checks for uv (installing it if needed), builds the `.venv` and sets VS Code to open its terminal in that `.venv`.
 
 ### Before you start
 
@@ -67,9 +67,9 @@ Every lab folder holds `README.md` (the instructions), `Lab-…-Instructions.pdf
 
 ## In this repository
 
-- [Trainer slides, PowerPoint](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.pptx) and [PDF](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.pdf)
-- [Lesson Plan, Word](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.docx) and [PDF](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.pdf)
-- [Learner Guide, Word](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.docx), [PDF](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.pdf) and [Markdown](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.2.md)
+- [Trainer slides, PowerPoint](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.3.pptx) and [PDF](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.3.pdf)
+- [Lesson Plan, Word](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.3.docx) and [PDF](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.3.pdf)
+- [Learner Guide, Word](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.3.docx), [PDF](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.3.pdf) and [Markdown](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v8.3.md)
 - [`labs/`](labs/): one folder per lab, 22 in all
 - [`docs/`](docs/): the source of the [lab prompt pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/) (GitHub Pages)
 

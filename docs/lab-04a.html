@@ -29,7 +29,7 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
 <main>
 <div class="links"><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04a-third-party-mcp/Lab-04a-Instructions.pdf">Instructions PDF</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04a-third-party-mcp">Lab folder on GitHub</a></div>
 <h1>Lab 4A: Plug a third-party MCP server into the model</h1>
-<p class="note">Topic 4 · MCP · LO4 (K4, A5) · Small lab 1 of 3 before the main Lab 4D · gpt-6-luna · 8 minutes</p>
+<p class="note">Topic 4 · Reuse tools with MCP · LO4 (K4, A5) · Small lab 1 of 3 before the main Lab 4D · gpt-6-luna · 8 minutes</p>
 <p><strong>Someone else wrote the tools. You add one entry to tools=[...] and the model can use them.</strong></p>
 <h2 id="the-idea">The idea</h2>
 <p><strong>MCP</strong> (Model Context Protocol) is a standard way for an AI app to use tools that live somewhere else. An <strong>MCP server</strong> offers tools; an <strong>MCP client</strong> connects to it and lists them; the <strong>host</strong> is the app that holds the model. The Responses API can act as the client for a remote MCP server: you give it the server's URL and the model can call its tools. DeepWiki is a public MCP server that answers questions about GitHub repositories.</p>

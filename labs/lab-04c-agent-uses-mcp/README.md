@@ -1,6 +1,6 @@
 # Lab 4C: Give the MCP server to an agent
 
-> Topic 4 · MCP · LO4 (K4, A5) · Small lab 3 of 3 before the main Lab 4D · gpt-6-luna · 8 minutes
+> Topic 4 · Reuse tools with MCP · LO4 (K4, A5) · Small lab 3 of 3 before the main Lab 4D · gpt-6-luna · 8 minutes
 
 **The agent from Lab 1E, but its tools now come from your MCP server. Same answer, and the tools can be shared with any other app.**
 

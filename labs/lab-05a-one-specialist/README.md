@@ -1,6 +1,6 @@
 # Lab 5A: One coordinator, one specialist
 
-> Topic 5 · Multi-Agent System · LO5 (K6, A6) · Small lab 1 of 3 before the main Lab 5D · gpt-6-luna · 8 minutes
+> Topic 5 · Build a multi-agent system · LO5 (K6, A6) · Small lab 1 of 3 before the main Lab 5D · gpt-6-luna · 8 minutes
 
 **The smallest multi-agent system: a coordinator that hands one job to a researcher and writes the answer from what comes back.**
 

@@ -44,72 +44,72 @@ team of agents that researches any topic and writes a Word report.</p></div></he
 <main>
 <div class="steps"><h2>Before Lab 1A</h2><ul>
 <li><strong>Watch it first:</strong> step each small lab through its animation before you code: <a href="../docs/loop.html">Topic 1 simulations</a> (curl, Python, then the Agents SDK) and <a href="rag.html">Topic 2 simulations</a> (RAG with no code).</li>
-<li>Use <strong>Codex</strong>: in the ChatGPT desktop app (sign in, choose Codex, open your folder as a local project, start a New chat) or with the Codex extension in VS Code. Small labs use their own folders (<code>llm-first-steps</code>, <code>rag-first-steps</code>, <code>hooks-first-steps</code>, <code>mcp-first-steps</code>, <code>agents-first-steps</code>); demos 1F to 4D share <code>casaluma-agent</code>; 5D uses <code>research-team</code>.</li>
+<li>Use <strong>Codex</strong>: in the ChatGPT desktop app (sign in, choose Codex, open your folder as a local project, start a New chat) or with the Codex extension in VS Code. Small labs use their own folders (<code>llm-first-steps</code>, <code>rag-first-steps</code>, <code>guardrails-first-steps</code>, <code>mcp-first-steps</code>, <code>agents-first-steps</code>); demos 1F to 4D share <code>casaluma-agent</code>; 5D uses <code>research-team</code>.</li>
 <li>Have your OpenAI API key and your Firecrawl API key ready. Each lab's first prompt creates <code>.env</code>; you paste the keys there yourself, never into the chat.</li>
 <li>Paste one prompt at a time. Under each prompt, a dark <strong>Terminal</strong> card holds the command that runs the code.</li></ul></div>
-<h2 class="topic">Topic 1 · OpenAI LLM and Agentic Loop</h2>
+<h2 class="topic">Topic 1 · Create your first agentic loop with the OpenAI SDK</h2>
 <article class="lab small"><div class="num">1A</div><div class="body">
   <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>Send your first prompt to gpt-6-luna</h2><p>One prompt in, one answer out, then the same request as a curl POST.</p>
   <p class="go"><a class="btn" href="lab-01a.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01a-first-prompt">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01a-first-prompt/Lab-01a-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab small"><div class="num">1B</div><div class="body">
-  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>A terminal chatbot that remembers</h2><p>A loop around one call: system prompt, history, max output tokens and sampling.</p>
+  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>A terminal chatbot that remembers the conversation</h2><p>A loop around one call: system prompt, history, max output tokens and sampling.</p>
   <p class="go"><a class="btn" href="lab-01b.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01b-terminal-chatbot">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01b-terminal-chatbot/Lab-01b-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab small"><div class="num">1C</div><div class="body">
-  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>One tool: web search with Firecrawl</h2><p>The model asks, your code runs the search, the model answers: one round of tool calling.</p>
+  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>A research chatbot: web search with Firecrawl</h2><p>The model asks, your code runs the search, the model answers: one round of tool calling.</p>
   <p class="go"><a class="btn" href="lab-01c.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01c-firecrawl-search-tool">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01c-firecrawl-search-tool/Lab-01c-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab small"><div class="num">1D</div><div class="body">
-  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>A second tool: Wikipedia</h2><p>Two tools and no if-statement: the model picks from the descriptions you wrote.</p>
+  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>A chatbot with two tools: web search and Wikipedia</h2><p>Two tools and no if-statement: the model picks from the descriptions you wrote.</p>
   <p class="go"><a class="btn" href="lab-01d.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01d-wikipedia-tool">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01d-wikipedia-tool/Lab-01d-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab small"><div class="num">1E</div><div class="body">
-  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>The agentic loop, then Runner.run</h2><p>Keep calling until no tool call comes back, then let the Agents SDK run the same loop.</p>
+  <p class="kick">Topic 1 · LO1 · warm-up · 7 min</p><h2>Build the agentic loop, then use Agent and Runner</h2><p>Keep calling until no tool call comes back, then let the Agents SDK run the same loop.</p>
   <p class="go"><a class="btn" href="lab-01e.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01e-agentic-loop">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01e-agentic-loop/Lab-01e-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab"><div class="num">1F</div><div class="body">
-  <p class="kick">Topic 1 · LO1 · main lab · 45 min</p><h2>Customer resolution agent and shop chatbot</h2><p>Four tools, the agentic loop on the OpenAI Agents SDK, and a CasaLuma Home website whose chatbot runs it.</p>
+  <p class="kick">Topic 1 · LO1 · main lab · 45 min</p><h2>Vibe-code a customer resolution agent and shop chatbot</h2><p>Four tools, the agentic loop on the OpenAI Agents SDK, and a CasaLuma Home website whose chatbot runs it.</p>
   <p class="go"><a class="btn" href="../docs/lab-01.html">Open the prompts</a>
-  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01-customer-resolution-agent-and-chatbot">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01-customer-resolution-agent-and-chatbot/Lab-01-Instructions.pdf">Instructions PDF</a></p></div></article><h2 class="topic">Topic 2 · RAG</h2>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01-customer-resolution-agent-and-chatbot">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01-customer-resolution-agent-and-chatbot/Lab-01-Instructions.pdf">Instructions PDF</a></p></div></article><h2 class="topic">Topic 2 · Ground the agent's responses with RAG</h2>
 <article class="lab small"><div class="num">2A</div><div class="body">
-  <p class="kick">Topic 2 · LO2 · small lab · 10 min</p><h2>A vector store that searches by meaning</h2><p>Load one HR policy into Chroma and search it by meaning. No model, no API call.</p>
+  <p class="kick">Topic 2 · LO2 · small lab · 10 min</p><h2>Upload a policy to a vector store</h2><p>Load one HR policy into Chroma and search it by meaning. No model, no API call.</p>
   <p class="go"><a class="btn" href="lab-02a.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02a-vector-store">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02a-vector-store/Lab-02a-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab small"><div class="num">2B</div><div class="body">
-  <p class="kick">Topic 2 · LO2 · small lab · 10 min</p><h2>Let the model search the policy: RAG as a tool</h2><p>Lab 1E&#x27;s loop with one new tool. The model writes the query and cites the chunks.</p>
+  <p class="kick">Topic 2 · LO2 · small lab · 10 min</p><h2>Build the RAG: search the policy, then answer</h2><p>Lab 1E&#x27;s loop with one new tool. The model writes the query and cites the chunks.</p>
   <p class="go"><a class="btn" href="lab-02b.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02b-rag-as-a-tool">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02b-rag-as-a-tool/Lab-02b-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab small"><div class="num">2C</div><div class="body">
-  <p class="kick">Topic 2 · LO2 · small lab · 10 min</p><h2>Change the chunking and watch retrieval change</h2><p>Cut every 300 characters, then by section. One loses the expiry date; one keeps it.</p>
+  <p class="kick">Topic 2 · LO2 · small lab · 10 min</p><h2>Improve the chunking: cut where the meaning changes</h2><p>Cut every 300 characters, then by section. One loses the expiry date; one keeps it.</p>
   <p class="go"><a class="btn" href="lab-02c.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02c-chunking-strategies">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02c-chunking-strategies/Lab-02c-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab small"><div class="num">2D</div><div class="body">
-  <p class="kick">Topic 2 · LO2 · small lab · 10 min</p><h2>Re-rank: a second, more careful look</h2><p>Fetch five by meaning, let gpt-6-luna reorder them, keep the best.</p>
+  <p class="kick">Topic 2 · LO2 · small lab · 10 min</p><h2>Improve the ranking: re-rank the search results</h2><p>Fetch five by meaning, let gpt-6-luna reorder them, keep the best.</p>
   <p class="go"><a class="btn" href="lab-02d.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02d-re-ranking">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02d-re-ranking/Lab-02d-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab"><div class="num">2E</div><div class="body">
-  <p class="kick">Topic 2 · LO2 · main lab · 60 min</p><h2>RAG chatbot with a Chroma vector database</h2><p>Embed seven company policies into Chroma and let the same chatbot answer policy questions with citations.</p>
+  <p class="kick">Topic 2 · LO2 · main lab · 60 min</p><h2>Vibe-code a RAG chatbot over CasaLuma&#x27;s policies</h2><p>Embed seven company policies into Chroma and let the same chatbot answer policy questions with citations.</p>
   <p class="go"><a class="btn" href="../docs/lab-02.html">Open the prompts</a>
-  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma/Lab-02-Instructions.pdf">Instructions PDF</a></p></div></article><h2 class="topic">Topic 3 · Hooks</h2>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma/Lab-02-Instructions.pdf">Instructions PDF</a></p></div></article><h2 class="topic">Topic 3 · Protect your agentic system with guardrails</h2>
 <article class="lab small"><div class="num">3A</div><div class="body">
-  <p class="kick">Topic 3 · LO3 · small lab · 10 min</p><h2>A pre-hook that stops prompt injection and jailbreaks</h2><p>Check the message before the model sees it. Two attacks blocked, zero tokens spent.</p>
+  <p class="kick">Topic 3 · LO3 · small lab · 15 min</p><h2>Add an input guardrail that blocks prompt injection</h2><p>Lab 1F&#x27;s casaluma-agent gets @input_guardrail: injection, jailbreak and poisoned text stopped before the model runs.</p>
   <p class="go"><a class="btn" href="lab-03a.html">Open the prompts</a>
-  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03a-pre-hook-prompt-injection">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03a-pre-hook-prompt-injection/Lab-03a-Instructions.pdf">Instructions PDF</a></p></div></article>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03a-input-guardrail-prompt-injection">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03a-input-guardrail-prompt-injection/Lab-03a-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab small"><div class="num">3B</div><div class="body">
-  <p class="kick">Topic 3 · LO3 · small lab · 10 min</p><h2>A post-hook that stops a PDPA data leak</h2><p>Strip the NRIC and phone number from a tool result before the model can read them out.</p>
+  <p class="kick">Topic 3 · LO3 · small lab · 15 min</p><h2>Add an output guardrail that stops PII leaks</h2><p>@output_guardrail checks every reply: another customer&#x27;s email, a phone, an NRIC or an outside link never leaves.</p>
   <p class="go"><a class="btn" href="lab-03b.html">Open the prompts</a>
-  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03b-post-hook-data-leak">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03b-post-hook-data-leak/Lab-03b-Instructions.pdf">Instructions PDF</a></p></div></article>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03b-output-guardrail-data-leak">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03b-output-guardrail-data-leak/Lab-03b-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab"><div class="num">3C</div><div class="body">
-  <p class="kick">Topic 3 · LO3 · main lab · 60 min</p><h2>Pre-tool and post-tool hooks</h2><p>Stop refunds above $500 before the tool runs, clean raw order data after it runs, and test the limits.</p>
+  <p class="kick">Topic 3 · LO3 · main lab · 60 min</p><h2>Vibe-code guardrails that stop the $780 refund</h2><p>Stop refunds above $500 before the tool runs, clean raw order data after it runs, and test the limits.</p>
   <p class="go"><a class="btn" href="../docs/lab-03.html">Open the prompts</a>
-  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03-pre-and-post-tool-hooks">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03-pre-and-post-tool-hooks/Lab-03-Instructions.pdf">Instructions PDF</a></p></div></article><h2 class="topic">Topic 4 · MCP</h2>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03-guardrails-refund-and-data">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03-guardrails-refund-and-data/Lab-03-Instructions.pdf">Instructions PDF</a></p></div></article><h2 class="topic">Topic 4 · Reuse tools with MCP</h2>
 <article class="lab small"><div class="num">4A</div><div class="body">
   <p class="kick">Topic 4 · LO4 · small lab · 8 min</p><h2>Plug a third-party MCP server into the model</h2><p>DeepWiki&#x27;s tools, added to the model with one entry in tools=[...]. No tool code of yours.</p>
   <p class="go"><a class="btn" href="lab-04a.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04a-third-party-mcp">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04a-third-party-mcp/Lab-04a-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab small"><div class="num">4B</div><div class="body">
-  <p class="kick">Topic 4 · LO4 · small lab · 10 min</p><h2>Turn your two tools into an MCP server, and talk to it</h2><p>Web search and Wikipedia served over MCP (stdio); a short client lists and calls them.</p>
+  <p class="kick">Topic 4 · LO4 · small lab · 10 min</p><h2>Turn your two tools into an MCP server</h2><p>Web search and Wikipedia served over MCP (stdio); a short client lists and calls them.</p>
   <p class="go"><a class="btn" href="lab-04b.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04b-mcp-server-and-client">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04b-mcp-server-and-client/Lab-04b-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab small"><div class="num">4C</div><div class="body">
@@ -117,9 +117,9 @@ team of agents that researches any topic and writes a Word report.</p></div></he
   <p class="go"><a class="btn" href="lab-04c.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04c-agent-uses-mcp">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04c-agent-uses-mcp/Lab-04c-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab"><div class="num">4D</div><div class="body">
-  <p class="kick">Topic 4 · LO4 · main lab · 60 min</p><h2>MCP server for the four tools</h2><p>Serve the tools over MCP, plug in the agent and a LangChain agent, and close the gap a second client opens.</p>
+  <p class="kick">Topic 4 · LO4 · main lab · 60 min</p><h2>Vibe-code one MCP server for two agent frameworks</h2><p>Serve the tools over MCP, plug in the agent and a LangChain agent, and close the gap a second client opens.</p>
   <p class="go"><a class="btn" href="../docs/lab-04.html">Open the prompts</a>
-  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04-mcp-server-for-the-tools">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04-mcp-server-for-the-tools/Lab-04-Instructions.pdf">Instructions PDF</a></p></div></article><h2 class="topic">Topic 5 · Multi-Agent System</h2>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04-mcp-server-for-the-tools">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-04-mcp-server-for-the-tools/Lab-04-Instructions.pdf">Instructions PDF</a></p></div></article><h2 class="topic">Topic 5 · Build a multi-agent system</h2>
 <article class="lab small"><div class="num">5A</div><div class="body">
   <p class="kick">Topic 5 · LO5 · small lab · 8 min</p><h2>One coordinator, one specialist</h2><p>agent.as_tool(): the coordinator hands the web search to a researcher and answers from its summary.</p>
   <p class="go"><a class="btn" href="lab-05a.html">Open the prompts</a>
@@ -133,7 +133,7 @@ team of agents that researches any topic and writes a Word report.</p></div></he
   <p class="go"><a class="btn" href="lab-05c.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-05c-traceability">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-05c-traceability/Lab-05c-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab"><div class="num">5D</div><div class="body">
-  <p class="kick">Topic 5 · LO5 · main lab · 75 min</p><h2>Multi-agent research team that writes a Word report</h2><p>A coordinator splits any topic, researchers search with Firecrawl, a checker finds gaps, a reporter writes report.docx.</p>
+  <p class="kick">Topic 5 · LO5 · main lab · 75 min</p><h2>Vibe-code a multi-agent team that writes a report</h2><p>A coordinator splits any topic, researchers search with Firecrawl, a checker finds gaps, a reporter writes report.docx.</p>
   <p class="go"><a class="btn" href="../docs/lab-05.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-05-multi-agent-research-team">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-05-multi-agent-research-team/Lab-05-Instructions.pdf">Instructions PDF</a></p></div></article>
 </main>

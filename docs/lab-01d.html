@@ -29,7 +29,7 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
 <main>
 <div class="links"><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01d-wikipedia-tool/Lab-01d-Instructions.pdf">Instructions PDF</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-01d-wikipedia-tool">Lab folder on GitHub</a></div>
 <h1>Lab 1D: A chatbot with two tools: web search and Wikipedia</h1>
-<p class="note">Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Warm-up lab D of 5 before the main Lab 1F · gpt-6-luna · 7 minutes</p>
+<p class="note">Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab D of 5 before the main Lab 1F · gpt-6-luna · 7 minutes</p>
 <p><strong>Lab 1C's research chatbot gets a second tool, Wikipedia. Two tools, no if-statement: the model reads both descriptions and picks the one that fits each question.</strong></p>
 <h2 id="the-idea">The idea</h2>
 <p>This is still Lab 1C's chatbot: the same history list, a system prompt and <code>tool_choice=&quot;auto&quot;</code>, now with <strong>two</strong> tools in <code>tools.py</code>. The system prompt says to check every fact with a tool; the <strong>descriptions</strong> decide <strong>which</strong> one. Ask who the first president of Singapore was and it reads Wikipedia ("background facts about a person"); ask why Jensen Huang resigned from Nvidia in November 2026 and it searches the web ("news and anything recent"). The description is the router: a vague one sends questions to the wrong tool.</p>

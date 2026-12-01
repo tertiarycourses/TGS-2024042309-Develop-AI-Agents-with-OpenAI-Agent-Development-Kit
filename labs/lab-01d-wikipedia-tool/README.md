@@ -1,6 +1,6 @@
 # Lab 1D: A chatbot with two tools: web search and Wikipedia
 
-> Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Warm-up lab D of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab D of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
 
 **Lab 1C's research chatbot gets a second tool, Wikipedia. Two tools, no if-statement: the model reads both descriptions and picks the one that fits each question.**
 

@@ -1,6 +1,6 @@
-# Lab 4B: Turn your two tools into an MCP server, and talk to it
+# Lab 4B: Turn your two tools into an MCP server
 
-> Topic 4 · MCP · LO4 (K4, A5) · Small lab 2 of 3 before the main Lab 4D · gpt-6-luna · 10 minutes
+> Topic 4 · Reuse tools with MCP · LO4 (K4, A5) · Small lab 2 of 3 before the main Lab 4D · gpt-6-luna · 10 minutes
 
 **Topic 1's web search and Wikipedia tools, served over MCP. A ten-line client lists them and calls one, with no model at all.**
 

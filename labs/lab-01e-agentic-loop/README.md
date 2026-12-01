@@ -1,6 +1,6 @@
-# Lab 1E: The agentic loop by hand, then with Agent and Runner
+# Lab 1E: Build the agentic loop, then use Agent and Runner
 
-> Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Warm-up lab E of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab E of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
 
 **Write the agent loop yourself on the plain API, then hand the same job to the Agents SDK. Same tools, same answer: see what the SDK does for you.**
 
@@ -22,7 +22,7 @@ An **agentic loop** repeats Lab 1D's round until the model answers with no tool 
 | a guard for `tool_choice="required"` | Runner resets it to `auto` after a tool call, so the loop can end |
 | logging, to see what happened | tracing: every run appears under **Traces** in the OpenAI dashboard |
 
-And the rest of this course plugs into `Agent`: guardrails and hooks (Topic 3), MCP servers (Topic 4), agents that hand work to other agents (Topic 5). **`loop.py` is how it works; `Agent` is what you build with.**
+And the rest of this course plugs into `Agent`: guardrails (Topic 3), MCP servers (Topic 4), agents that hand work to other agents (Topic 5). **`loop.py` is how it works; `Agent` is what you build with.**
 
 Watch it first: open the [simulation for Lab 1E](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1e) and step through it.
 

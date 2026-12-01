@@ -1,7 +1,7 @@
 // Lab 2D · re-ranking. rerank.py in the browser.
-// Step 1, fast and rough: vector search fetches the 5 nearest sections (all-MiniLM-L6-v2 in your browser).
+// Step 1, fast and rough: vector search fetches the 5 nearest of Lab 2C's semantic chunks (all-MiniLM-L6-v2 in your browser).
 // Step 2, slow and careful: one gpt-6-luna call reads the question with all five and returns their order as a JSON list.
-import { HR_POLICY, sectionChunks, sectionIds } from "./shared/hr_policy.js";
+import { HR_POLICY, semanticChunks, semanticIds } from "./shared/hr_policy.js";
 import { collection } from "./shared/chroma.js";
 
 const INSTRUCTIONS = "Rank the passages by how well they answer the question, best first. Reply with a JSON list of the passage numbers only.";
@@ -11,7 +11,7 @@ export default {
   pipelineTitle: "Wide, then careful: vector search, then a re-ranker",
   pipeline: [
     { id: "start", t: "Your question", s: "sys.argv[1]" },
-    { id: "search", t: "Vector search", s: "5 nearest sections" },
+    { id: "search", t: "Vector search", s: "5 nearest chunks" },
     { id: "call", t: "gpt-6-luna", s: "reads all 5 + question" },
     { id: "stop", t: "Best passage", s: "top of the new order" },
   ],
@@ -36,7 +36,7 @@ export default {
       { key: "late", label: "Working late", value: "Do I get paid for working late?" },
     ],
   },
-  viz: [{ kind: "rank", title: "Five passages, two orders", caption: "Each row is one section of the policy. Watch them move when the re-ranker's order comes back." }],
+  viz: [{ kind: "rank", title: "Five passages, two orders", caption: "Each row is one chunk of the policy. Watch them move when the re-ranker's order comes back." }],
   scene: {
     title: "The passage that sounds right, or the one that answers",
     caption: "Vector search compares meanings made separately; the re-ranker reads question and passage together.",
@@ -54,9 +54,9 @@ export default {
     s.log(`$ uv run rerank.py "${question}"`, "note");
     await s.step("start");
     s.show("q", E.short(question, 40), "done");
-    const sections = sectionChunks(HR_POLICY);
-    const col = collection("hr_sections", s.embed);         // Lab 2C's collection, built here in your browser
-    await col.upsert({ ids: sectionIds(sections), documents: sections });
+    const { chunks } = await semanticChunks(HR_POLICY, s.embed);
+    const col = collection("hr_semantic", s.embed);         // Lab 2C's semantic chunks, built here in your browser
+    await col.upsert({ ids: semanticIds(chunks), documents: chunks });
 
     await s.step("search");
     const results = await col.query({ query_texts: [question], n_results: 5 });
@@ -90,9 +90,9 @@ export default {
         { title: "Step 1 · vector search", short: "Vector search", tone: expect && ids[0] !== expect[1] ? "trap" : "", verdict: `First: **${ids[0]}**` },
         { title: "Step 2 · re-ranked by gpt-6-luna", short: "Re-ranked", tone: expect && reranked[0] === expect[1] ? "fix" : "", verdict: `First: **${reranked[0] || "?"}**` } ],
         rows: ids.map((_, k) => [`#${k + 1}`, ids[k], reranked[k] ? (k === 0 ? { v: reranked[k], tone: "good" } : reranked[k]) : "—"]),
-        note: "The lab's live run of the quit question: vector search resignation, sick-leave, training, probation, expense-claims; re-ranked training, resignation, probation, expense-claims, sick-leave." },
+        note: "Vector search on the semantic chunks (live, 1 Dec 2026): resignation, training, probation, annual-leave, expense-claims. The earlier live re-rank, on section chunks, put training first." },
       checks: [
-        E.check("Vector search fetched 5 sections", ids.length === 5),
+        E.check("Vector search fetched 5 chunks", ids.length === 5),
         E.check("The re-ranker replied with a JSON list of the 5 passage numbers", order.length === 5 && new Set(order).size === 5),
         ...(expect ? [E.check(`Vector search put ${expect[0]} first`, ids[0] === expect[0]), E.check(`The re-ranker moved ${expect[1]} to the top`, reranked[0] === expect[1])] : []),
         E.check("One call to gpt-6-luna, no tools", s.requests.length === 1 && !s.requests[0].tools),

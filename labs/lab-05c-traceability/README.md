@@ -1,6 +1,6 @@
 # Lab 5C: Traceability: see every step the agents and Codex took
 
-> Topic 5 · Multi-Agent System · LO5 (K6, A6) · Small lab 3 of 3 before the main Lab 5D · gpt-6-luna · 10 minutes
+> Topic 5 · Build a multi-agent system · LO5 (K6, A6) · Small lab 3 of 3 before the main Lab 5D · gpt-6-luna · 10 minutes
 
 **Who called what, with which input, and what came back. A trace for the agents, a session record and a change log for Codex.**
 
@@ -65,7 +65,7 @@ ls ~/.codex/sessions/$(date +%Y/%m/%d)/
 
 - Traces answer "what did the agents do?" CHANGELOG.md and git answer "what did Codex change, and why?" The session record answers "what exactly did I ask, and what did Codex run?"
 - Traces are uploaded to your OpenAI account. If a run handles personal data, set the trace to exclude it or switch tracing off for that run.
-- Traceability is one leg of AI governance; the other two in this topic are guardrails (Topic 3's hooks) and human approval for risky actions.
+- Traceability is one leg of AI governance; the other two in this topic are guardrails (Topic 3) and human approval for risky actions.
 
 ## In this folder
 

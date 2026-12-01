@@ -1,6 +1,6 @@
 # Lab 5B: A research team: decompose, delegate, combine
 
-> Topic 5 · Multi-Agent System · LO5 (K6, A6) · Small lab 2 of 3 before the main Lab 5D · gpt-6-luna · 10 minutes
+> Topic 5 · Build a multi-agent system · LO5 (K6, A6) · Small lab 2 of 3 before the main Lab 5D · gpt-6-luna · 10 minutes
 
 **The coordinator splits a topic into three questions, sends each to the researcher, and hands the findings to a writer.**
 

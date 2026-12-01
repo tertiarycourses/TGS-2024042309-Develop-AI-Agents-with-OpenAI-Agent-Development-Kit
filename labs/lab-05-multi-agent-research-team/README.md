@@ -1,6 +1,6 @@
-# Lab 5D: Vibe-code a multi-agent research team that writes a Word report
+# Lab 5D: Vibe-code a multi-agent team that writes a report
 
-> Topic 5 · Multi-Agent System · LO5 (K6, A6) · Main lab of Topic 5, after Labs 5A to 5C · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna · 75 minutes
+> Topic 5 · Build a multi-agent system · LO5 (K6, A6) · Main lab of Topic 5, after Labs 5A to 5C · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna · 75 minutes
 
 **Be the manager of your own AI research department. Give it any topic: "AI agents in Singapore retail banking", "market research on home-bakery businesses", your own business question. A coordinator splits it into sub-questions, a researcher searches the web with Firecrawl for each one, a checker looks for gaps, and a reporter writes a formatted Word document with every source cited. You don't write the code: you write the prompts, read what comes back, and run it.**
 

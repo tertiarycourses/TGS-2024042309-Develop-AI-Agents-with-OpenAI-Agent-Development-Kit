@@ -7,7 +7,7 @@ from openai import OpenAI
 
 load_dotenv()
 client = OpenAI()
-collection = chromadb.PersistentClient(path="chroma_db").get_collection("hr_sections")
+collection = chromadb.PersistentClient(path="chroma_db").get_collection("hr_semantic")
 
 question = sys.argv[1]
 results = collection.query(query_texts=[question], n_results=5)       # step 1: fast and rough

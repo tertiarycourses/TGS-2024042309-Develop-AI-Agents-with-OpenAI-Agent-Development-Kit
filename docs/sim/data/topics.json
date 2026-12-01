@@ -1,7 +1,7 @@
 [
  {
   "n": 1,
-  "name": "OpenAI LLM and Agentic Loop",
+  "name": "Create your first agentic loop with the OpenAI SDK",
   "lede": "From one prompt to an agent that keeps going until the job is done.",
   "sim": {
    "title": "The agentic loop, live",
@@ -43,7 +43,7 @@
    },
    {
     "label": "1E",
-    "title": "The agentic loop by hand, then with Agent and Runner",
+    "title": "Build the agentic loop, then use Agent and Runner",
     "prompts": "../lab-01e.html",
     "sim": "1e",
     "status": "live"
@@ -51,7 +51,7 @@
   ],
   "demo": {
    "label": "1F",
-   "title": "Vibe-code a customer resolution agent and put it on a shop website",
+   "title": "Vibe-code a customer resolution agent and shop chatbot",
    "prompts": "../lab-01.html",
    "sim": "1f",
    "status": "live"
@@ -64,7 +64,7 @@
  },
  {
   "n": 2,
-  "name": "RAG",
+  "name": "Ground the agent's responses with RAG",
   "lede": "Give the model your documents: chunk, embed, search, then answer with a citation.",
   "sim": {
    "title": "A vector store finds text by meaning, live",
@@ -78,28 +78,28 @@
   "small": [
    {
     "label": "2A",
-    "title": "Set up a vector store and search it by meaning",
+    "title": "Upload a policy to a vector store",
     "prompts": "../lab-02a.html",
     "sim": "2a",
     "status": "live"
    },
    {
     "label": "2B",
-    "title": "Let the model search the policy: RAG as a tool",
+    "title": "Build the RAG: search the policy, then answer",
     "prompts": "../lab-02b.html",
     "sim": "2b",
     "status": "live"
    },
    {
     "label": "2C",
-    "title": "Change the chunking and watch retrieval change",
+    "title": "Improve the chunking: cut where the meaning changes",
     "prompts": "../lab-02c.html",
     "sim": "2c",
     "status": "live"
    },
    {
     "label": "2D",
-    "title": "Re-rank: a second, more careful look",
+    "title": "Improve the ranking: re-rank the search results",
     "prompts": "../lab-02d.html",
     "sim": "2d",
     "status": "live"
@@ -107,7 +107,7 @@
   ],
   "demo": {
    "label": "2E",
-   "title": "Vibe-code a RAG chatbot over CasaLuma's policies with Chroma",
+   "title": "Vibe-code a RAG chatbot over CasaLuma's policies",
    "prompts": "../lab-02.html",
    "sim": "2e",
    "status": "live"
@@ -120,25 +120,25 @@
  },
  {
   "n": 3,
-  "name": "Hooks",
+  "name": "Protect your agentic system with guardrails",
   "lede": "Put the rules in code: stop prompt injection before a tool runs and a data leak before a reply goes out.",
   "sim": {
-   "title": "Hooks: the failures and the fix",
-   "pitch": "Prompt injection, a jailbreak and a PDPA data leak, then the pre-hook and post-hook that stop them.",
+   "title": "Guardrails: the failures and the fix",
+   "pitch": "Prompt injection, a jailbreak and a PDPA data leak, then the input and output guardrails that stop them.",
    "sim": null,
    "status": "soon"
   },
   "small": [
    {
     "label": "3A",
-    "title": "A pre-hook against prompt injection and jailbreak",
+    "title": "Add an input guardrail that blocks prompt injection",
     "prompts": "../lab-03a.html",
     "sim": null,
     "status": "soon"
    },
    {
     "label": "3B",
-    "title": "A post-hook against a PDPA data leak",
+    "title": "Add an output guardrail that stops PII leaks",
     "prompts": "../lab-03b.html",
     "sim": null,
     "status": "soon"
@@ -146,20 +146,20 @@
   ],
   "demo": {
    "label": "3C",
-   "title": "Pre-tool and post-tool hooks on the customer resolution agent",
+   "title": "Vibe-code guardrails that stop the $780 refund",
    "prompts": "../lab-03.html",
    "sim": null,
    "status": "soon"
   },
   "pp": {
    "task": "PP Task 3",
-   "text": "Vibe-code your own hooks with Codex and paste a screenshot into the PP."
+   "text": "Vibe-code your own guardrails with Codex and paste a screenshot into the PP."
   },
   "quiz": "5 scenario questions in the LMS after the topic."
  },
  {
   "n": 4,
-  "name": "MCP",
+  "name": "Reuse tools with MCP",
   "lede": "One protocol for tools: plug a server in, or publish your own.",
   "sim": {
    "title": "MCP: host, client and server",
@@ -170,21 +170,21 @@
   "small": [
    {
     "label": "4A",
-    "title": "Add a third-party MCP server (DeepWiki) to the model",
+    "title": "Plug a third-party MCP server into the model",
     "prompts": "../lab-04a.html",
     "sim": null,
     "status": "soon"
    },
    {
     "label": "4B",
-    "title": "Your own MCP server and client from the Firecrawl and Wikipedia tools",
+    "title": "Turn your two tools into an MCP server",
     "prompts": "../lab-04b.html",
     "sim": null,
     "status": "soon"
    },
    {
     "label": "4C",
-    "title": "An agent that uses the MCP server",
+    "title": "Give the MCP server to an agent",
     "prompts": "../lab-04c.html",
     "sim": null,
     "status": "soon"
@@ -192,7 +192,7 @@
   ],
   "demo": {
    "label": "4D",
-   "title": "An MCP server for the four support tools",
+   "title": "Vibe-code one MCP server for two agent frameworks",
    "prompts": "../lab-04.html",
    "sim": null,
    "status": "soon"
@@ -205,7 +205,7 @@
  },
  {
   "n": 5,
-  "name": "Multi-Agent System",
+  "name": "Build a multi-agent system",
   "lede": "Split the work across specialists, and keep a trace of who did what.",
   "sim": {
    "title": "A research team of agents",
@@ -216,21 +216,21 @@
   "small": [
    {
     "label": "5A",
-    "title": "One specialist as a tool (agent.as_tool)",
+    "title": "One coordinator, one specialist",
     "prompts": "../lab-05a.html",
     "sim": null,
     "status": "soon"
    },
    {
     "label": "5B",
-    "title": "A hub-and-spoke research team with task decomposition",
+    "title": "A research team: decompose, delegate, combine",
     "prompts": "../lab-05b.html",
     "sim": null,
     "status": "soon"
    },
    {
     "label": "5C",
-    "title": "Traceability: Agents SDK traces and the Codex session record",
+    "title": "Traceability: see every step the agents and Codex took",
     "prompts": "../lab-05c.html",
     "sim": null,
     "status": "soon"
@@ -238,7 +238,7 @@
   ],
   "demo": {
    "label": "5D",
-   "title": "A multi-agent research team that writes a Word report",
+   "title": "Vibe-code a multi-agent team that writes a report",
    "prompts": "../lab-05.html",
    "sim": null,
    "status": "soon"

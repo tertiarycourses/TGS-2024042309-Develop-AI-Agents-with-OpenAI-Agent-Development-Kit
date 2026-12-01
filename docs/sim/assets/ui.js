@@ -55,11 +55,14 @@ function keyBox(id, label, ph, note, opt) {
 }
 
 // One row of the hub: a link to the simulator if there is one, else to the prompt page, else "coming soon".
+let PAGES = {};   // label -> id of every lab that has a page on this site (with or without a simulator)
 const rowLink = (r, here) => r.sim ? `<a class="task ${here === r.sim ? "on" : ""}" href="lab.html?lab=${r.sim}"><b>${r.label}</b> · ${esc(r.title)}</a>`
+  : PAGES[r.label] ? `<a class="task ${here === PAGES[r.label] ? "on" : ""}" href="lab.html?lab=${PAGES[r.label]}"><b>${r.label}</b> · ${esc(r.title)}</a>`
   : r.prompts ? `<a class="task" href="${r.prompts}"><b>${r.label}</b> · ${esc(r.title)} ↗</a>`
   : `<span class="task" style="display:block;padding:3px 8px 3px 18px;opacity:.55"><b>${r.label}</b> · ${esc(r.title)} · soon</span>`;
 
 function sidebar(D, here) {
+  PAGES = Object.fromEntries(D.labs.map((x) => [x.label, x.id]));
   const nav = D.topics.map((t) => `<div class="topic" style="--c:${COL[t.n]}">Topic ${t.n}: ${esc(t.name)}</div>` +
     (t.sim?.sim ? `<a class="task ${here === t.sim.sim && false ? "on" : ""}" href="lab.html?lab=${t.sim.sim}"><b>▶</b> Simulation, no code</a>` : `<span class="task" style="display:block;padding:3px 8px 3px 18px;opacity:.55"><b>▶</b> Simulation · soon</span>`) +
     t.small.map((r) => rowLink(r, here)).join("") + rowLink({ ...t.demo, title: "Demo: " + t.demo.title }, here)).join("");
@@ -113,7 +116,7 @@ export async function home() {
     return [pr, sim];
   };
   const row = (part, label, title, pitch, r) => { const [pr, sim] = r ? cell(r) : ["", ""];
-    return `<tr><td class="n">${label}</td><td><span class="caption">${part}</span><br><b>${r?.sim ? `<a href="lab.html?lab=${r.sim}">${esc(title)}</a>` : r?.prompts ? `<a href="${r.prompts}">${esc(title)}</a>` : esc(title)}</b>${pitch ? `<br><span class="caption">${esc(pitch)}</span>` : ""}</td><td>${pr}</td><td>${sim}</td></tr>`; };
+    return `<tr><td class="n">${label}</td><td><span class="caption">${part}</span><br><b>${r?.sim ? `<a href="lab.html?lab=${r.sim}">${esc(title)}</a>` : r?.label && PAGES[r.label] ? `<a href="lab.html?lab=${PAGES[r.label]}">${esc(title)}</a>` : r?.prompts ? `<a href="${r.prompts}">${esc(title)}</a>` : esc(title)}</b>${pitch ? `<br><span class="caption">${esc(pitch)}</span>` : ""}</td><td>${pr}</td><td>${sim}</td></tr>`; };
   $("main").innerHTML = `
     <div class="kicker">TGS-2024042309 · Develop AI Agents with OpenAI Agent Development Kit</div>
     <h1>Five topics, one rhythm: watch it, build it small, build it real</h1>
@@ -130,8 +133,8 @@ export async function home() {
       <table><tr><th>Part</th><th>What it shows</th><th>Lab page</th><th>Simulator</th></tr>
         ${row("1 · Simulation, no code", "▶", t.sim.title, t.sim.pitch + (t.sim.alt ? "" : ""), { sim: t.sim.sim, status: t.sim.status || "live", prompts: null })
           .replace("<td><span class=\"caption\">—</span></td>", t.sim.alt ? `<td><a href="${t.sim.alt.href}">${esc(t.sim.alt.title)} ↗</a></td>` : `<td><span class="caption">${t.sim.status === "soon" ? "coming soon" : ""}</span></td>`)}
-        ${t.small.map((r) => row("2 · Small lab, plain code", r.label, r.title, r.sim ? lab(r.sim)?.pitch : "", r)).join("")}
-        ${row("3 · Demo of the PP task: the main lab, vibe-coded", t.demo.label, t.demo.title, t.demo.sim ? lab(t.demo.sim)?.pitch : "", t.demo)}
+        ${t.small.map((r) => row("2 · Small lab, plain code", r.label, r.title, D.labs.find((x) => x.label === r.label)?.pitch || "", r)).join("")}
+        ${row("3 · Demo of the PP task: the main lab, vibe-coded", t.demo.label, t.demo.title, D.labs.find((x) => x.label === t.demo.label)?.pitch || "", t.demo)}
         <tr><td class="n">✎</td><td><span class="caption">4 · Your turn · <b>${esc(t.pp.task)}</b></span><br><b>${esc(t.pp.text)}</b></td><td></td><td></td></tr>
         <tr><td class="n">?</td><td><span class="caption">5 · Quiz</span><br>${esc(t.quiz)}</td><td></td><td></td></tr>
       </table>`).join("")}
@@ -167,6 +170,35 @@ export async function lab() {
   const l = D.labs.find((x) => x.id === id); sidebar(D, id);
   if (!l) { $("main").innerHTML = `<h1>Lab not found</h1><p><a href="index.html">All simulators</a></p>`; return; }
   const topic = D.topics.find((t) => t.n === l.topic);
+  // Previous/next follow the course order in topics.json (every topic's small labs, then its demo), across
+  // labs with and without a simulator: every lab has a page here, so 2E's "Next lab" opens Lab 3A.
+  const seq = D.topics.flatMap((t) => [...t.small, t.demo]);
+  const at = seq.findIndex((e) => e.label === l.label);
+  const nav = (e) => {
+    if (!e) return null;
+    const p = D.labs.find((x) => x.label === e.label);
+    return p ? { href: `lab.html?lab=${p.id}`, label: p.label, short: p.short, tip: "" }
+             : { href: e.prompts, label: e.label, short: e.title, tip: "" };
+  };
+  const prev = nav(seq[at - 1]), next = nav(seq[at + 1]);
+  const header = `
+    <div class="toprow"><a class="crumb" href="index.html">◀ All simulators</a><span class="labnav">${prev ? `<a class="crumb" href="${prev.href}"${prev.tip}>◀ Previous lab: Lab ${prev.label}</a>` : ""}${next ? `<a class="crumb" href="${next.href}"${next.tip}>Next lab: Lab ${next.label} ▶</a>` : ""}</span></div>
+    <div class="kicker" style="color:${COL[l.topic]}">Topic ${l.topic} · ${esc(topic?.name)} · Lab ${l.label}${l.main ? " · the main lab" : ""}</div>
+    <h1>Lab ${l.label}: ${esc(l.title)}</h1>
+    <div class="labhead"><a class="btn" href="${l.prompts}">Open the prompts for this lab ↗</a>${prev ? `<a class="btn" href="${prev.href}"${prev.tip}>◀ Previous lab</a>` : ""}${next ? `<a class="btn" href="${next.href}"${next.tip}>Next lab ▶</a>` : ""}<span class="caption">${esc(l.runs)}</span></div>
+    <div class="task-card" style="--c:${COL[l.topic]}"><div class="lbl">The idea</div><div><b>${md(l.idea)}</b></div></div>`;
+  const footer = `
+    <div class="navrow">${prev ? `<a href="${prev.href}"${prev.tip}>◀ Lab ${prev.label}: ${esc(prev.short)}</a>` : "<span></span>"}${next ? `<a href="${next.href}"${next.tip}>Lab ${next.label}: ${esc(next.short)} ▶</a>` : "<span></span>"}</div>
+    <footer>Built from <code>labs/${esc(l.folder)}</code>. © Tertiary Infotech Academy Pte Ltd · UEN 201200696W · CasaLuma Home and its customers are fictional.</footer>`;
+  if (l.nosim) {   // Topics 3 to 5: the same page, the simulator to come; build it from the step-by-step instructions
+    document.title = `Lab ${l.label}: ${l.title} · Labs`;
+    $("main").innerHTML = header + `
+    ${l.scenario ? `<h2>1 · The scenario</h2><div class="task-card scenario" style="--c:${COL[l.topic]}"><div class="lbl">The scenario</div><div>${md(l.scenario)}</div></div>` : ""}
+    <div class="box"><h4>Simulator coming soon</h4><p>This lab's live simulator is on its way. Build it now: open <b>Step-by-step lab instructions</b> below and follow it in VS Code or the Codex app, or open <a href="${l.prompts}">the prompt page</a>.</p></div>
+    <div id="handson"></div>` + footer;
+    mountHandsOn($("#handson"), l.id);
+    return;
+  }
   const spec = (await import(`../sims/${file(id)}.js`)).default;
   const src = await fetch(`sims/${file(id)}.js`).then((r) => r.text());
   const shared = [...new Set([...src.matchAll(/from "\.\/shared\/([\w-]+\.js)"/g)].map((m) => m[1]))];
@@ -175,17 +207,6 @@ export async function lab() {
   const loopSrc = engineSrc.slice(engineSrc.indexOf("export async function runAgent"), engineSrc.indexOf("// ---- The two real tools"));
   const callSrc = engineSrc.slice(engineSrc.indexOf("export const MODEL"), engineSrc.indexOf("export function makeSession")) + "...\n\n" +
     engineSrc.slice(engineSrc.indexOf("// One Responses API call."), engineSrc.indexOf("export const short"));
-  // Previous/next follow the course order in topics.json, not just the labs that have a simulator:
-  // after the last simulator (2E) "Next lab" goes on to Lab 3A's prompt page.
-  const seq = D.topics.flatMap((t) => [...t.small, t.demo]);
-  const at = seq.findIndex((e) => e.label === l.label);
-  const nav = (e) => {
-    if (!e) return null;
-    const s = e.sim && D.labs.find((x) => x.id === e.sim);
-    return s ? { href: `lab.html?lab=${s.id}`, label: s.label, short: s.short, tip: "" }
-             : { href: e.prompts, label: e.label, short: e.title, tip: ' title="Simulator coming soon: opens this lab\'s prompt page"' };
-  };
-  const prev = nav(seq[at - 1]), next = nav(seq[at + 1]);
   const mode = spec.loop || "full";
   const usesModel = spec.model !== false;
   const code = spec.code || LOOP;
@@ -193,12 +214,7 @@ export async function lab() {
   const diagram = mode === "pipeline" ? pipelineSvg(spec.pipeline, spec.pipelineAria) : loopSvg(mode, spec.labels);
   const diagramTitle = { full: "The agentic loop: watch it go round", round: "One round of the loop, and no more", single: "One request, one answer: no tools, no loop", chat: "A chatbot: one call per message, the whole list every time", pipeline: spec.pipelineTitle || "The pipeline" }[mode];
   document.title = `Lab ${l.label}: ${l.title} · Simulator`;
-  $("main").innerHTML = `
-    <div class="toprow"><a class="crumb" href="index.html">◀ All simulators</a><span class="labnav">${prev ? `<a class="crumb" href="${prev.href}"${prev.tip}>◀ Previous lab: Lab ${prev.label}</a>` : ""}${next ? `<a class="crumb" href="${next.href}"${next.tip}>Next lab: Lab ${next.label} ▶</a>` : ""}</span></div>
-    <div class="kicker" style="color:${COL[l.topic]}">Topic ${l.topic} · ${esc(topic?.name)} · Lab ${l.label}${l.main ? " · the main lab" : ""}</div>
-    <h1>Lab ${l.label}: ${esc(l.title)}</h1>
-    <div class="labhead"><a class="btn" href="${l.prompts}">Open the prompts for this lab ↗</a>${prev ? `<a class="btn" href="${prev.href}"${prev.tip}>◀ Previous lab</a>` : ""}${next ? `<a class="btn" href="${next.href}"${next.tip}>Next lab ▶</a>` : ""}<span class="caption">${esc(l.runs)}</span></div>
-    <div class="task-card" style="--c:${COL[l.topic]}"><div class="lbl">The idea</div><div><b>${md(l.idea)}</b></div></div>
+  $("main").innerHTML = header + `
     <details><summary>Lab Instructions</summary><ol>
       <li>Read the scenario: who is asking, and what the code has to do.</li>
       <li>${usesModel ? "Press <b>Simulate it live</b>. Your browser calls <b>gpt-6-luna</b> with your API key, exactly as the lab's Python code does." : "Press <b>Simulate it live</b>. This lab needs no API key: the embedding model runs in your browser."} The scenario board tells the story, the diagram and the code light the step that is running, and the live output prints every line.</li>
@@ -244,9 +260,7 @@ Content-Type: application/json
       <details><summary><b>3. The agentic loop</b>: runAgent() in assets/engine.js</summary><pre class="code wrap">${esc(loopSrc)}</pre></details>
     </details>`}
     <div id="result"></div>
-    <div id="handson"></div>
-    <div class="navrow">${prev ? `<a href="${prev.href}"${prev.tip}>◀ Lab ${prev.label}: ${esc(prev.short)}</a>` : "<span></span>"}${next ? `<a href="${next.href}"${next.tip}>Lab ${next.label}: ${esc(next.short)} ▶</a>` : "<span></span>"}</div>
-    <footer>Built from <code>labs/${esc(l.folder)}</code>. © Tertiary Infotech Academy Pte Ltd · UEN 201200696W · CasaLuma Home and its customers are fictional.</footer>`;
+    <div id="handson"></div>` + footer;
 
   mountHandsOn($("#handson"), l.id);
   // The question box: a chip fills in a preset case.

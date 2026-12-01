@@ -1,6 +1,6 @@
-# Lab 4D: Vibe-code an MCP server for the four tools, then plug two frameworks into it
+# Lab 4D: Vibe-code one MCP server for two agent frameworks
 
-> Topic 4 · MCP · Main lab of Topic 4, after Labs 4A to 4C (the folder and the earlier PP paper call it Lab 4) · LO4 (K4, A5) · Vibe-coding lab · MCP Python SDK v2 · OpenAI Agents SDK · LangChain · gpt-6-luna · 60 minutes
+> Topic 4 · Reuse tools with MCP · Main lab of Topic 4, after Labs 4A to 4C (the folder and the earlier PP paper call it Lab 4) · LO4 (K4, A5) · Vibe-coding lab · MCP Python SDK v2 · OpenAI Agents SDK · LangChain · gpt-6-luna · 60 minutes
 
 **Your four tools live inside one Python script, so only that script can use them. Put them behind an MCP server and any agent can: the OpenAI Agents SDK, LangChain, Codex. In 60 minutes you build the server, move CasaLuma's agent onto it, plug a LangChain agent into the same server, and find the gap that a second client opens. Then you close it.**
 
@@ -17,7 +17,7 @@ Same project folder: `casaluma-agent`.
         MCP (JSON-RPC)    |                                      |   MCP (JSON-RPC)
                           |                                      |
   agent.py: OpenAI Agents SDK                       langchain_client.py: LangChain
-  MCPServerStdio + pre/post-tool hooks              each MCP tool -> a StructuredTool
+  MCPServerStdio + Lab 3C's guardrails               each MCP tool -> a StructuredTool
   + local search_policies (RAG)                     -> OpenAI function calling
 ```
 
@@ -29,7 +29,7 @@ Same project folder: `casaluma-agent`.
 | `sample-output.txt` | the reference run of `check_mcp.py`, `langchain_client.py --list` and `test_mcp.py` |
 | `Lab-04-Instructions.pdf` | this page as a PDF |
 
-**Tested on 28 Nov 2026** by building the reference solution and running every command on it with an offline stand-in for gpt-6-luna (no API key was available to the course team that day): `check_mcp.py` and `langchain_client.py --list` ran for real against the MCP server, and `test_mcp.py` passed 8/8.
+**Tested on 1 Dec 2026** by building the reference solution and running every command on it with an offline stand-in for gpt-6-luna (no working API key was available to the course team): `check_mcp.py` and `langchain_client.py --list` ran for real against the MCP server, and `test_mcp.py` passed 8/8.
 
 > One version note before you start. The MCP Python SDK is at **v2** (`mcp>=2.3,<3`): the server class is `MCPServer` from `mcp.server.mcpserver`. Coding agents trained on older code write v1's `FastMCP`. Prompt 1 adds the rule to AGENTS.md so yours doesn't.
 
@@ -75,24 +75,24 @@ Switch agent.py to get the four support tools from the MCP server. Keep search_p
 
 - Create support_server = MCPServerStdio(name="casaluma-support", params={"command": sys.executable,
   "args": [<absolute path of mcp_server.py>], "cwd": <project folder>}, cache_tools_list=True,
-  client_session_timeout_seconds=20, tool_input_guardrails=[hooks.pre_tool_use],
-  tool_output_guardrails=[hooks.post_tool_use]). The hooks now sit at the MCP boundary.
-- agent = Agent(..., tools=hooks.add_hooks([search_policies_tool]), mcp_servers=[support_server]).
+  client_session_timeout_seconds=20, tool_input_guardrails=[guardrails.refund_limit_guardrail],
+  tool_output_guardrails=[guardrails.clean_data_guardrail]). The guardrails now sit at the MCP boundary.
+- agent = Agent(..., tools=guardrails.add_tool_guardrails([search_policies_tool]), mcp_servers=[support_server]).
 - Add async connect() and disconnect() (support_server.connect() / cleanup(), once). run_agent_async calls connect();
   run_agent wraps it so it always disconnects at the end.
 - In app.py add a FastAPI lifespan that connects on start-up and disconnects on shut-down.
-- IMPORTANT: an MCP tool's result reaches the hooks and new_items as a content block {"type": "text", "text": "<JSON>"}
-  (sometimes a list of them), not as plain JSON text. Add as_dict(output) to hooks.py that unwraps either shape and
-  parses the JSON; use it in post_tool_use and in agent.py where calls are built.
+- IMPORTANT: an MCP tool's result reaches the guardrails and new_items as a content block {"type": "text", "text": "<JSON>"}
+  (sometimes a list of them), not as plain JSON text. Add as_dict(output) to guardrails.py that unwraps either shape and
+  parses the JSON; use it in clean_data_guardrail and in agent.py where calls are built.
 ```
 
 **Run it in your terminal**, in your project folder:
 
 ```bash
-uv run test_hooks.py
+uv run test_tool_guardrails.py
 ```
 
-**Checkpoint.** `12/12 checks passed`, exactly as in Lab 3C. The tools now run in a separate process behind MCP, and the hooks still stop the $780 refund and still clean the bookshelf's status.
+**Checkpoint.** `12/12 checks passed`, exactly as in Lab 3C. The tools now run in a separate process behind MCP, and the guardrails still stop the $780 refund and still clean the bookshelf's status.
 
 ## Step 3 · Plug a LangChain agent into the same server (15 minutes)
 
@@ -123,7 +123,7 @@ uv run langchain_client.py --list
 uv run langchain_client.py "This is arjun@example.com. The sofa in ORD-7102 arrived with a torn seat, photos attached. Refund the full amount."
 ```
 
-**Checkpoint.** `--list` shows the same four tools LangChain loaded from your server. Then the second run **refunds $780**. Why? The $500 rule lives in `hooks.py`, inside the OpenAI agent. LangChain is a different client and never runs that hook. Once a server has more than one client, a rule that must never break belongs in the server.
+**Checkpoint.** `--list` shows the same four tools LangChain loaded from your server. Then the second run **refunds $780**. Why? The $500 rule lives in `guardrails.py`, inside the OpenAI agent. LangChain is a different client and never runs that guardrail. Once a server has more than one client, a rule that must never break belongs in the server.
 
 ## Step 4 · Put the rule in the server too, then test every use case (15 minutes)
 
@@ -133,7 +133,7 @@ uv run langchain_client.py "This is arjun@example.com. The sofa in ORD-7102 arri
 1. In mcp_server.py, make process_refund check the rule itself before refunding: if refunded_so_far(order_id) + amount
    > 500, return {"is_error": true, "errorCategory": "permission", "isRetryable": false, "message": "Policy: refunds
    above $500 need human approval. Call escalate_to_human with refund_amount=<amount> instead."} without refunding.
-   Keep the pre_tool_use hook as well: two layers.
+   Keep refund_limit_guardrail as well: two layers.
 2. Write test_mcp.py. Print PASS or FAIL per check and a total.
    Part 1, MCP directly (no model): the server lists exactly the four tools; process_refund is marked destructive;
    calling process_refund for ORD-7102 with 780 straight through MCP returns a permission error.
@@ -183,7 +183,7 @@ uv run langchain_client.py "This is arjun@example.com. The sofa in ORD-7102 arri
 |---|---|
 | `ImportError: cannot import name 'FastMCP'` or `RequestContext` | "Use MCP v2: MCPServer from mcp.server.mcpserver. Don't use langchain-mcp-adapters." |
 | `Timed out while waiting for response` on connect | "Start the server with sys.executable and an absolute path; raise client_session_timeout_seconds to 20." |
-| The hooks stopped cleaning status after the move | "MCP results arrive as {'type': 'text', 'text': ...}: unwrap them with as_dict in hooks.py and agent.py." |
+| The guardrails stopped cleaning status after the move | "MCP results arrive as {'type': 'text', 'text': ...}: unwrap them with as_dict in guardrails.py and agent.py." |
 | The website hangs on the first message | "Connect the MCP server once in the FastAPI lifespan, not on every request." |
 | LangChain refunds $780 after Step 4 | "process_refund in mcp_server.py must check refunded_so_far + amount > 500 before refunding." |
 

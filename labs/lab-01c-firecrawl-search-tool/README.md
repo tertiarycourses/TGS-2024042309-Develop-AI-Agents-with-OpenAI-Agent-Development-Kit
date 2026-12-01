@@ -1,6 +1,6 @@
 # Lab 1C: A research chatbot: web search with Firecrawl
 
-> Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Warm-up lab C of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab C of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
 
 **Lab 1B's chatbot gets its first tool. The system prompt says when to search (news and anything recent); tool_choice="auto" lets the model decide each time.**
 

@@ -1,4 +1,4 @@
-Live run of the reference solution on 1 Dec 2026 (Chroma built-in embeddings; gpt-6-luna). Replies are worded differently on every run; the retrieved chunks should match.
+Live run of the reference solution on 1 Dec 2026 (Chroma's built-in embedding model on the laptop). This lab makes no call to gpt-6-luna, so the output is the same on every run.
 ----------------------------------------------------------------------------------------------------
 
 $ uv run store.py "How many days can I work from home?"

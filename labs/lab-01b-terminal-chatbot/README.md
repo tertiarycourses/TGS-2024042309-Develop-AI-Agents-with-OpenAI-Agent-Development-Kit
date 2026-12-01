@@ -1,6 +1,6 @@
 # Lab 1B: A terminal chatbot that remembers the conversation
 
-> Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Warm-up lab B of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab B of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
 
 **Keep typing, keep getting answers. You find out that the model forgets everything unless you send it again.**
 

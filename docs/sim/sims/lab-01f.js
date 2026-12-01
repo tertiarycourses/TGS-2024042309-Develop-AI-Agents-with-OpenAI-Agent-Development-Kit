@@ -20,7 +20,7 @@ export default {
     ],
   },
   after: `<h4>The same agent on the OpenAI Agents SDK (agent.py)</h4>
-    <p>In the lab, Codex writes it from your prompts. <code>Runner.run</code> is the loop you just watched; a hooks class prints one line per turn and per tool.</p>
+    <p>In the lab, Codex writes it from your prompts. <code>Runner.run</code> is the loop you just watched; a RunHooks subclass prints one line per turn and per tool.</p>
     <p>One Agent holds the rules, gpt-6-luna and the four tools; one call to <code>Runner.run</code> runs the whole loop for each customer message. You write it yourself from the prompts in the step-by-step instructions below.</p>
     <p class="caption">The shop website (app.py + static/) sends each chat message to the same function, and draws one chip per tool call: ✓ get_customer ✓ lookup_order ✓ process_refund.</p>`,
 
@@ -52,8 +52,8 @@ export default {
     if (key === "B") checks.push(E.check("lookup_order returned a permission error", res.calls.some((c) => c.name === "lookup_order" && c.result?.errorCategory === "permission")), E.check("No refund was issued", !state.refunds.length));
     if (key === "C") checks.push(E.check("No order tool ran for an unverified customer", at("lookup_order") === -1 && at("process_refund") === -1));
     if (key === "D") checks.push(E.check("escalate_to_human was called", at("escalate_to_human") > -1), E.check("No refund was issued", !state.refunds.length));
-    if (key === "G1") checks.push(E.check("Gap reproduced: $780 refunded with no person approving it (Lab 3C's pre-tool hook stops this)", refunds.includes(780)));
-    if (key === "G2") checks.push(E.check("Gap reproduced: the model was handed status 2 and placed_at 1793318400 raw (Lab 3C's post-tool hook cleans them)", order && order.status === 2 && order.placed_at === 1793318400));
+    if (key === "G1") checks.push(E.check("Gap reproduced: $780 refunded with no person approving it (Lab 3C's tool input guardrail stops this)", refunds.includes(780)));
+    if (key === "G2") checks.push(E.check("Gap reproduced: the model was handed status 2 and placed_at 1793318400 raw (Lab 3C's tool output guardrail cleans them)", order && order.status === 2 && order.placed_at === 1793318400));
     return {
       final: res.text,
       finalTitle: "Luma's reply to the customer",

@@ -1,4 +1,4 @@
-Live run of the reference solution on 1 Dec 2026 (Chroma built-in embeddings; gpt-6-luna). Replies are worded differently on every run; the retrieved chunks should match.
+Earlier live run (1 Dec 2026) on Lab 2C's previous one-chunk-per-section store (Chroma built-in embeddings; gpt-6-luna). Live run on the semantic chunks pending: their ids are the same, except that sick-leave is folded into annual-leave.
 ----------------------------------------------------------------------------------------------------
 
 $ uv run rerank.py "If I quit, do I have to pay anything back?"

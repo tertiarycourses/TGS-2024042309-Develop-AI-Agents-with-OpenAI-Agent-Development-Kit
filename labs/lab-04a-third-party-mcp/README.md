@@ -1,6 +1,6 @@
 # Lab 4A: Plug a third-party MCP server into the model
 
-> Topic 4 · MCP · LO4 (K4, A5) · Small lab 1 of 3 before the main Lab 4D · gpt-6-luna · 8 minutes
+> Topic 4 · Reuse tools with MCP · LO4 (K4, A5) · Small lab 1 of 3 before the main Lab 4D · gpt-6-luna · 8 minutes
 
 **Someone else wrote the tools. You add one entry to tools=[...] and the model can use them.**
 

@@ -8,3 +8,19 @@ export const fixedIds = (chunks) => chunks.map((_, number) => `chunk-${number}`)
 // chunking.py (Lab 2C): one chunk per section, cut on the blank lines; the id is the heading in lower case.
 export const sectionChunks = (text) => text.trim().split("\n\n");
 export const sectionIds = (sections) => sections.map((s) => s.split("\n")[0].toLowerCase().replace(/ /g, "-"));
+
+// Lab 2C: semantic chunking, as chunking.py does it. Split into sentences (each heading is one), then add each
+// sentence to the chunk so far while their meanings stay close; when the cosine similarity drops below the
+// threshold, start a new chunk. embed() is the same all-MiniLM-L6-v2 model Chroma uses.
+export const sentences = (text) => text.split("\n").filter((line) => line.trim()).flatMap((line) => line.trim().split(/(?<=\.) /));
+export async function semanticChunks(text, embed, threshold = 0.12) {
+  const all = sentences(text), chunks = [all[0]], cuts = [];
+  for (const sentence of all.slice(1)) {
+    const [a, b] = await embed([chunks.at(-1), sentence]);              // the chunk so far, and the next sentence
+    const similarity = a.reduce((sum, x, i) => sum + x * b[i], 0) / (Math.hypot(...a) * Math.hypot(...b));
+    if (similarity < threshold) { cuts.push({ before: sentence, similarity }); chunks.push(sentence); }
+    else chunks[chunks.length - 1] += "\n" + sentence;
+  }
+  return { chunks, cuts };
+}
+export const semanticIds = (chunks) => chunks.map((c) => c.split("\n")[0].toLowerCase().replace(/ /g, "-"));

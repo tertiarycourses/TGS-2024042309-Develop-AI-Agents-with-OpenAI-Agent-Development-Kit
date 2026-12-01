@@ -1,6 +1,6 @@
 # Lab 1A: Send your first prompt to gpt-6-luna
 
-> Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Warm-up lab A of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab A of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
 
 **Type a prompt, get an answer back. The smallest program that talks to a large language model.**
 

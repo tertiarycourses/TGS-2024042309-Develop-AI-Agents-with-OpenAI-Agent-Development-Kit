@@ -1,5 +1,5 @@
 {
-  "_note": "CasaLuma Home's simulated backend. Fictional shop, fictional customers. Some order dates are Unix timestamps and some statuses are numeric codes on purpose: the post-tool hook in Lab 3 cleans them before the model reads them.",
+  "_note": "CasaLuma Home's simulated backend. Fictional shop, fictional customers. Some order dates are Unix timestamps and some statuses are numeric codes on purpose: the tool output guardrail in Lab 3 cleans them before the model reads them.",
   "shop": {"name": "CasaLuma Home", "tagline": "Home and living, delivered across Singapore", "currency": "SGD"},
   "customers": {
     "C-2001": {"customer_id": "C-2001", "name": "Mei Lin Tan", "email": "meilin@example.com", "tier": "standard"},

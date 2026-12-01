@@ -68,7 +68,7 @@ li.user{border-left-color:#8A867D} li.call{border-left-color:var(--orange)} li.o
 <p class="lede" id="lede"></p>
 <div class="card" style="border-left:6px solid #D97757"><p style="font:700 12px system-ui;letter-spacing:.06em;text-transform:uppercase;color:#C9603A;margin:0 0 4px">The scenario</p><p id="scenario" style="margin:0"></p></div>
 <div class="scen" role="group" aria-label="Choose a lab">
-<button data-lab="2a">2A · Vector store</button><button data-lab="2b">2B · RAG as a tool</button><button data-lab="2c">2C · Chunking</button><button data-lab="2d">2D · Re-ranking</button></div>
+<button data-lab="2a">2A · Upload to a vector store</button><button data-lab="2b">2B · Build the RAG</button><button data-lab="2c">2C · Semantic chunking</button><button data-lab="2d">2D · Re-ranking</button></div>
 
 <div class="card">
 <div class="ctl"><button class="primary" id="step">Step ▶</button><button id="play">Play</button><button id="reset">Reset</button><span class="dots" id="dots" aria-hidden="true"></span></div>
@@ -159,11 +159,12 @@ Staff get 14 days of paid outpatient sick leave …</span></div>
   <p class="off" data-s="4" style="margin:8px 0 0"><b>Returned: chunk-0 · distance 0.88.</b> It stops at "next cal". The expiry date is in chunk-1, which was not returned.</p>
  </div>
  <div class="off" data-s="2">
-  <p class="lab">By structure: one chunk per section</p>
+  <p class="lab">Semantic: cut where the meaning changes</p>
   <div class="doc" data-s="2" data-hot="4">ANNUAL LEAVE
-Full-time staff earn 14 days of annual leave in their first year. … Up to 5 unused days carry over to the next calendar year and <span class="ok">expire on 31 March.</span><span class="cut good">✂ cut where the section ends</span>SICK LEAVE
-Staff get 14 days of paid outpatient sick leave …</div>
-  <p class="off" data-s="4" style="margin:8px 0 0"><b>Returned: annual-leave · distance 0.79.</b> The whole rule, and an id a person can read.</p>
+Full-time staff earn 14 days of annual leave in their first year. … Up to 5 unused days carry over to the next calendar year and <span class="ok">expire on 31 March.</span>
+SICK LEAVE <span class="cut">no cut here: similarity stays above 0.12, both are about leave</span>
+Staff get 14 days of paid outpatient sick leave …<span class="cut good">✂ cut before REMOTE WORK · similarity 0.09</span>REMOTE WORK …</div>
+  <p class="off" data-s="4" style="margin:8px 0 0"><b>Returned: annual-leave · distance 0.94.</b> The whole rule, and an id a person can read. A little further away than chunk-0, because it also holds SICK LEAVE.</p>
  </div>
 </div>
 <p class="note">Both results and distances are from a live run of Lab 2C on 1 Dec 2026: the same policy, the same question, the same embedding model. Only the cutting changed.</p>
@@ -179,13 +180,13 @@ Staff get 14 days of paid outpatient sick leave …</div>
  <div class="row off" data-s="1" data-k="probation"><span class="n"></span><b>probation</b>New staff serve a probation period of 3 months. During probation either side may end the contract…</div>
  <div class="row off" data-s="1" data-k="expense-claims"><span class="n"></span><b>expense-claims</b>Submit expense claims in the finance portal within 30 days of the purchase…</div>
 </div>
-<p class="note">Both orders are from a live run of Lab 2D on 1 Dec 2026: vector search by Chroma's built-in embedding model, re-ranking by gpt-6-luna.</p>
+<p class="note">Both orders are from an earlier live run of Lab 2D on 1 Dec 2026, on Lab 2C's previous one-chunk-per-section store (hence sick-leave): vector search by Chroma's built-in embedding model, re-ranking by gpt-6-luna. On today's semantic chunks vector search returns resignation, training, probation, annual-leave, expense-claims (live, 1 Dec 2026); the re-rank run is pending.</p>
 </section>
 
 </main>
 <script>
 const LABS = {
- "2a": {title: "Lab 2A · A vector store finds text by meaning",
+ "2a": {title: "Lab 2A · Upload a policy to a vector store",
   lede: "No large language model in this one. A document is cut into chunks, each chunk becomes a list of numbers, and a question finds the chunks whose numbers sit closest.",
   steps: [["Start with one document", "hr_policy.txt: eight short sections of a company HR policy. A model has never seen it."],
           ["Chunk: cut it into pieces", "Lab 2A cuts every 300 characters, so 2,336 characters become 8 chunks. Look at chunk-1 and chunk-2: they start in the middle of a word."],
@@ -193,21 +194,21 @@ const LABS = {
           ["Embed the question the same way", "Your question goes through the same embedding model and becomes one more point on the map."],
           ["Search: take the nearest three", "The store measures the distance from the question to every chunk and returns the three closest: chunk-2 (0.89), chunk-0 (1.09), chunk-1 (1.38). Smaller means closer in meaning."],
           ["That is semantic search", "chunk-2 holds REMOTE WORK, although the question says 'work from home' and the heading does not. A match on meaning, not on words. Now build it: Lab 2A."]]},
- "2b": {title: "Lab 2B · The model searches the policy: RAG as a tool",
+ "2b": {title: "Lab 2B · Build the RAG: search, then answer",
   lede: "Retrieve, then generate. The loop is the one from Lab 1E; the only new part is a tool that searches the vector store.",
   steps: [["A question the model cannot answer alone", "gpt-6-luna has never read this company's policy. The program offers it one tool: search_policy."],
           ["The model asks for a search", "Instead of answering, it returns a function_call. It wrote its own search query and added the word 'probation'."],
           ["Your code runs the search", "ask_hr.py passes that query to the vector store and gets the three nearest chunks. This is Lab 2A, called from inside the loop."],
           ["The chunks go back to the model", "They are appended as a function_call_output with the same call_id. The model now holds the question and three pieces of the policy, and nothing else from the document."],
           ["Generate: an answer with its sources", "The reply has no function_call, so the loop ends. It joins two facts, from PROBATION and ANNUAL LEAVE, and names the chunks so a person can check."]]},
- "2c": {title: "Lab 2C · How you cut decides what you find",
+ "2c": {title: "Lab 2C · Improve the chunking: cut where meaning changes",
   lede: "One policy, one question, two ways of chunking. Watch what each one hands to the model.",
   steps: [["The same document", "The annual leave rule ends with two facts: 5 days carry over, and they expire on 31 March."],
           ["Fixed size cuts where the count says", "Character 300 falls inside the word 'calendar'. Half the sentence goes to chunk-0, the rest to chunk-1."],
-          ["Structure-based cuts where the section ends", "Split on the blank line between sections: 8 chunks, each one a complete topic, each named after its heading."],
+          ["Semantic chunking cuts where the meaning changes", "Each sentence is compared with the chunk so far. While the similarity stays at 0.12 or above it joins the chunk; below 0.12 a new chunk starts. Six cuts, each at a heading: 7 chunks. ANNUAL LEAVE and SICK LEAVE stay together, because both are about leave."],
           ["Ask both stores the same question", "The question needs both facts: how many days, and the expiry date."],
-          ["Compare what came back", "Fixed size returns chunk-0 and loses the expiry date. Sections return the whole rule, with a smaller distance. The model can only be as right as the chunk it is given."]]},
- "2d": {title: "Lab 2D · Re-ranking: a second, more careful look",
+          ["Compare what came back", "Fixed size returns chunk-0 and loses the expiry date. The semantic store returns annual-leave with the whole rule. Its distance is a little larger (0.94 against 0.88) because the chunk holds two topics: distance ranks, it does not judge completeness."]]},
+ "2d": {title: "Lab 2D · Improve the ranking: re-rank the results",
   lede: "Vector search is fast and rough. A re-ranker reads the question together with each passage and puts the best one on top.",
   steps: [["A question with a trap in it", "'Quit' sounds like the RESIGNATION section. The answer is somewhere else."],
           ["Step 1 · Vector search: wide and rough", "Fetch the five nearest sections. 'resignation' comes first because it is closest in meaning to 'quit'. The section with the answer is third."],

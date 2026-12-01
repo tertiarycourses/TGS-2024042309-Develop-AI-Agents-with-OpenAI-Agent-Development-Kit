@@ -1,6 +1,6 @@
-# Lab 2B: Let the model search the policy: RAG as a tool
+# Lab 2B: Build the RAG: search the policy, then answer
 
-> Topic 2 · RAG · LO2 (K2, A2) · Small lab 2 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes
+> Topic 2 · Ground the agent's responses with RAG · LO2 (K2, A2) · Small lab 2 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes
 
 **Same loop as Lab 1E, one new tool. The model decides when to search the policy and answers from what comes back.**
 

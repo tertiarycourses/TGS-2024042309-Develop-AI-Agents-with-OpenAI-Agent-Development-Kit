@@ -7,7 +7,7 @@ from openai import OpenAI
 
 load_dotenv()
 client = OpenAI()
-collection = chromadb.PersistentClient(path="chroma_db").get_collection("hr_sections")
+collection = chromadb.PersistentClient(path="chroma_db").get_collection("hr_semantic")
 
 TOOLS = [{
     "type": "function",

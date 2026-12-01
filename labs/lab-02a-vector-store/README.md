@@ -1,6 +1,6 @@
-# Lab 2A: Set up a vector store and search it by meaning
+# Lab 2A: Upload a policy to a vector store
 
-> Topic 2 · RAG · LO2 (K2, A2) · Small lab 1 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes
+> Topic 2 · Ground the agent's responses with RAG · LO2 (K2, A2) · Small lab 1 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes
 
 **Load one HR policy into Chroma and ask it a question. No model, no API key: only a search that understands meaning.**
 

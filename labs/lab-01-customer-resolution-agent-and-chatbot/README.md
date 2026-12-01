@@ -1,6 +1,6 @@
-# Lab 1F: Vibe-code a customer resolution agent and put it on a shop website
+# Lab 1F: Vibe-code a customer resolution agent and shop chatbot
 
-> Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Main lab of Topic 1 (the folder and the earlier PP paper call it Lab 1) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna · 45 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Main lab of Topic 1 (the folder and the earlier PP paper call it Lab 1) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna · 45 minutes
 
 **You don't write the code. You write the prompts, read what comes back, and run it. In 45 minutes CasaLuma Home has a support agent that verifies Mei Lin, checks her order and refunds her cracked $120 lamp, and a shop website where customers chat with it. Then you watch it make two mistakes that Lab 3C will fix.**
 
@@ -12,7 +12,7 @@
 |---|---|---|---|
 | **1F (this lab)** | OpenAI LLM and Agentic Loop | the agentic loop, four tools and the shop website with its chatbot | LO1 |
 | 2E | RAG | a Chroma vector database of company policies; the chatbot answers with RAG | LO2 |
-| 3C | Hooks | a pre-tool hook that stops refunds above $500, a post-tool hook that cleans data | LO3 |
+| 3C | Guardrails | a tool input guardrail that stops refunds above $500, a tool output guardrail that cleans data | LO3 |
 | 4D | MCP | an MCP server for the four tools; the agent and a LangChain agent both use it | LO4 |
 | 5D | Multi-Agent System | a research team that writes a Word report (a new folder, `research-team`) | LO5 |
 
@@ -237,8 +237,8 @@ uv run test_agent.py
 
 **Checkpoint.** `7/7 checks passed`, then the two gaps, both on purpose:
 
-- **Gap 1: Arjun gets $780 back with no human approval.** CasaLuma's rule is that a person approves any refund above $500, but nothing in the code says so. **Lab 3C** puts the rule in a pre-tool hook.
-- **Gap 2: Mei Lin's bookshelf has `status 2` and `placed_at 1793318400`.** The model has to guess what those mean, and a careful model says it can't tell. **Lab 3C** cleans the data in a post-tool hook before the model reads it.
+- **Gap 1: Arjun gets $780 back with no human approval.** CasaLuma's rule is that a person approves any refund above $500, but nothing in the code says so. **Lab 3C** puts the rule in a tool input guardrail.
+- **Gap 2: Mei Lin's bookshelf has `status 2` and `placed_at 1793318400`.** The model has to guess what those mean, and a careful model says it can't tell. **Lab 3C** cleans the data in a tool output guardrail before the model reads it.
 
 ## Run it
 

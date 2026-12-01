@@ -1,13 +1,26 @@
-Live run of the reference solution on 1 Dec 2026 (Chroma built-in embeddings; gpt-6-luna). Replies are worded differently on every run; the retrieved chunks should match.
+Live run of the reference solution on 1 Dec 2026 (Chroma's built-in embedding model on the laptop). This lab makes no call to gpt-6-luna, so the output is the same on every run.
 ----------------------------------------------------------------------------------------------------
 
 $ uv run chunking.py "How many unused leave days carry over, and when do they expire?"
-8 fixed chunks, 8 section chunks
+cut before 'REMOTE WORK'  similarity 0.09
+cut before 'EXPENSE CLAIMS'  similarity -0.02
+cut before 'PROBATION'  similarity 0.02
+cut before 'TRAINING'  similarity 0.10
+cut before 'OVERTIME'  similarity 0.07
+cut before 'RESIGNATION'  similarity 0.11
+8 fixed chunks, 7 semantic chunks: ['annual-leave', 'remote-work', 'expense-claims', 'probation', 'training', 'overtime', 'resignation']
 
 --- FIXED 300 CHARACTERS: chunk-0  distance 0.88
 ANNUAL LEAVE
 Full-time staff earn 14 days of annual leave in their first year. The entitlement rises by one day for each completed year of service, up to a maximum of 21 days. Apply in the HR portal at least 5 working days before the first day of leave. Up to 5 unused days carry over to the next cal
 
---- ONE CHUNK PER SECTION: annual-leave  distance 0.79
+--- SEMANTIC CHUNKS: annual-leave  distance 0.94
 ANNUAL LEAVE
-Full-time staff earn 14 days of annual leave in their first year. The entitlement rises by one day for each completed year of service, up to a maximum of 21 days. Apply in the HR portal at least 5 working days before the first day of leave. Up to 5 unused days carry over to the next calendar year and expire on 31 March.
+Full-time staff earn 14 days of annual leave in their first year.
+The entitlement rises by one day for each completed year of service, up to a maximum of 21 days.
+Apply in the HR portal at least 5 working days before the first day of leave.
+Up to 5 unused days carry over to the next calendar year and expire on 31 March.
+SICK LEAVE
+Staff get 14 days of paid outpatient sick leave and 60 days of paid hospitalisation leave each year, after 3 months of service.
+Send your medical certificate to HR within 2 working days of returning to work.
+Sick leave without a medical certificate is treated as unpaid leave.

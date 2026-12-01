@@ -1,12 +1,7 @@
-Live run of the reference solution on gpt-6-luna, 1 Dec 2026. Replies are worded differently on every run; the tool calls should match.
-The ask_web.py run was recorded earlier on 1 Dec 2026, when the script took the question on the command line; the code is otherwise the same. Re-run it once FIRECRAWL_API_KEY is set.
+Reference runs, 1 Dec 2026.
+The chatbot version of ask_web.py (system prompt, tool_choice="required", history) was checked offline on 1 Dec 2026 against a stand-in API; a live run is pending (the course's OpenAI key was invalidated that day). Run it with your own key: your output is the reference.
+Below: a live run of web_tools.py (the search tool on its own), recorded earlier on 1 Dec 2026.
 ----------------------------------------------------------------------------------------------------
 
 $ uv run web_tools.py
 [{"title": "OpenAI Agents SDK", "url": "https://openai.github.io/openai-agents-python/", "description": "# OpenAI Agents SDK\nThe [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) enables you to build agentic AI 
-{"title": "Singapore", "summary": "Singapore, officially the Republic of Singapore, is an island country and city-state in Southeast Asia. Its territory comprises a main island, over 60 satellite islands and islets, and one outlyi
-
-$ uv run ask_web.py
-You: Search the web and tell me in one sentence what Firecrawl is.
-tool: web_search Firecrawl what is Firecrawl official website
-Firecrawl is a web data API that lets developers search, scrape, and crawl websites to provide data for AI agents and applications.

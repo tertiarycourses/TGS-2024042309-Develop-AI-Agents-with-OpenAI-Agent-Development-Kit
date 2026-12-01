@@ -29,14 +29,14 @@
    },
    {
     "label": "1C",
-    "title": "Give the model one tool: web search with Firecrawl",
+    "title": "A research chatbot: web search with Firecrawl",
     "prompts": "../lab-01c.html",
     "sim": "1c",
     "status": "live"
    },
    {
     "label": "1D",
-    "title": "Add a second tool and let the model choose",
+    "title": "A second tool: Wikipedia",
     "prompts": "../lab-01d.html",
     "sim": "1d",
     "status": "live"

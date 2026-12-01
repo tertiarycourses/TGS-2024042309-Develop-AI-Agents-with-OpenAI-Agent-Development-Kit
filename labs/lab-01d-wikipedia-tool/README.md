@@ -1,4 +1,4 @@
-# Lab 1D: Add a second tool and let the model choose
+# Lab 1D: A second tool: Wikipedia
 
 > Topic 1 · OpenAI LLM and Agentic Loop · LO1 (K1, A1) · Warm-up lab D of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
 
@@ -38,7 +38,7 @@ uv run web_tools.py
 Paste this prompt into Codex:
 
 ```text
-Copy ask_web.py to ask_two.py and change it to offer both tools: TOOLS = [SEARCH_SCHEMA, WIKIPEDIA_SCHEMA] in both calls. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. For each function_call item, read arguments = json.loads(item.arguments), print item.name and the arguments, and run result = FUNCTIONS[item.name](**arguments).
+Copy ask_web.py to ask_two.py and give it both tools: tools=[SEARCH_SCHEMA, WIKIPEDIA_SCHEMA], still with tool_choice="required". Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. Change the system prompt so it names no tool: the model must pick the tool whose description fits the question and name the source it used. For each function_call item, read arguments = json.loads(item.arguments), print "Tool:", item.name and the arguments, and run result = FUNCTIONS[item.name](**arguments).
 ```
 
 Run it in your terminal:
@@ -47,7 +47,7 @@ Run it in your terminal:
 uv run ask_two.py
 ```
 
-**Checkpoint.** At `You:` type `In one sentence, what is Marina Bay Sands? Use Wikipedia.` and press Enter. `tool: wikipedia_summary {'topic': 'Marina Bay Sands'}`, then a one-sentence answer. Run it again and ask for something recent, such as `What is the newest version of the openai-agents package?`: it picks `web_search`.
+**Checkpoint.** At `You:` type `In one sentence, what is Marina Bay Sands? Use Wikipedia.`: `Tool: wikipedia_summary {'topic': 'Marina Bay Sands'}`, then the answer. Then ask `What is the newest version of the openai-agents package on PyPI?`: it picks `web_search`. Same code, no if-statement: the descriptions did the routing. Type `/bye` to quit.
 
 ## What just happened
 
@@ -62,7 +62,7 @@ uv run ask_two.py
 | `README.md` | this page |
 | `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
-| `sample-output.txt` | a live run on gpt-6-luna |
+| `sample-output.txt` | the chatbot's live run is pending |
 | `Lab-01d-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live on gpt-6-luna and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Checked on 1 Dec 2026**: the reference solution (in `scripts/`) was run offline against a stand-in API; a live run on gpt-6-luna is pending, so `sample-output.txt` holds no run yet. The prompts were written from that solution; Codex's code will differ in detail.

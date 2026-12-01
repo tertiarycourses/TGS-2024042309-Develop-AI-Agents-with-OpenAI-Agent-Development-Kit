@@ -11,6 +11,8 @@ const step = (plan, k) => plan[Math.min(k, plan.length - 1)];
 
 // Each plan: what the model "returns" after k function_call_outputs are in the list.
 const PLANS = [
+  [/What is Firecrawl\?/, [() => fc("web_search", { query: "Firecrawl web data API" }), () => msg("(mock) Firecrawl is a web data API for AI agents: it searches, scrapes and crawls websites (firecrawl.dev).")]],
+  [/Who makes it\?/, [() => fc("web_search", { query: "Firecrawl company who makes Firecrawl" }), () => msg("(mock) The search results name the company behind Firecrawl (firecrawl.dev).")]],
   [/what Firecrawl is/, [() => fc("web_search", { query: "Firecrawl what is Firecrawl official website" }), () => msg("Firecrawl is a web data API that lets developers search, scrape, and crawl websites to provide data for AI agents and applications.")]],
   [/latest release of the openai-agents/, [() => fc("web_search", { query: "openai-agents Python package latest release" }), () => fc("web_search", { query: "openai-agents latest release changelog what changed" })]],
   [/Marina Bay Sands/, [() => fc("wikipedia_summary", { topic: "Marina Bay Sands" }), () => msg("Marina Bay Sands is an integrated resort and landmark in Singapore, featuring a hotel, casino, shopping mall, convention centre, museum, and the rooftop Sands SkyPark.")]],
@@ -42,7 +44,7 @@ const PLANS = [
 
 export function respond(body) {
   const input = typeof body.input === "string" ? [{ role: "user", content: body.input }] : body.input;
-  const firstUser = input.find((i) => i.role === "user")?.content || "";
+  const firstUser = [...input].reverse().find((i) => i.role === "user")?.content || "";   // the latest question (chatbots send the whole history)
   const k = input.filter((i) => i.type === "function_call_output").length;
   let item;
   if (/^Rank the passages/.test(body.instructions || "")) {

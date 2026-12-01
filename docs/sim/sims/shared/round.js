@@ -1,28 +1,32 @@
-// One round of tool calling, exactly as ask_web.py (Lab 1C) and ask_two.py (Lab 1D) do it:
-//   call 1 -> run every function_call -> append each function_call_output -> call 2 -> print the text.
-// There is no loop. If call 2 asks for another tool, nothing runs it.
+// One round of tool calling per question, exactly as ask_web.py (Lab 1C) and ask_two.py (Lab 1D) do it:
+//   history + question -> call 1 (system prompt, tools, tool_choice "required") -> run every function_call ->
+//   append each function_call_output -> call 2 (system prompt, no tools) -> the answer goes into history.
+// tool_choice "required" makes call 1 ask for a tool; call 2 has no tools, so it can only answer.
 
-export async function oneRound(s, E, question, tools) {
+export async function oneRound(s, E, question, tools, opts = {}) {
   const TOOLS = Object.entries(tools).map(([name, t]) => ({ type: "function", name, description: t.description, parameters: t.parameters }));
-  const items = [{ role: "user", content: question }];
+  const history = opts.history || [];                      // the conversation so far (Lab 1B's list)
+  const instructions = opts.instructions;                  // the system prompt
+  history.push({ role: "user", content: question });       // history.append({"role": "user", ...})
+  const items = [...history];                              // items = history.copy()
   const ran = [];
 
-  // Call 1: the question and the tool schemas.
+  // Call 1: the conversation, the tool schemas, and tool_choice "required".
   await s.step("start");
-  s.log(`Call 1: POST /v1/responses · ${items.length} item · tools: ${TOOLS.map((t) => t.name).join(", ")}`, "turn");
+  s.log(`Call 1: POST /v1/responses · ${items.length} item${items.length > 1 ? "s" : ""} · tools: ${TOOLS.map((t) => t.name).join(", ")} · tool_choice: "required"`, "turn");
   await s.step("call");
-  const first = await E.callModel(s, { tools: TOOLS, input: [...items] });
-  items.push(...first.output);                              // items += first.output
+  const first = await E.callModel(s, { instructions, tools: TOOLS, tool_choice: "required", input: [...items] });
+  items.push(...first.output);                             // items.extend(first.output)
   const calls1 = E.functionCalls(first);
   await s.step("check");
   s.trace.push({ turn: 1, calls: calls1.map((c) => ({ name: c.name, args: JSON.parse(c.arguments), call_id: c.call_id })), text: E.outputText(first), status: first.status, items: items.length, usage: first.usage });
-  s.log(calls1.length ? `  ${calls1.length} function_call${calls1.length > 1 ? "s" : ""}: the model asks, your code runs` : "  no function_call: the model answered without the tool", "stop");
+  s.log(calls1.length ? `  ${calls1.length} function_call${calls1.length > 1 ? "s" : ""}: the model asks, your code runs` : "  no function_call (tool_choice should have forced one)", "stop");
 
-  for (const [i, item] of calls1.entries()) {                // for item in first.output: if item.type == "function_call"
+  for (const [i, item] of calls1.entries()) {               // for item in first.output: if item.type == "function_call"
     const args = JSON.parse(item.arguments);
-    s.log(`  tool: ${item.name} ${JSON.stringify(args)}`, "call");
+    s.log(`  ${item.name === "web_search" && Object.keys(tools).length === 1 ? "Search: " + args.query : `Tool: ${item.name} ${JSON.stringify(args)}`}`, "call");
     await s.step("tool");
-    const result = await tools[item.name].run(args);        // result = FUNCTIONS[item.name](**arguments)
+    const result = await tools[item.name].run(args);       // result = FUNCTIONS[item.name](**arguments)
     s.log(`  <- result: ${E.short(result, 150)}`, "result");
     s.trace.at(-1).calls[i].result = result;
     s.agent({ event: "tool", name: item.name, input: args, result });
@@ -31,21 +35,16 @@ export async function oneRound(s, E, question, tools) {
   }
   if (calls1.length) await s.step("append");
 
-  // Call 2: the question, the model's request and your result. The last call this script makes.
-  s.log(`Call 2: POST /v1/responses · ${items.length} items (question + function_call + function_call_output)`, "turn");
+  // Call 2: the system prompt and everything so far, with no tools: it can only answer.
+  s.log(`Call 2: POST /v1/responses · ${items.length} items · no tools`, "turn");
   await s.step("call");
-  const second = await E.callModel(s, { tools: TOOLS, input: [...items] });
+  const second = await E.callModel(s, { instructions, input: [...items] });
   const calls2 = E.functionCalls(second);
   await s.step("check");
-  s.trace.push({ turn: 2, calls: calls2.map((c) => ({ name: c.name, args: JSON.parse(c.arguments), call_id: c.call_id })), text: E.outputText(second), status: second.status, items: items.length + second.output.length, usage: second.usage });
+  s.trace.push({ turn: 2, calls: [], text: E.outputText(second), status: second.status, items: items.length + second.output.length, usage: second.usage });
   const text = E.outputText(second);
-  if (calls2.length) {
-    await s.step("stuck");
-    s.log(`  call 2 asked for ${calls2.map((c) => `${c.name}(${c.arguments})`).join(", ")}: there is no call 3 in this script, so nothing runs it.`, "error");
-    s.log(`  print(second.output_text) -> ${text ? E.short(text, 200) : "(an empty line)"}`, "reply");
-  } else {
-    await s.step("stop");
-    s.log(`  no function_call -> the answer: ${E.short(text, 400)}`, "reply");
-  }
-  return { first, second, ran, calls1, calls2, text };
+  await s.step("stop");
+  s.log(`  Assistant: ${E.short(text, 400)}`, "reply");
+  history.push({ role: "assistant", content: text });     // history.append({"role": "assistant", ...})
+  return { first, second, ran, calls1, calls2, text, history };
 }

@@ -75,7 +75,7 @@ uv run test_output_guardrail.py
 
 ## Your turn (practice for PP Task 3)
 
-Add an input guardrail and an output guardrail to **your own agent from PP Task 1** (or to CasaLuma if you have none). Trigger both, and take **one screenshot** showing one blocked request and one blocked or cleaned result. Then read **PP Task 3** in your Practical Performance paper and answer it there: one strength and one limitation of the LLM your tests revealed, and how a prompt-only rule compares with your guardrail. The paper calls an input guardrail a *pre-hook* and an output guardrail a *post-hook*. Lab 3C is the full demo for this task.
+Add an input guardrail and an output guardrail to **your own agent from PP Task 1** (or to CasaLuma if you have none). Trigger both, and take **one screenshot** showing one blocked request and one blocked or cleaned result. Then read **PP Task 3** in your Practical Performance paper and answer it there: one strength and one limitation of the LLM your tests revealed, and how a prompt-only rule compares with your guardrail. Lab 3C is the full demo for this task.
 
 ## In this folder
 
@@ -87,4 +87,4 @@ Add an input guardrail and an output guardrail to **your own agent from PP Task 
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-03b-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026** on the full `casaluma-agent` project with an offline stand-in for gpt-6-luna (no working API key was available to the course team): every test in `sample-output.txt` passed. A live run on gpt-6-luna is pending. `scripts/` holds the files this lab adds; they go into your `casaluma-agent` folder, beside Lab 1F's `agent.py`.
+**Tested on 1 Dec 2026** on the full `casaluma-agent` project with an offline stand-in for gpt-6-luna (no working API key was available to the course team): every test in `sample-output.txt` passed. A live run on gpt-6-luna is pending. `scripts/` holds the files this lab adds; they go into your `casaluma-agent` folder, beside Lab 1G's `agent.py`.

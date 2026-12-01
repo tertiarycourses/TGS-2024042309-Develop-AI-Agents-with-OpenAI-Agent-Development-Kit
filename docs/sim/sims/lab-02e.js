@@ -1,7 +1,7 @@
 // Lab 2E · Luma answers from CasaLuma's policies. The main lab of Topic 2, in the browser:
 //   similarity.py: six words embedded, a 6 x 6 table of cosine similarities
 //   ingest.py:     seven policy files -> 26 chunks, one per "## " section -> a cosine-space collection
-//   agent.py:      Lab 1F's agent + a search_policies tool + rule 6, on the same loop (runAgent)
+//   agent.py:      Lab 1G's Agent + a search_policies tool + rule 6, run by Runner.run (runAgent is its browser version)
 // The lab embeds with text-embedding-3-small (1,536 numbers); this page uses all-MiniLM-L6-v2 (384) in your browser,
 // so the scores differ from the lab's. The agent, its tools and its instructions are the lab's own.
 import { chunkPolicies } from "./shared/policies.js";
@@ -22,6 +22,31 @@ const CASES = [
 export default {
   loop: "full",
   labels: { tool: "search_policies → vector store" },
+  codeCaption: "tools.py and agent.py: one more @function_tool, the same Agent, Runner.run running the loop",
+  code: [
+    ["", "# tools.py"],
+    ["tool", "@function_tool(name_override=\"search_policies\")"],
+    ["tool", "def search_policies_tool(query: str) -> str:"],
+    ["tool", "    \"\"\"Search CasaLuma's company policies ... Use it for any policy question.\"\"\""],
+    ["tool", "    return json.dumps({\"results\": search_policies(query)})    # 3 nearest chunks, Chroma"],
+    ["", "TOOLS = [get_customer_tool, lookup_order_tool, process_refund_tool,"],
+    ["", "         escalate_to_human_tool, search_policies_tool]"],
+    ["", ""],
+    ["", "# agent.py"],
+    ["", "agent = Agent("],
+    ["", "    name=\"CasaLuma support\","],
+    ["", "    instructions=INSTRUCTIONS,              # rule 6: answer policies only from search_policies"],
+    ["", "    model=MODEL,"],
+    ["", "    tools=TOOLS,"],
+    ["", ")"],
+    ["", ""],
+    ["start", "result = await Runner.run(agent, message, hooks=hooks, max_turns=MAX_TURNS, session=session)"],
+    ["call", "#   Runner: call gpt-6-luna with the instructions, tool schemas and items"],
+    ["check", "#   Runner: any function_call in the output?"],
+    ["tool", "#   Runner: run the @function_tool it asked for"],
+    ["append", "#   Runner: append function_call_output, go round again"],
+    ["stop", "return result.final_output               # no function_call: Luma's reply"],
+  ],
   ask: { label: "The customer's question", presets: CASES.map(({ key, label, value }) => ({ key, label, value })), note: "These are test_rag.py's questions. The last one is out of scope on purpose." },
   viz: [
     { kind: "heat", title: "What an embedding is: six words, 36 similarities", caption: "Cosine similarity of the six words similarity.py compares, from the embedding model in your browser: 1.00 is the same meaning. sofa–couch and refund–money back sit far above sofa–refund, with no letters in common." },
@@ -58,7 +83,7 @@ export default {
     await col.upsert({ ids: chunks.map((x) => x.id), documents: chunks.map((x) => x.text) });
     s.log(`Stored ${col.count()} chunks from 7 policy files`, "result");
 
-    // agent.py: Lab 1F's four tools plus search_policies.
+    // agent.py: Lab 1G's four tools plus search_policies.
     const state = newState();
     const searches = [];
     const tools = {
@@ -97,7 +122,7 @@ export default {
       checks.push(E.check("Out of scope: no invented price or time limit", !invented), E.check("Out of scope: says the policies don't cover it", says));
       s.show("cite", says && !invented ? "not covered: offers a person" : E.short(text, 40), says && !invented ? "good" : "bad");
     } else s.show("cite", cites.join(" ") || E.short(text, 40), cites.length ? "good" : "done");
-    checks.push(E.check("The loop ended on a message with no function_call", res.ended === "message"));
+    checks.push(E.check("Runner.run ended on a message with no function_call", res.ended === "message"));
     return {
       final: text,
       finalTitle: "Luma's reply to the customer",

@@ -2,13 +2,13 @@
 
 > Topic 4 · Reuse tools with MCP · LO4 (K4, A5) · Small lab 3 of 3 before the main Lab 4D · gpt-6-luna · 8 minutes
 
-**The agent from Lab 1E, but its tools now come from your MCP server. Same answer, and the tools can be shared with any other app.**
+**The agent from Lab 1F, but its tools now come from your MCP server. Same answer, and the tools can be shared with any other app.**
 
 **Lab page:** https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04c.html
 
 ## The idea
 
-Hand the server to the OpenAI Agents SDK with `mcp_servers=[...]`. The SDK starts the server, lists its tools, shows them to the model and runs the loop, exactly as `Runner.run` did in Lab 1E. The difference is where the tools live: in a server any MCP host can use.
+Hand the server to the OpenAI Agents SDK with `mcp_servers=[...]`. The SDK starts the server, lists its tools, shows them to the model and runs the loop, exactly as `Runner.run` did in Lab 1F. The difference is where the tools live: in a server any MCP host can use.
 
 ## Before you start
 
@@ -29,11 +29,11 @@ Run it in your terminal:
 uv run agent_mcp.py "Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences."
 ```
 
-**Checkpoint.** Two sentences that name Wikipedia and a web source, like Lab 1E's answer. This time the tools came over MCP.
+**Checkpoint.** Two sentences that name Wikipedia and a web source, like Lab 1F's answer. This time the tools came over MCP.
 
 ## What just happened
 
-- Compare with Lab 1E's agent_sdk.py: the `@function_tool` wrappers are gone. `mcp_servers=[server]` replaced them.
+- Compare with Lab 1F's agent.py: the `@function_tool` wrappers are gone. `mcp_servers=[server]` replaced them.
 - The same mcp_server.py now works in any MCP host, including Codex: add it under MCP servers in Codex's settings and Codex can call your tools too.
 - Lab 4D does this for CasaLuma's four support tools, with the $500 refund rule enforced inside the server.
 

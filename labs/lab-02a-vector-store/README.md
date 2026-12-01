@@ -27,13 +27,13 @@ Set up this empty folder as a Python project for a first-steps lab on RAG (retri
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
    If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
-2. Run `uv init --bare`, then `uv add chromadb openai python-dotenv`.
+2. Run `uv init --bare`, then `uv add chromadb openai openai-agents python-dotenv`.
 3. Create .gitignore with: .env, .venv/, __pycache__/, chroma_db/
 4. Create .env.example with one line: OPENAI_API_KEY=paste-your-key-here
    If .env does not exist yet, create it with the same line. After that, never open, print or ask me for .env or my key.
 5. Create AGENTS.md with these project rules:
    - Vector store: Chroma, chromadb.PersistentClient(path="chroma_db"), with Chroma's built-in embedding model (no embedding API key).
-   - Model: gpt-6-luna through the OpenAI Responses API: client.responses.create(model=..., input=...). Never pass temperature or top_p.
+   - Model: gpt-6-luna through the OpenAI Agents SDK: an Agent(name=..., model="gpt-6-luna", instructions=..., tools=[...]) written one argument per line, run with Runner.run_sync(agent, input); read result.final_output. Tools are plain functions decorated with @function_tool. Never pass temperature or top_p.
    - Load .env with python-dotenv. Run Python with `uv run`.
    - Keep every script short and plain: no try/except, no classes, no helper functions, no argparse, no async.
    - Never open, print or ask for .env or the API key.
@@ -117,4 +117,4 @@ uv run store.py "Am I allowed to do my job from my flat?"
 | `sample-output.txt` | a live run |
 | `Lab-02a-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.

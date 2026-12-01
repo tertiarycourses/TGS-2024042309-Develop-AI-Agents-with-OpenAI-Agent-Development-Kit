@@ -2,13 +2,13 @@
 
 > Topic 2 · Ground the agent's responses with RAG · LO2 (K2, A2) · Small lab 2 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes
 
-**Same loop as Lab 1E, one new tool. The model decides when to search the policy and answers from what comes back.**
+**An Agent with one new tool, run by Runner as in Lab 1F. The model decides when to search the policy and answers from what comes back.**
 
 **Lab page:** https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02b.html
 
 ## The idea
 
-**RAG** means retrieve, then generate. You do not paste the whole policy into the prompt. You give the model a `search_policy` tool; it writes a search query, your code runs it against the vector store, and the model answers from the three chunks it gets. The loop is the one you wrote in Lab 1E.
+**RAG** means retrieve, then generate. You do not paste the whole policy into the prompt. You give the model a `search_policy` tool; it writes a search query, your code runs it against the vector store, and the model answers from the three chunks it gets. `search_policy` is a `@function_tool` on an `Agent`, and `Runner.run_sync` runs the loop, exactly as in Lab 1F.
 
 Watch it first: open the [RAG simulation](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/rag.html?lab=2b) and step through it. No code needed.
 
@@ -22,7 +22,7 @@ Watch it first: open the [RAG simulation](https://tertiarycourses.github.io/TGS-
 Paste this prompt into Codex:
 
 ```text
-Create ask_hr.py. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse, no async. Load .env, create client = OpenAI(), and open the collection hr_fixed from chromadb.PersistentClient(path="chroma_db"). Define TOOLS with one Responses API function tool: name search_policy, description "Search the company HR policy. Use it for any question about leave, claims, remote work or other staff rules.", one required string parameter query. Start items with the user's question from sys.argv[1]. In a while True loop: call client.responses.create with model="gpt-6-luna", instructions="Answer staff questions from the HR policy only. Name the chunk id you used. If the policy does not say, say so.", tools=TOOLS and input=items; add response.output to items; collect the function_call items; break if there are none. For each call: read the query with json.loads(call.arguments)["query"], print "tool: search_policy" and the query, run collection.query(query_texts=[query], n_results=3), join the three results as "[id] text" separated by blank lines, and append a function_call_output with the same call_id. After the loop print response.output_text.
+Create ask_hr.py. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse, no async. Load .env and open the collection hr_fixed from chromadb.PersistentClient(path="chroma_db"). Write one function decorated with @function_tool (from agents import Agent, Runner, function_tool): search_policy(query: str) -> str, with the docstring "Search the company HR policy. Use it for any question about leave, claims, remote work or other staff rules." and an Args: line saying query is what to look for in the policy. It prints "tool: search_policy" and the query, runs collection.query(query_texts=[query], n_results=3) and returns the three chunks, each as "[chunk id] text", joined by blank lines. Create the agent over several lines, one argument per line: agent = Agent(name="HR assistant", model="gpt-6-luna", instructions="Answer staff questions from the HR policy only. Name the chunk id you used. If the policy does not say, say so.", tools=[search_policy]). Run it with result = Runner.run_sync(agent, sys.argv[1], max_turns=10) and print result.final_output.
 ```
 
 Run it in your terminal:
@@ -60,4 +60,4 @@ uv run ask_hr.py "How many days of paternity leave do I get?"
 | `sample-output.txt` | a live run |
 | `Lab-02b-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Checked on 1 Dec 2026**: `ask_hr.py` (Agent + Runner, in `scripts/`) was run offline against a stand-in model; a live run on gpt-6-luna is pending. `sample-output.txt` holds a live run of an earlier `ask_hr.py` that ran the same loop without the Agents SDK: the same tool, instructions and printed lines. Codex's code will differ in detail.

@@ -1,7 +1,7 @@
 // A stand-in for gpt-6-luna (and optionally Firecrawl and Wikipedia) for testing the pages without spending API calls.
 // It replays the shapes of the labs' live runs (sample-output.txt): the same tool calls, short fixed replies.
 // Browser:  const m = await import("./tools/mocks.mjs"); m.installMock(window, { tools: true });
-// Node:     node tools/test_lab.mjs 1f --mock
+// Node:     node tools/test_lab.mjs 1g --mock
 // Nothing on the live site loads this file.
 
 const msg = (text) => ({ type: "message", id: "msg_mock", role: "assistant", status: "completed", content: [{ type: "output_text", text, annotations: [] }] });

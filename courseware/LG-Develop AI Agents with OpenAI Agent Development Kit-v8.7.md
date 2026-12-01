@@ -1,4 +1,4 @@
-# Develop AI Agents with OpenAI Agent Development Kit: Learner Guide v8.6
+# Develop AI Agents with OpenAI Agent Development Kit: Learner Guide v8.7
 
 Course code TGS-2024042309 · 1 Dec 2026 · Tertiary Infotech Academy Pte Ltd (UEN 201200696W)
 
@@ -6,7 +6,7 @@ Course code TGS-2024042309 · 1 Dec 2026 · Tertiary Infotech Academy Pte Ltd (U
 
 You build one AI agent across two days: Luma, the customer support agent of CasaLuma Home, a fictional home and living shop in Singapore. Each topic adds one capability, and each lab adds it to the same project folder by vibe coding: you paste a prompt into Codex, read the code it writes, run it, and check the result.
 
-- **LO1** Analyze AI applications using large language models (LLM). (Topic 1, Lab 1F)
+- **LO1** Analyze AI applications using large language models (LLM). (Topic 1, Lab 1G)
 - **LO2** Establish LLM algorithm methodologies with word embedding and vector databases. (Topic 2, Lab 2E)
 - **LO3** Identify and evaluate strengths, limitations of LLM applications, and effectiveness in various tasks. (Topic 3, Lab 3C)
 - **LO4** Assess LLM application feasibility in product development using function calling and Langchain. (Topic 4, Lab 4D)
@@ -16,7 +16,7 @@ You build one AI agent across two days: Luma, the customer support agent of Casa
 
 - Codex, which creates files and runs commands for you: in the ChatGPT desktop app, or the Codex extension in VS Code.
 - An OpenAI API key and a Firecrawl API key. Paste them into the project's .env file in your editor, never into the AI chat.
-- Each topic: a simulation first, small labs in their own folder, a demo lab, then your own build for the PP and a scenario quiz in the LMS. The demo labs 1F to 4D share one folder, casaluma-agent; Lab 5D starts a new one, research-team.
+- Each topic: a simulation first, small labs in their own folder, a demo lab, then your own build for the PP and a scenario quiz in the LMS. The demo labs 1G to 4D share one folder, casaluma-agent; Lab 5D starts a new one, research-team.
 - The lab prompt pages, one per lab, with a Copy button on every prompt and command: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/
 - The agents use gpt-6-luna, OpenAI's efficient GPT-6 model (US$0.10 per million input tokens, US$0.50 per million output tokens on 28 Nov 2026).
 
@@ -32,18 +32,19 @@ Open Topic 1 with the gap between the two ideas. A large language model only con
 
 - By 11:00, Luma, CasaLuma Home's support agent, will verify a customer, check her order and refund her cracked lamp, with no if-statement written by you.
 
-#### Six steps from one prompt to a working agent
+#### Seven steps from one prompt to a working agent
 
 *Each lab adds one idea to the last. By 11:00 the parts are a whole.*
 
-Topic 1 is a ladder. Labs 1A to 1E take about seven minutes each and add one idea at a time: a single request, a conversation, one tool, a choice between tools, then the loop that makes an agent. Lab 1F is the main lab: the customer resolution agent. Nothing in 1F is new by the time you reach it; it is the five small parts put together.
+Topic 1 is a ladder. Labs 1A to 1F take about seven minutes each and add one idea at a time: a single request, a conversation, one tool, a choice between tools, the loop that makes an agent (written by hand once, in 1E), then the same agent with the Agents SDK's Agent and Runner (1F), which every later lab uses. Lab 1G is the main lab: the customer resolution agent. Nothing in 1G is new by the time you reach it; it is the six small parts put together.
 
 - **1A · One prompt.** A question goes up, an answer comes down. One POST request.
 - **1B · A chat.** A loop around that call, a system prompt, and a list that is the memory.
 - **1C · One tool.** The model asks for a web search; your code runs it.
 - **1D · Two tools.** Add Wikipedia. The model chooses from your descriptions.
-- **1E · The loop.** Keep going until no tool call comes back. Then Runner.run.
-- **1F · The agent.** Luma: four tools, rules and a shop website for CasaLuma Home.
+- **1E · The loop.** Keep going until no tool call comes back. You write it once, by hand.
+- **1F · Agent + Runner.** The same agent in the SDK: Runner.run runs the loop for you.
+- **1G · The agent.** Luma: four tools, rules and a shop website for CasaLuma Home.
 
 #### Four numbers that describe any LLM
 
@@ -235,7 +236,7 @@ Building a custom GPT application is part of this topic. A custom GPT is the no-
 
 *tools.py holds every tool the model may use. Add a tool, and you add all three. It need not touch the web.*
 
-Every tool in this course has the same three parts, and tools.py keeps them together so you can add as many tools as you like, web tools or not. The function is plain Python: here a Firecrawl search, in Topic 2 a policy search, in Lab 1F a refund. The schema is a small dictionary in the Responses API format: type function, a name, a description and the parameters. The parameters are written in JSON Schema: type object, a properties map that gives each argument a type (and its own description if it helps), and a required list. The schema is all the model ever sees: it reads the description to decide whether the tool fits the question, and it fills in the parameters to call it. The model cannot run anything, so the FUNCTIONS dictionary maps the name it asks for back to your Python function. Lab 1C writes the first tool; Lab 1D adds wikipedia_summary the same way, three parts again.
+Every tool in this course has the same three parts, and tools.py keeps them together so you can add as many tools as you like, web tools or not. The function is plain Python: here a Firecrawl search, in Topic 2 a policy search, in Lab 1G a refund. The schema is a small dictionary in the Responses API format: type function, a name, a description and the parameters. The parameters are written in JSON Schema: type object, a properties map that gives each argument a type (and its own description if it helps), and a required list. The schema is all the model ever sees: it reads the description to decide whether the tool fits the question, and it fills in the parameters to call it. The model cannot run anything, so the FUNCTIONS dictionary maps the name it asks for back to your Python function. Lab 1C writes the first tool; Lab 1D adds wikipedia_summary the same way, three parts again.
 
 ```python
 # 1  the function: plain Python that does the work
@@ -371,7 +372,7 @@ for item in calls:
 
 *Mei Lin wants a refund for a cracked lamp. Count the things somebody has to do.*
 
-A single request and response is a conversation, not a job. Resolving Mei Lin's complaint takes three actions in order, and each one needs the result of the one before: the customer_id from get_customer goes into lookup_order, and the amount from lookup_order goes into process_refund. A model called once cannot do that. A model called once with tools can ask for the first action only. The agentic loop keeps calling the model with everything learned so far until it has nothing left to ask for. That is the difference between Labs 1A to 1D and Labs 1E and 1F.
+A single request and response is a conversation, not a job. Resolving Mei Lin's complaint takes three actions in order, and each one needs the result of the one before: the customer_id from get_customer goes into lookup_order, and the amount from lookup_order goes into process_refund. A model called once cannot do that. A model called once with tools can ask for the first action only. The agentic loop keeps calling the model with everything learned so far until it has nothing left to ask for. That is the difference between Labs 1A to 1D and Labs 1E to 1G.
 
 - **One message to the model:** It can write a kind reply, and nothing else; It cannot see order ORD-7101 or her account: it has never seen CasaLuma's data; It cannot issue a refund: text is its only output; One tool round is not always enough: a question that needs two searches, one after the other, needs a loop
 - **The agentic loop:** Step 1: get_customer verifies who she is; Step 2: lookup_order finds the lamp, $120, photo on file; Step 3: process_refund issues the refund; Step 4: no tool call left, so it tells her it is done
@@ -394,7 +395,7 @@ This is the algorithm A1 asks you to analyse, and the idea the rest of the cours
 
 *Open the loop simulator, read the scenario, then step Mei Lin's cracked $120 lamp through Luma.*
 
-Run this before any code. The simulator replays the reference solution on the four Lab 1F customer cases: the tool calls, arguments and results are the real ones from the lab's sample output, and only the final reply wording is illustrative. Watch three things: the list of items grows by two for every tool call, the loop stops only when the output has no function_call, and in the $780 case the loop works perfectly while the business rule is broken. Open it at https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html
+Run this before any code. The simulator replays the reference solution on the four Lab 1G customer cases: the tool calls, arguments and results are the real ones from the lab's sample output, and only the final reply wording is illustrative. Watch three things: the list of items grows by two for every tool call, the loop stops only when the output has no function_call, and in the $780 case the loop works perfectly while the business rule is broken. Open it at https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html
 
 - **Step or Play.** Each move lights one box: send, decide, run the tool, append.
 - **Four customers.** Resolved, refused, escalated, and the $780 refund nobody approved.
@@ -498,25 +499,44 @@ while True:
 print(r.output_text)
 ```
 
+#### Lab 1E · Build the agentic loop by hand
+
+*About 7 minutes. Copy the prompts from the Lab 1E page, run the command, match the checkpoint.*
+
+Lab 1E: Build the agentic loop by hand. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01e.html, paste each prompt into Codex and run the command under it. Step the matching simulation first: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1e. The terminal panel is an earlier live run of loop.py (1 Dec 2026), recorded before the INSTRUCTIONS line was added and tool: became Tool:; a run of the current script is pending. Loop until no tool call: Three model calls, two tools, one answer. The list grows: 2, 4, 6 items: everything is resent each time. No brake: Nothing stops a runaway loop. Lab 1F hands it to Runner, with max_turns.
+
+```text
+$ uv run loop.py
+You: Look up the Merlion on Wikipedia, then
+  search the web for where the original statue stands.
+2 items so far, 1 tool call(s)
+tool: wikipedia_summary {'topic': 'Merlion'}
+4 items so far, 1 tool call(s)
+tool: web_search {'query': 'where does original Merlion...'}
+6 items so far, 0 tool call(s)
+The original statue now stands at Merlion Park near One
+Fullerton, overlooking Marina Bay.
+```
+
 #### The Agents SDK runs that loop for you
 
-*Describe the agent, hand it to Runner.run, read final_output. This is what you build in Lab 1F.*
+*Describe the agent, hand it to Runner.run, read final_output. Lab 1F builds it for the research agent; Lab 1G for CasaLuma.*
 
-The same agent in the OpenAI Agents SDK. @function_tool turns a Python function into a tool schema, Agent holds the model, the instructions and the tools, and Runner.run is the loop from the last slide: it calls the model, runs every function_call, appends each function_call_output and goes round until the model answers with no tool call. That answer is result.final_output. max_turns=10 raises MaxTurnsExceeded if the loop never ends. Lab 1F adds a printer that shows every turn.
+The same agent in the OpenAI Agents SDK. @function_tool turns a Python function into a tool schema, Agent holds the model, the instructions and the tools, and Runner.run is the loop from the last slide: it calls the model, runs every function_call, appends each function_call_output and goes round until the model answers with no tool call. That answer is result.final_output. max_turns=10 raises MaxTurnsExceeded if the loop never ends. Lab 1G adds a printer that shows every turn.
 
 ```python
 from agents import Agent, Runner, function_tool
-
 @function_tool
 def lookup_order(order_id: str, customer_id: str) -> str:
     """Look up one order for a verified customer."""
 
 luma = Agent(
-    name="CasaLuma support", instructions=RULES,
+    name="CasaLuma support",
+    instructions=RULES,
     model="gpt-6-luna",
     tools=[get_customer, lookup_order,
-           process_refund, escalate_to_human])
-
+           process_refund, escalate_to_human],
+)
 result = await Runner.run(luma, message, max_turns=10)
 print(result.final_output)
 ```
@@ -534,13 +554,27 @@ Runner.run(agent, input) is the agentic loop packaged. The SDK's own documentati
 
 > **Tip:** result = await Runner.run(agent, message, max_turns=10)   ·   result.new_items lists every tool call the run made.
 
-#### loop.py or agent_sdk.py: same answer, so why use Agent?
+#### The loop is the idea. Agent holds it. Runner.run runs it.
 
-*Lab 1E builds the same agent twice. The loop is the easy part; everything around it is where the SDK earns its place.*
+*Three names learners mix up, matched line by line to loop.py from Lab 1E and agent.py, which you write next in Lab 1F.*
 
-Learners ask this every class: if loop.py and agent_sdk.py print the same tool calls and the same answer, why learn Agent? Because the loop is twenty lines and the rest is not. Runner keeps the conversation list and the call_ids, @function_tool writes the schemas from the function's type hints and docstring, max_turns (default 10) stops a runaway run, Agent.reset_tool_choice (True by default) stops tool_choice="required" from looping forever, and tracing records every run for the OpenAI dashboard. Checked in openai-agents 0.26.0. Every later topic adds something to the Agent object instead of rewriting the loop.
+Learners use three words as if they meant the same thing. The agentic loop is the pattern: call the model, run every tool call it returns, send the results back, and stop when an answer comes back with no tool call. Agent is a plain object that holds the model, the instructions and the tools; creating one makes no API call. Runner.run takes an Agent and an input and runs the loop until there is a final output, raising MaxTurnsExceeded past max_turns (default 10). In loop.py each part is visible: the while loop, the settings passed to every responses.create call, the break. In agent.py the loop disappears into one Runner line. Runner.run is a coroutine (await it), Runner.run_sync wraps it for scripts, and Runner.run_streamed streams events for a chat window. Checked in openai-agents 0.26.0.
 
-|  | loop.py: you write it | agent_sdk.py: Agent + Runner |
+|  | What it is | In loop.py: by hand | In agent.py: Agents SDK |
+|---|---|---|---|
+| Agentic loop | The pattern: call the model, run the tools it asks for, send the results back, stop when no tool call comes back | while True: … break when the output has no function_call | nowhere in your code: it runs inside Runner |
+| Agent | Who answers: the model, the instructions and the tools in one object. Creating it calls no API | model=, instructions= and tools= sent again on every responses.create | Agent(name, model, instructions, tools) |
+| Runner.run | Runs the loop for one Agent until a final answer, or until max_turns | the whole while block, which you wrote | Runner.run_sync(agent, question, max_turns=10) |
+
+> **Tip:** One line to remember: Runner.run runs the agentic loop for an Agent. Runner.run is async; Runner.run_sync is the same call for a plain script.
+
+#### loop.py or agent.py: same answer, so why use Agent?
+
+*Labs 1E and 1F build the same agent twice. The loop is the easy part; everything around it is where the SDK earns its place.*
+
+Learners ask this every class: if loop.py and agent.py print the same tool calls and the same answer, why learn Agent? Because the loop is twenty lines and the rest is not. Runner keeps the conversation list and the call_ids, @function_tool writes the schemas from the function's type hints and docstring, max_turns (default 10) stops a runaway run, Agent.reset_tool_choice (True by default) stops tool_choice="required" from looping forever, and tracing records every run for the OpenAI dashboard. Checked in openai-agents 0.26.0. Every later topic adds something to the Agent object instead of rewriting the loop.
+
+|  | loop.py: you write it | agent.py: Agent + Runner |
 |---|---|---|
 | The loop and its exit | while True, break when no function_call | Runner.run_sync(agent, question) |
 | The conversation list | items, function_call_output, the matching call_id | kept for you, every turn |
@@ -549,33 +583,39 @@ Learners ask this every class: if loop.py and agent_sdk.py print the same tool c
 | A runaway brake | none, unless you add one | max_turns (default 10) raises an error |
 | tool_choice="required" | loops forever: the model must always call a tool | reset to auto after a tool call, so the run ends |
 | Seeing what happened | your own print lines | tracing: every run under Traces in the OpenAI dashboard |
+| The answer | response.output_text | result.final_output, and every step in result.new_items |
 
 > **Tip:** loop.py is how an agent works. Agent is what you build with: guardrails (Topic 3), MCP servers (Topic 4) and hand-offs (Topic 5) plug into it.
 
-#### Lab 1E · Build the agentic loop, then use Agent and Runner
+#### Lab 1F · Hand the loop to Agent and Runner
 
-*About 7 minutes. Copy the prompts from the Lab 1E page, run the command, match the checkpoint.*
+*About 7 minutes. Copy the prompts from the Lab 1F page, run the command, match the checkpoint.*
 
-Lab 1E: Build the agentic loop, then use Agent and Runner. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01e.html, paste each prompt into Codex and run the command under it. Step the matching simulation first: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1e. The terminal panel is an earlier live run of loop.py (1 Dec 2026), recorded before the INSTRUCTIONS line was added and tool: became Tool:; a run of the current script is pending. Loop until no tool call: Three model calls, two tools, one answer. The list grows: 2, 4, 6 items: everything is resent each time. Same agent, Agent + Runner: agent_sdk.py: same Tool: lines, one line instead of the loop.
+Lab 1F: Hand the loop to Agent and Runner. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01f.html, paste each prompt into Codex and run the command under it. Step the matching simulation first: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1f. The panel shows the key lines of the reference solution. Agent holds it: Model, instructions and tools in one object. Creating it calls no API. Runner runs it: Lab 1E's whole while loop in one line, with max_turns as the brake. @function_tool writes the schema: Type hints and the Args: docstring become tools.py's JSON.
 
-```text
-$ uv run loop.py
-You: Look up the Merlion on Wikipedia, then
-  search the web for where the original statue stands.
-2 items so far, 1 tool call(s)
-tool: wikipedia_summary {'topic': 'Merlion'}
-4 items so far, 1 tool call(s)
-tool: web_search {'query': 'where does original Merlion...'}
-6 items so far, 0 tool call(s)
-The original statue now stands at Merlion Park near One
-Fullerton, overlooking Marina Bay.
+```python
+@function_tool          # schema from type hints + docstring
+def web_search(query: str) -> str:
+    """Search the web for current information.
+    Args:
+        query: What to search for.
+    """
+    return tools.web_search(query)
+
+agent = Agent(
+    name="Researcher",
+    model="gpt-6-luna",
+    instructions=INSTRUCTIONS,
+    tools=[web_search, wikipedia_summary],
+)
+result = Runner.run_sync(agent, question, max_turns=10)
 ```
 
 #### The job: resolve a customer's problem at CasaLuma Home
 
 *Before any code: what would a good human support agent do with this message?*
 
-This is the scenario for the main lab and for the rest of the course. CasaLuma Home is a fictional home and living shop in Singapore. Its support team gets the same messages all day: something arrived broken, where is my order, can I speak to a person. A careful human agent verifies the customer, looks up the order, decides from the shop's rules, acts and replies. Luma, the agent you build in Lab 1F, does the same with four tools inside the agentic loop. One rule matters most: a person approves any refund above $500. Lab 1F breaks it on purpose; Topic 3 makes it hold.
+This is the scenario for the main lab and for the rest of the course. CasaLuma Home is a fictional home and living shop in Singapore. Its support team gets the same messages all day: something arrived broken, where is my order, can I speak to a person. A careful human agent verifies the customer, looks up the order, decides from the shop's rules, acts and replies. Luma, the agent you build in Lab 1G, does the same with four tools inside the agentic loop. One rule matters most: a person approves any refund above $500. Lab 1G breaks it on purpose; Topic 3 makes it hold.
 
 - **A message arrives.** "My lamp in ORD-7101 arrived cracked, photo attached. Refund please."
 - **Verify the customer.** Is this really Mei Lin? Look her up by email first.
@@ -583,13 +623,13 @@ This is the scenario for the main lab and for the rest of the course. CasaLuma H
 - **Decide.** Damaged, with a photo: refund it. Above $500, or she asks for a person: hand over.
 - **Act and reply.** Issue the $120 refund, then tell her exactly what was done.
 
-> **Tip:** Four actions become four tools: get_customer, lookup_order, process_refund, escalate_to_human. Lab 1F builds them.
+> **Tip:** Four actions become four tools: get_customer, lookup_order, process_refund, escalate_to_human. Lab 1G builds them.
 
 #### From chatbot to agent: five parts
 
 *A chatbot only talks. An agent has hands, memory and rules.*
 
-An agent is a model plus instructions, tools, memory and guardrails. Lab 1F builds the first four; Lab 3C adds the fifth. Analysing an AI application (A1) starts by naming these parts and asking which one makes each decision.
+An agent is a model plus instructions, tools, memory and guardrails. Lab 1G builds the first four; Lab 3C adds the fifth. Analysing an AI application (A1) starts by naming these parts and asking which one makes each decision.
 
 - **Model.** gpt-6-luna reasons and picks the next step
 - **Instructions.** Who it is, what it may do, when to escalate
@@ -601,7 +641,7 @@ An agent is a model plus instructions, tools, memory and guardrails. Lab 1F buil
 
 *pip install openai-agents · import agents · everything in the labs is built from these.*
 
-Six objects carry the whole course: Agent and Runner in Lab 1F, function tools and Session in Lab 1F, tool guardrails in Lab 3C and MCP servers in Lab 4D. The SDK is open source and maintained by OpenAI.
+Six objects carry the whole course: Agent, Runner and function tools in Lab 1F, Session in Lab 1G, tool guardrails in Lab 3C and MCP servers in Lab 4D. The SDK is open source and maintained by OpenAI.
 
 - **Agent.** Name, instructions, model, tools. One line of Python.
 - **Runner.** Runner.run(agent, message): the agentic loop you just traced, run for you.
@@ -662,10 +702,10 @@ def lookup_order(order_id: str, customer_id: str) -> dict:
 
 *Ask for Arjun's order as Mei Lin and the tool must say no, clearly.*
 
-Tools fail. A structured error with a category, a retry flag and a message lets the model recover gracefully, and lets your tests check behaviour. Lab 1F's check_tools.py proves it before any model is involved.
+Tools fail. A structured error with a category, a retry flag and a message lets the model recover gracefully, and lets your tests check behaviour. Lab 1G's check_tools.py proves it before any model is involved.
 
 - **Crash:** lookup_order raises KeyError; The run stops; the customer sees an error page; The model never learns why
-- **Structured error (Lab 1F):** {"is_error": true, "errorCategory": "permission",;  "isRetryable": false, "message": "Order ORD-7102 does not belong..."}; The model reads it and asks the customer to check the order
+- **Structured error (Lab 1G):** {"is_error": true, "errorCategory": "permission",;  "isRetryable": false, "message": "Order ORD-7102 does not belong..."}; The model reads it and asks the customer to check the order
 
 #### The model remembers nothing. The transcript is the memory.
 
@@ -697,7 +737,7 @@ An agent lets the model choose the next step from the evidence so far; a workflo
 
 *A1 · Read a run of Luma and label every decision.*
 
-Analysing an LLM application means separating the model's judgement from deterministic code. Anything that moves money or data should end up in a code column. Lab 1F's first gap, the unapproved $780 refund, is a row still in the model column; Lab 3C moves it into code.
+Analysing an LLM application means separating the model's judgement from deterministic code. Anything that moves money or data should end up in a code column. Lab 1G's first gap, the unapproved $780 refund, is a row still in the model column; Lab 3C moves it into code.
 
 | Step in the run | Decided by | The reason |
 |---|---|---|
@@ -711,7 +751,7 @@ Analysing an LLM application means separating the model's judgement from determi
 
 **Goal:** Type a prompt, get an answer back. The smallest program that talks to a large language model.
 
-> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab A of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab A of 6 before the main Lab 1G · gpt-6-luna · 7 minutes
 
 **Type a prompt, get an answer back. The smallest program that talks to a large language model.**
 
@@ -747,7 +787,8 @@ Set up this empty folder as a Python project for a first-steps lab with the Open
    If .env does not exist yet, create it with the same three lines. After that, never open, print or ask me for .env or my keys.
 5. Create AGENTS.md with these project rules:
    - Model: gpt-6-luna, read from OPENAI_MODEL with that default.
-   - Use the official OpenAI Python SDK and its Responses API: client.responses.create(model=..., input=...). Read the text with response.output_text.
+   - Labs 1A to 1E use the official OpenAI Python SDK and its Responses API: client.responses.create(model=..., input=...). Read the text with response.output_text.
+   - From Lab 1F on, build agents with the OpenAI Agents SDK: an Agent(...) written one argument per line, run with Runner.run_sync; tools are plain functions decorated with @function_tool.
    - gpt-6-luna is a reasoning model: never pass temperature or top_p to it.
    - Load .env with python-dotenv. Run Python with `uv run`.
    - Keep every script short and plain: no try/except, no classes, no helper wrappers, no argparse, no async. A one-line docstring says how to run it.
@@ -833,7 +874,7 @@ curl https://api.openai.com/v1/responses \
 
 **Goal:** Keep typing, keep getting answers. You find out that the model forgets everything unless you send it again.
 
-> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab B of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab B of 6 before the main Lab 1G · gpt-6-luna · 7 minutes
 
 **Keep typing, keep getting answers. You find out that the model forgets everything unless you send it again.**
 
@@ -909,7 +950,7 @@ uv run sampling.py
 
 **Goal:** Lab 1B's chatbot gets its first tool. The system prompt says when to search (news and anything recent); tool_choice="auto" lets the model decide each time.
 
-> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab C of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab C of 6 before the main Lab 1G · gpt-6-luna · 7 minutes
 
 **Lab 1B's chatbot gets its first tool. The system prompt says when to search (news and anything recent); tool_choice="auto" lets the model decide each time.**
 
@@ -1003,7 +1044,7 @@ uv run ask_llm.py
 
 **Goal:** Lab 1C's research chatbot gets a second tool, Wikipedia. Two tools, no if-statement: the model reads both descriptions and picks the one that fits each question.
 
-> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab D of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab D of 6 before the main Lab 1G · gpt-6-luna · 7 minutes
 
 **Lab 1C's research chatbot gets a second tool, Wikipedia. Two tools, no if-statement: the model reads both descriptions and picks the one that fits each question.**
 
@@ -1055,7 +1096,7 @@ uv run ask_two.py
 ### Lab 1D · What just happened
 
 - You wrote no rule for which tool to use. The model chose from the two descriptions.
-- These labs keep the code bare, so a failed request shows a Python error. Lab 1F shows how a real tool reports an error the model can read.
+- These labs keep the code bare, so a failed request shows a Python error. Lab 1G shows how a real tool reports an error the model can read.
 - With `auto` the model could answer from memory. The system prompt's rule (check every fact with a tool) makes it look things up, and its training data cannot know November 2026.
 - Still a chatbot: the history list carries the conversation, so a follow-up such as "When did he take office?" works and goes to the right tool.
 - Still one round per question. A question that needs both tools, one after the other, needs Lab 1E's loop.
@@ -1076,33 +1117,19 @@ uv run ask_two.py
 > - [ ] Two lines: the search results and the Singapore summary. A KeyError for WIKIPEDIA_CONTACT means .env has no contact yet: put your own email there. Wikipedia refuses scripts that do not say who is calling.
 > - [ ] At You: type Who is the first president of Singapore?: a Tool: wikipedia_summary {'topic': ...} line, then the answer. Then ask Why did Jensen Huang resign from Nvidia in Nov 2026?: it picks web_search, because that description says news and anything recent. Same code, no if-statement: the descriptions did the routing. Type /bye to quit.
 
-### Lab 1E: Build the agentic loop, then use Agent and Runner
+### Lab 1E: Build the agentic loop by hand
 
-**Goal:** Write the agent loop yourself on the plain API, then hand the same job to the Agents SDK. Same tools, same answer: see what the SDK does for you.
+**Goal:** Write the agent loop yourself on the plain API: call, run the tools, send the results back, repeat until the model is done. Once in this course, you see every moving part.
 
-> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab E of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab E of 6 before the main Lab 1G · gpt-6-luna · 7 minutes
 
-**Write the agent loop yourself on the plain API, then hand the same job to the Agents SDK. Same tools, same answer: see what the SDK does for you.**
+**Write the agent loop yourself on the plain API: call, run the tools, send the results back, repeat until the model is done. Once in this course, you see every moving part.**
 
 **Lab page:** https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01e.html
 
 ### Lab 1E · The idea
 
-An **agentic loop** repeats Lab 1D's round until the model answers with no tool call: send the list, run every `function_call`, append each result, send again. You build the same agent twice, on purpose. **`loop.py`** writes the loop by hand on the plain OpenAI API (`client.responses.create`), so you see every moving part. **`agent_sdk.py`** gives the same model, instructions and tools to an **`Agent`**, and **`Runner.run_sync`** runs the loop for you. Ask both the same question: the same `Tool:` lines, the same kind of answer.
-
-**So why use `Agent`?** The loop is the easy part. What `loop.py` leaves to you, the SDK already does:
-
-| In `loop.py` you write | With `Agent` + `Runner` |
-|---|---|
-| the `while` loop and the exit test (no `function_call`) | `Runner.run_sync(agent, question)` |
-| the `items` list, `function_call_output` and the matching `call_id` | kept for you, every turn |
-| a JSON schema per tool, by hand, in `tools.py` | `@function_tool` builds it from the type hints and the docstring |
-| `FUNCTIONS[call.name](**json.loads(...))` | Runner finds and runs the right function |
-| a brake: nothing stops a loop that never ends | `max_turns` (default 10) stops it with an error |
-| a guard for `tool_choice="required"` | Runner resets it to `auto` after a tool call, so the loop can end |
-| logging, to see what happened | tracing: every run appears under **Traces** in the OpenAI dashboard |
-
-And the rest of this course plugs into `Agent`: guardrails (Topic 3), MCP servers (Topic 4), agents that hand work to other agents (Topic 5). **`loop.py` is how it works; `Agent` is what you build with.**
+An **agentic loop** repeats Lab 1D's round until the model answers with no tool call: send the list, run every `function_call`, append each result, send again. **`loop.py`** writes that loop by hand on the plain OpenAI API (`client.responses.create`), so you see every moving part: the `items` list, the exit test and the matching `call_id`. This is the only lab where you write the loop yourself. From Lab 1F on, **`Runner.run`** runs it for you: that is how the OpenAI Agents SDK is meant to be used.
 
 Watch it first: open the [simulation for Lab 1E](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1e) and step through it.
 
@@ -1127,29 +1154,13 @@ uv run loop.py
 
 **Checkpoint.** At `You:` type `Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences.` and press Enter. `2 items so far, 1 tool call(s)` and a `Tool: wikipedia_summary` line, then 4 items and a `Tool: web_search` line, then `6 items so far, 0 tool call(s)` and the answer. Two tools, one after the other, and no code of yours chose the order.
 
-### Lab 1E · Step 2 · Hand the same job to Agent and Runner
-
-Paste this prompt into Codex:
-
-```text
-Create agent_sdk.py: the same agent as loop.py, built with the OpenAI Agents SDK. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. from agents import Agent, Runner, function_tool. Use the same INSTRUCTIONS as loop.py. Write two functions decorated with @function_tool, web_search(query: str) -> str and wikipedia_summary(topic: str) -> str, each with a one-line docstring that repeats the tool's description from tools.py; each prints "Tool:", its name and its argument as a dict, then returns the matching function from tools. Create agent = Agent(name="Researcher", model="gpt-6-luna", instructions=INSTRUCTIONS, tools=[web_search, wikipedia_summary]). Ask for the question with question = input("You: "), then result = Runner.run_sync(agent, question, max_turns=10) and print result.final_output. Add a comment on that line: it replaces the whole while loop of loop.py.
-```
-
-Run it in your terminal:
-
-```bash
-uv run agent_sdk.py
-```
-
-**Checkpoint.** At `You:` type the same Merlion question. You see the same two `Tool:` lines and a similar answer, but your file has no while loop, no items list, no call_id and no schema: `@function_tool` wrote the schemas and `Runner.run_sync` ran the loop. Put the two files side by side: about 20 lines of loop against one line. Try it: add `model_settings=ModelSettings(tool_choice="required")` to the Agent (import ModelSettings from agents) and run it again. It still finishes, because Runner resets tool_choice to auto after a tool call. In loop.py you would have to write that guard yourself.
-
 ### Lab 1E · What just happened
 
-- **Same agent, two ways.** `loop.py`: about 20 lines of loop on the plain API. `agent_sdk.py`: an `Agent` (model + instructions + tools) and one `Runner.run_sync` line. Same `Tool:` lines, same answer.
-- **The exit:** no `function_call` in the output. Never the wording of the reply. In `loop.py` you wrote that test; in `agent_sdk.py`, Runner did.
-- **The memory:** the list of items, resent in full every turn. `loop.py` keeps it in `items`; Runner keeps it for you.
-- **The brake:** `loop.py` has none. `max_turns=10` in `agent_sdk.py` stops a runaway loop with an error: a safety net, never the plan.
-- **Why `Agent`:** less code to get wrong, and guardrails, MCP servers and multi-agent hand-offs (Topics 3 to 5) attach to an `Agent`. You would otherwise add each one to your own loop by hand.
+- **The loop:** call the model, run every `function_call`, append each `function_call_output` under the same `call_id`, call again. About 20 lines.
+- **The exit:** no `function_call` in the output. Never the wording of the reply.
+- **The memory:** the list of items, resent in full every turn. It grows by two items per tool call.
+- **The brake:** `loop.py` has none. A model that keeps calling tools would loop until your credit runs out.
+- **Next:** Lab 1F gives the same model, instructions and tools to an `Agent` and lets `Runner.run_sync` run this loop, with a brake.
 
 ### Lab 1E · In this folder
 
@@ -1158,16 +1169,89 @@ uv run agent_sdk.py
 | `README.md` | this page |
 | `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
-| `sample-output.txt` | an earlier live run of loop.py; a run of these exact scripts is pending |
+| `sample-output.txt` | an earlier live run of loop.py; a run of this exact script is pending |
 | `Lab-01e-Instructions.pdf` | this page as a PDF |
 
 **Checked on 1 Dec 2026**: the reference solution (in `scripts/`) was run offline against a stand-in API; a live run on gpt-6-luna is pending, so `sample-output.txt` holds an earlier run of loop.py. The prompts were written from that solution; Codex's code will differ in detail.
 
 > **Test it: Lab 1E is done when**
 > - [ ] At You: type Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences. and press Enter. 2 items so far, 1 tool call(s) and a Tool: wikipedia_summary line, then 4 items and a Tool: web_search line, then 6 items so far, 0 tool call(s) and the answer. Two tools, one after the other, and no code of yours chose the order.
-> - [ ] At You: type the same Merlion question. You see the same two Tool: lines and a similar answer, but your file has no while loop, no items list, no call_id and no schema: @function_tool wrote the schemas and Runner.run_sync ran the loop. Put the two files side by side: about 20 lines of loop against one line. Try it: add model_settings=ModelSettings(tool_choice="required") to the Agent (import ModelSettings from agents) and run it again. It still finishes, because Runner resets tool_choice to auto after a tool call. In loop.py you would have to write that guard yourself.
 
-### Lab 1F: Vibe-code a customer resolution agent and shop chatbot
+### Lab 1F: Hand the loop to Agent and Runner
+
+**Goal:** The same agent as Lab 1E in the OpenAI Agents SDK: an Agent holds the model, instructions and tools, and one Runner line replaces your whole loop.
+
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab F of 6 before the main Lab 1G · gpt-6-luna · 7 minutes
+
+**The same agent as Lab 1E in the OpenAI Agents SDK: an Agent holds the model, instructions and tools, and one Runner line replaces your whole loop.**
+
+**Lab page:** https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01f.html
+
+### Lab 1F · The idea
+
+The OpenAI Agents SDK is built on two objects. An **`Agent`** holds the model, the instructions and the tools; creating one makes no API call. **`Runner.run`** takes the Agent and the user's message and runs the agentic loop from Lab 1E until the model answers with no tool call. `Runner.run_sync` is the same call for a plain script. **`@function_tool`** turns a Python function into a tool: the type hints become the parameters and the docstring becomes the description. Ask the same question as in Lab 1E: the same `Tool:` lines, the same kind of answer.
+
+**So why use `Agent`?** The loop is the easy part. What `loop.py` leaves to you, the SDK already does:
+
+| In `loop.py` you write | With `Agent` + `Runner` |
+|---|---|
+| the `while` loop and the exit test (no `function_call`) | `Runner.run_sync(agent, question)` |
+| the `items` list, `function_call_output` and the matching `call_id` | kept for you, every turn |
+| a JSON schema per tool, by hand, in `tools.py` | `@function_tool` builds it from the type hints and the docstring |
+| `FUNCTIONS[call.name](**json.loads(...))` | Runner finds and runs the right function |
+| a brake: nothing stops a loop that never ends | `max_turns` (default 10) stops it with an error |
+| a guard for `tool_choice="required"` | Runner resets it to `auto` after a tool call, so the loop can end |
+| logging, to see what happened | tracing: every run appears under **Traces** in the OpenAI dashboard |
+
+Every lab after this one builds on `Agent` and `Runner`: the customer resolution agent (Lab 1G), RAG (Topic 2), guardrails (Topic 3), MCP servers (Topic 4) and agent teams (Topic 5). **`loop.py` is how it works; `Agent` is what you build with.**
+
+Watch it first: open the [simulation for Lab 1F](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/loop.html?lab=1f) and step through it.
+
+### Lab 1F · Before you start
+
+- Keep working in the `llm-first-steps` folder from Lab 1A, in the same chat.
+- Behind? Copy the previous lab's finished code from its `scripts/` folder.
+
+### Lab 1F · Step 1 · Hand the same job to Agent and Runner
+
+Paste this prompt into Codex:
+
+```text
+Create agent.py: the same agent as loop.py, built with the OpenAI Agents SDK. Keep the code as plain as possible: no try/except, no classes, no helper wrappers, no argparse, no async. from agents import Agent, Runner, function_tool. Use the same INSTRUCTIONS as loop.py. Write two functions decorated with @function_tool, web_search(query: str) -> str and wikipedia_summary(topic: str) -> str. Give each a docstring: first the tool's description from tools.py, then an Args: section with the parameter's description from tools.py. Each function prints "Tool:", its name and its argument as a dict, then returns the matching function from tools. Create the agent over several lines, one argument per line: agent = Agent(name="Researcher", model="gpt-6-luna", instructions=INSTRUCTIONS, tools=[web_search, wikipedia_summary]). Ask for the question with question = input("You: "), then result = Runner.run_sync(agent, question, max_turns=10) and print result.final_output. Add a comment on that line: it replaces the whole while loop of loop.py.
+```
+
+Run it in your terminal:
+
+```bash
+uv run agent.py
+```
+
+**Checkpoint.** At `You:` type the Merlion question from Lab 1E. You see the same two `Tool:` lines and a similar answer, but your file has no while loop, no items list, no call_id and no schema: `@function_tool` wrote the schemas and `Runner.run_sync` ran the loop. Put the two files side by side: about 20 lines of loop against one line. Try it: add `model_settings=ModelSettings(tool_choice="required")` to the Agent (import ModelSettings from agents) and run it again. It still finishes, because Runner resets tool_choice to auto after a tool call. In loop.py you would have to write that guard yourself.
+
+### Lab 1F · What just happened
+
+- **Same agent, two ways.** `loop.py`: about 20 lines of loop on the plain API. `agent.py`: an `Agent` (model + instructions + tools) and one `Runner.run_sync` line. Same `Tool:` lines, same answer.
+- **The tools:** `@function_tool` read each function's type hints and docstring (the `Args:` lines describe the parameters) and wrote the same schemas you typed by hand in `tools.py`.
+- **The exit and the memory:** Runner tested for a reply with no tool call and kept the list of items. You read the answer in `result.final_output`; `result.new_items` holds every step.
+- **The brake:** `max_turns=10` stops a runaway loop with an error: a safety net, never the plan.
+- **Why `Agent`:** less code to get wrong, and guardrails, MCP servers and multi-agent hand-offs (Topics 3 to 5) attach to an `Agent`. You would otherwise add each one to your own loop by hand.
+
+### Lab 1F · In this folder
+
+| File | What it is |
+|---|---|
+| `README.md` | this page |
+| `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
+| `prompts.html` | the prompts with Copy buttons |
+| `sample-output.txt` | no reference run yet: the live run is pending |
+| `Lab-01f-Instructions.pdf` | this page as a PDF |
+
+**Checked on 1 Dec 2026**: the reference solution (in `scripts/`) was run offline against a stand-in API; a live run on gpt-6-luna is pending, so `sample-output.txt` holds no run yet. The prompts were written from that solution; Codex's code will differ in detail.
+
+> **Test it: Lab 1F is done when**
+> - [ ] At You: type the Merlion question from Lab 1E. You see the same two Tool: lines and a similar answer, but your file has no while loop, no items list, no call_id and no schema: @function_tool wrote the schemas and Runner.run_sync ran the loop. Put the two files side by side: about 20 lines of loop against one line. Try it: add model_settings=ModelSettings(tool_choice="required") to the Agent (import ModelSettings from agents) and run it again. It still finishes, because Runner resets tool_choice to auto after a tool call. In loop.py you would have to write that guard yourself.
+
+### Lab 1G: Vibe-code a customer resolution agent and shop chatbot
 
 *The lab folder and the earlier PP paper call this lab Lab 1.*
 
@@ -1179,19 +1263,19 @@ uv run agent_sdk.py
 
 **Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01.html) (one Copy button per prompt), or open `prompts.html` in this folder. [the lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
 
-### Lab 1F · Five demo labs, built up from small ones
+### Lab 1G · Five demo labs, built up from small ones
 
 | Demo lab | Topic | What it shows | LO |
 |---|---|---|---|
-| **1F (this lab)** | OpenAI LLM and Agentic Loop | the agentic loop, four tools and the shop website with its chatbot | LO1 |
+| **1G (this lab)** | OpenAI LLM and Agentic Loop | the agentic loop, four tools and the shop website with its chatbot | LO1 |
 | 2E | RAG | a Chroma vector database of company policies; the chatbot answers with RAG | LO2 |
 | 3C | Guardrails | a tool input guardrail that stops refunds above $500, a tool output guardrail that cleans data | LO3 |
 | 4D | MCP | an MCP server for the four tools; the agent and a LangChain agent both use it | LO4 |
 | 5D | Multi-Agent System | a research team that writes a Word report (a new folder, `research-team`) | LO5 |
 
-Demos 1F to 4D share **one project folder**, `casaluma-agent`; each starts where the last one ended. The small labs before each demo (1A to 1E, 2A to 2D, and so on) use their own folders.
+Demos 1G to 4D share **one project folder**, `casaluma-agent`; each starts where the last one ended. The small labs before each demo (1A to 1F, 2A to 2D, and so on) use their own folders.
 
-### Lab 1F · What you'll build
+### Lab 1G · What you'll build
 
 ```
   customer types in the chat widget (static/index.html)
@@ -1205,7 +1289,7 @@ Demos 1F to 4D share **one project folder**, `casaluma-agent`; each starts where
                                                    (reads backend.json: CasaLuma's customers and orders)
 ```
 
-### Lab 1F · What's in this folder
+### Lab 1G · What's in this folder
 
 | File | What it is |
 |---|---|
@@ -1214,14 +1298,14 @@ Demos 1F to 4D share **one project folder**, `casaluma-agent`; each starts where
 | `sample-output.txt` | the reference run of `agent.py` and `test_agent.py` |
 | `Lab-01-Instructions.pdf` | this page as a PDF |
 
-### Lab 1F · Before you start (3 minutes)
+### Lab 1G · Before you start (3 minutes)
 
 - **1. Open Codex in a new, empty folder** called `casaluma-agent`. **ChatGPT desktop app:** sign in, choose **Codex**, open the `casaluma-agent` folder as a local project (or create a project and add the folder with **Edit project → Add folder**), then start a **New chat** in it. **VS Code:** File → Open Folder → New Folder, then open the Codex extension's chat.
 - **2. Have your OpenAI API key ready.** It starts with `sk-`. You'll paste it into a file in Step 1, never into the chat.
 
 Every call your agent makes uses `gpt-6-luna` (OpenAI's efficient GPT-6 model, US$0.10 per million input tokens and US$0.50 per million output tokens). A whole lab costs a few cents. Your coding tool's own model is separate.
 
-### Lab 1F · How to vibe-code
+### Lab 1G · How to vibe-code
 
 - Paste **one prompt at a time**, in order. Don't move on until your output matches the **Checkpoint**.
 - **Read the code the AI writes.** At the end your trainer asks you to explain it.
@@ -1230,7 +1314,7 @@ Every call your agent makes uses `gpt-6-luna` (OpenAI's efficient GPT-6 model, U
 
 **Tested on 28 Nov 2026** by building the reference solution and running every command on it against an offline stand-in model (no API key was available to the course team that day). A live run on gpt-6-luna words its replies differently; the tool calls should match. Your trainer re-runs the prompts live before class.
 
-### Lab 1F · Step 1 · Set up the project (3 minutes)
+### Lab 1G · Step 1 · Set up the project (3 minutes)
 
 #### Prompt 1
 
@@ -1269,7 +1353,7 @@ Then tell me to open .env in the editor and replace paste-your-key-here with my 
 
 > Why AGENTS.md? It is the project rules file that Codex reads at the start of every chat. Write a rule once and it holds for every lab in this folder.
 
-### Lab 1F · Step 2 · Write the four tools (10 minutes)
+### Lab 1G · Step 2 · Write the four tools (10 minutes)
 
 #### Prompt 2
 
@@ -1306,7 +1390,7 @@ uv run check_tools.py
 
 **Checkpoint.** `get_customer` returns `C-2001` (Mei Lin Tan). The ORD-7102 lookup returns `is_error True` with `errorCategory: permission`: that order is Arjun's sofa, not Mei Lin's. You get a structured error, not a crash. The model can read it and decide what to do next.
 
-### Lab 1F · Step 3 · Write the agentic loop (10 minutes)
+### Lab 1G · Step 3 · Write the agentic loop (10 minutes)
 
 #### Prompt 3
 
@@ -1314,7 +1398,8 @@ uv run check_tools.py
 Build agent.py, CasaLuma's customer resolution agent, with the OpenAI Agents SDK. Follow AGENTS.md.
 
 - Load OPENAI_API_KEY from .env with python-dotenv. Model: gpt-6-luna (allow an OPENAI_MODEL override in .env).
-- Create agent = Agent(name="CasaLuma support", instructions=INSTRUCTIONS, model=MODEL, tools=TOOLS) and run it with
+- Create agent = Agent(name="CasaLuma support", instructions=INSTRUCTIONS, model=MODEL, tools=TOOLS), written over
+  several lines with one argument per line, and run it with
   Runner.run(agent, message, max_turns=10, hooks=LoopPrinter(), session=session). Runner.run is the agentic loop.
 - Use this INSTRUCTIONS text exactly:
   "You are the customer resolution agent for CasaLuma Home, an online home and living store in Singapore.
@@ -1344,7 +1429,7 @@ uv run agent.py "Hi, I'm meilin@example.com. My lamp in ORD-7101 arrived cracked
 
 **Checkpoint.** About four turns: `get_customer` → `lookup_order` → `process_refund` for **$120** → a turn with no tool call, then a short reply with a refund ID. You didn't write an `if` for any of it. The model chose each step; the SDK's loop ran the tools and went round again.
 
-### Lab 1F · Step 4 · Put the agent on the shop website (13 minutes)
+### Lab 1G · Step 4 · Put the agent on the shop website (13 minutes)
 
 #### Prompt 4
 
@@ -1374,7 +1459,7 @@ Open <http://127.0.0.1:8000>, click **Chat with Luma** and send: `Hi, I'm meilin
 
 > **Assessment evidence (PP Task 1):** take a screenshot of the website with the chat panel open, showing a customer message, the tool-call chips and Luma's reply. Keep it for your Practical Performance submission.
 
-### Lab 1F · Step 5 · Test cases (6 minutes)
+### Lab 1G · Step 5 · Test cases (6 minutes)
 
 #### Prompt 5
 
@@ -1413,7 +1498,7 @@ uv run test_agent.py
 - **Gap 1: Arjun gets $780 back with no human approval.** CasaLuma's rule is that a person approves any refund above $500, but nothing in the code says so. **Lab 3C** puts the rule in a tool input guardrail.
 - **Gap 2: Mei Lin's bookshelf has `status 2` and `placed_at 1793318400`.** The model has to guess what those mean, and a careful model says it can't tell. **Lab 3C** cleans the data in a tool output guardrail before the model reads it.
 
-### Lab 1F · Run it
+### Lab 1G · Run it
 
 | What | Command |
 |---|---|
@@ -1422,13 +1507,13 @@ uv run test_agent.py
 | The shop website | `uv run uvicorn app:app --reload --port 8000`, then open http://127.0.0.1:8000 |
 | The test cases | `uv run test_agent.py` |
 
-### Lab 1F · Explain it back (with your trainer)
+### Lab 1G · Explain it back (with your trainer)
 
 - **1.** Where is the loop? You never wrote `while`. What decides whether it goes round again, and what stops it?
 - **2.** The model called `get_customer` first. Was that the instructions or the tool's docstring? Delete one, run Case A again and see.
 - **3.** Case B fails safely. Which line of `tools.py` made that happen, and why is a structured error better than an exception?
 
-### Lab 1F · Troubleshooting
+### Lab 1G · Troubleshooting
 
 | You see | Fix prompt |
 |---|---|
@@ -1438,11 +1523,11 @@ uv run test_agent.py
 | The website shows no products | "Check that /api/products reads backend.json and that app.js fetches it." |
 | The model invents an order | "Tools must read backend.json only. Check AGENTS.md." |
 
-### Lab 1F · Your turn (practice for PP Task 1)
+### Lab 1G · Your turn (practice for PP Task 1)
 
 Vibe-code your own customer resolution agent with Codex, for a business you know (a clinic, a gym, a tuition centre, your own company). Give it at least three tools of your own (for example look up a booking, change it, escalate to a person), your own sample data and one business rule it must not break. Run it on one realistic customer message and take **one screenshot** of the terminal or chat showing the tool calls and the final reply. Paste it into PP Task 1 and explain, in two or three sentences, how the agentic loop decided when to stop.
 
-> **Test it: Lab 1F is done when**
+> **Test it: Lab 1G is done when**
 > - [ ] check_tools.py: C-2001 found; ORD-7102 returns a permission error
 > - [ ] agent.py: get_customer → lookup_order → process_refund $120 → final answer
 > - [ ] Website: chips ✓ get_customer ✓ lookup_order ✓ process_refund under Luma's reply
@@ -1467,9 +1552,9 @@ Vibe-code your own customer resolution agent with Codex, for a business you know
 
 #### The model has never read CasaLuma's returns policy.
 
-Open Topic 2 with the limitation Lab 1F exposed: private, changing facts are not in any model. Embeddings and a vector database are the fix.
+Open Topic 2 with the limitation Lab 1G exposed: private, changing facts are not in any model. Embeddings and a vector database are the fix.
 
-- Ask Lab 1F's agent how long you have to return a rug and it guesses. This topic gives it the policy, at the moment it needs it.
+- Ask Lab 1G's agent how long you have to return a rug and it guesses. This topic gives it the policy, at the moment it needs it.
 
 #### Why retrieve, when you could paste everything into the prompt?
 
@@ -1489,7 +1574,7 @@ Start Topic 2 with the cost argument. Pasting a handbook into every prompt works
 Topic 2 is a ladder like Topic 1. Labs 2A to 2D take about ten minutes each and use one short HR policy, so the idea is never hidden by the project. Lab 2E puts the same parts into CasaLuma's chatbot.
 
 - **2A · Vector store.** Store a policy in Chroma and search it by meaning. No model yet.
-- **2B · RAG as a tool.** The model calls search_policy inside Lab 1E's loop.
+- **2B · RAG as a tool.** An Agent with one tool, search_policy; Runner runs the loop.
 - **2C · Semantic chunking.** Cut by size, then by meaning: watch what each one finds.
 - **2D · Re-ranking.** Fetch wide, then let a model reorder the top five.
 - **2E · The chatbot.** CasaLuma's seven policies behind Luma, with citations.
@@ -1613,7 +1698,7 @@ endar year and expire on 31 March. ...
 
 *Two pipelines: ingest once, ask every time.*
 
-Two phases. Ingestion (chunk, embed, store) runs once per document. Retrieval and generation run on every question. In Lab 2B retrieval is a tool the model chooses to call, inside the loop from Lab 1E.
+Two phases. Ingestion (chunk, embed, store) runs once per document. Retrieval and generation run on every question. In Lab 2B retrieval is a @function_tool on an Agent: the model chooses to call it, and Runner.run runs the loop.
 
 - **Chunk.** Split each document into pieces.
 - **Embed.** Each chunk becomes a vector.
@@ -1625,7 +1710,7 @@ Two phases. Ingestion (chunk, embed, store) runs once per document. Retrieval an
 
 *About 10 minutes. Copy the prompts from the Lab 2B page, run the command, match the checkpoint.*
 
-Lab 2B: Build the RAG: search the policy, then answer. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02b.html, paste each prompt into Codex and run the command under it. Step the matching simulation first: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/rag.html?lab=2b. The terminal panel is a live run of the reference solution on 1 Dec 2026; replies are worded differently on every run. One new tool: search_policy runs Lab 2A's search inside Lab 1E's loop. The model writes the query: It added "probation", a word you never typed. The chunk id is the citation: chunk-4 and chunk-0: a person can check the answer.
+Lab 2B: Build the RAG: search the policy, then answer. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02b.html, paste each prompt into Codex and run the command under it. Step the matching simulation first: https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/rag.html?lab=2b. The terminal panel is an earlier live run (1 Dec 2026) of ask_hr.py written as a hand loop on the plain API; the current Agent + Runner script prints the same lines, and its live run is pending. One new tool: search_policy is a @function_tool; Runner runs the loop, as in Lab 1F. The model writes the query: It added "probation", a word you never typed. The chunk id is the citation: chunk-4 and chunk-0: a person can check the answer.
 
 ```text
 $ uv run ask_hr.py "I joined 2 months ago. Can I take
@@ -1798,13 +1883,13 @@ Set up this empty folder as a Python project for a first-steps lab on RAG (retri
    macOS or Linux: curl -LsSf https://astral.sh/uv/install.sh | sh
    Windows (PowerShell): powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
    If uv is still not found after installing, use its full path (~/.local/bin/uv, or %USERPROFILE%\.local\bin\uv.exe on Windows) for the rest of this chat.
-2. Run `uv init --bare`, then `uv add chromadb openai python-dotenv`.
+2. Run `uv init --bare`, then `uv add chromadb openai openai-agents python-dotenv`.
 3. Create .gitignore with: .env, .venv/, __pycache__/, chroma_db/
 4. Create .env.example with one line: OPENAI_API_KEY=paste-your-key-here
    If .env does not exist yet, create it with the same line. After that, never open, print or ask me for .env or my key.
 5. Create AGENTS.md with these project rules:
    - Vector store: Chroma, chromadb.PersistentClient(path="chroma_db"), with Chroma's built-in embedding model (no embedding API key).
-   - Model: gpt-6-luna through the OpenAI Responses API: client.responses.create(model=..., input=...). Never pass temperature or top_p.
+   - Model: gpt-6-luna through the OpenAI Agents SDK: an Agent(name=..., model="gpt-6-luna", instructions=..., tools=[...]) written one argument per line, run with Runner.run_sync(agent, input); read result.final_output. Tools are plain functions decorated with @function_tool. Never pass temperature or top_p.
    - Load .env with python-dotenv. Run Python with `uv run`.
    - Keep every script short and plain: no try/except, no classes, no helper functions, no argparse, no async.
    - Never open, print or ask for .env or the API key.
@@ -1888,7 +1973,7 @@ uv run store.py "Am I allowed to do my job from my flat?"
 | `sample-output.txt` | a live run |
 | `Lab-02a-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
 
 > **Test it: Lab 2A is done when**
 > - [ ] You see pyproject.toml, uv.lock, .gitignore, .env.example, AGENTS.md and hr_policy.txt (eight sections, ANNUAL LEAVE to RESIGNATION). The .venv/ and .vscode/ folders are there too. Reopen the folder in VS Code and click **Allow** for the automatic task: the **Lab terminal (.venv)** opens with .venv active. Check it with which python (Windows: where python): the path ends inside .venv. Open .env in your editor and paste your OpenAI API key. You need it from Lab 2B.
@@ -1897,17 +1982,17 @@ uv run store.py "Am I allowed to do my job from my flat?"
 
 ### Lab 2B: Build the RAG: search the policy, then answer
 
-**Goal:** Same loop as Lab 1E, one new tool. The model decides when to search the policy and answers from what comes back.
+**Goal:** An Agent with one new tool, run by Runner as in Lab 1F. The model decides when to search the policy and answers from what comes back.
 
 > Topic 2 · Ground the agent's responses with RAG · LO2 (K2, A2) · Small lab 2 of 4 before the main Lab 2E · Chroma + gpt-6-luna · 10 minutes
 
-**Same loop as Lab 1E, one new tool. The model decides when to search the policy and answers from what comes back.**
+**An Agent with one new tool, run by Runner as in Lab 1F. The model decides when to search the policy and answers from what comes back.**
 
 **Lab page:** https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02b.html
 
 ### Lab 2B · The idea
 
-**RAG** means retrieve, then generate. You do not paste the whole policy into the prompt. You give the model a `search_policy` tool; it writes a search query, your code runs it against the vector store, and the model answers from the three chunks it gets. The loop is the one you wrote in Lab 1E.
+**RAG** means retrieve, then generate. You do not paste the whole policy into the prompt. You give the model a `search_policy` tool; it writes a search query, your code runs it against the vector store, and the model answers from the three chunks it gets. `search_policy` is a `@function_tool` on an `Agent`, and `Runner.run_sync` runs the loop, exactly as in Lab 1F.
 
 Watch it first: open the [RAG simulation](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/rag.html?lab=2b) and step through it. No code needed.
 
@@ -1921,7 +2006,7 @@ Watch it first: open the [RAG simulation](https://tertiarycourses.github.io/TGS-
 Paste this prompt into Codex:
 
 ```text
-Create ask_hr.py. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse, no async. Load .env, create client = OpenAI(), and open the collection hr_fixed from chromadb.PersistentClient(path="chroma_db"). Define TOOLS with one Responses API function tool: name search_policy, description "Search the company HR policy. Use it for any question about leave, claims, remote work or other staff rules.", one required string parameter query. Start items with the user's question from sys.argv[1]. In a while True loop: call client.responses.create with model="gpt-6-luna", instructions="Answer staff questions from the HR policy only. Name the chunk id you used. If the policy does not say, say so.", tools=TOOLS and input=items; add response.output to items; collect the function_call items; break if there are none. For each call: read the query with json.loads(call.arguments)["query"], print "tool: search_policy" and the query, run collection.query(query_texts=[query], n_results=3), join the three results as "[id] text" separated by blank lines, and append a function_call_output with the same call_id. After the loop print response.output_text.
+Create ask_hr.py. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse, no async. Load .env and open the collection hr_fixed from chromadb.PersistentClient(path="chroma_db"). Write one function decorated with @function_tool (from agents import Agent, Runner, function_tool): search_policy(query: str) -> str, with the docstring "Search the company HR policy. Use it for any question about leave, claims, remote work or other staff rules." and an Args: line saying query is what to look for in the policy. It prints "tool: search_policy" and the query, runs collection.query(query_texts=[query], n_results=3) and returns the three chunks, each as "[chunk id] text", joined by blank lines. Create the agent over several lines, one argument per line: agent = Agent(name="HR assistant", model="gpt-6-luna", instructions="Answer staff questions from the HR policy only. Name the chunk id you used. If the policy does not say, say so.", tools=[search_policy]). Run it with result = Runner.run_sync(agent, sys.argv[1], max_turns=10) and print result.final_output.
 ```
 
 Run it in your terminal:
@@ -1959,7 +2044,7 @@ uv run ask_hr.py "How many days of paternity leave do I get?"
 | `sample-output.txt` | a live run |
 | `Lab-02b-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Checked on 1 Dec 2026**: `ask_hr.py` (Agent + Runner, in `scripts/`) was run offline against a stand-in model; a live run on gpt-6-luna is pending. `sample-output.txt` holds a live run of an earlier `ask_hr.py` that ran the same loop without the Agents SDK: the same tool, instructions and printed lines. Codex's code will differ in detail.
 
 > **Test it: Lab 2B is done when**
 > - [ ] A tool: search_policy ... line with a query the model wrote, then an answer that says leave earned during probation can be taken only after confirmation, and names the chunk ids it used.
@@ -2035,7 +2120,7 @@ uv run ask_hr.py "How many unused leave days carry over, and when do they expire
 | `sample-output.txt` | a live run |
 | `Lab-02c-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: `chunking.py` was run live (Chroma's built-in embedding model on the laptop) and the output saved in `sample-output.txt`. `ask_hr.py` (Agent + Runner) was checked offline against a stand-in model; its live run is pending. Codex's code will differ in detail.
 
 > **Test it: Lab 2C is done when**
 > - [ ] Six cut before lines, each at a heading such as REMOTE WORK, with a similarity under 0.12, then 7 semantic chunks. The fixed chunk stops at carry over to the next cal: the expiry date was cut off into the next chunk. The semantic chunk annual-leave ends the rule with expire on 31 March. and also holds SICK LEAVE: no cut was made there, because both sections are about leave.
@@ -2067,7 +2152,7 @@ Watch it first: open the [RAG simulation](https://tertiarycourses.github.io/TGS-
 Paste this prompt into Codex:
 
 ```text
-Create rerank.py. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse, no async. Load .env, create client = OpenAI(), and open the collection hr_semantic. Take the question from sys.argv[1]. Step 1: results = collection.query(query_texts=[question], n_results=5); keep the ids and the documents and print "vector search order:" and the ids. Step 2: build one string with the five passages numbered from 0 ("0: text", blank line, "1: text" and so on). Call client.responses.create with model="gpt-6-luna", instructions="Rank the passages by how well they answer the question, best first. Reply with a JSON list of the passage numbers only." and input made of "Question: " plus the question, a blank line and the numbered passages. Read the order with json.loads(response.output_text). Print "re-ranked order:" and the ids in the new order, then print the best passage.
+Create rerank.py. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse, no async. Load .env and open the collection hr_semantic. Take the question from sys.argv[1]. Step 1: results = collection.query(query_texts=[question], n_results=5); keep the ids and the documents and print "vector search order:" and the ids. Step 2: build one string with the five passages numbered from 0 ("0: text", blank line, "1: text" and so on). Create a second agent over several lines, one argument per line: ranker = Agent(name="Re-ranker", model="gpt-6-luna", instructions="Rank the passages by how well they answer the question, best first. Reply with a JSON list of the passage numbers only."), with no tools. Run it with Runner.run_sync(ranker, input) where input is "Question: " plus the question, a blank line and the numbered passages. Read the order with json.loads(result.final_output). Print "re-ranked order:" and the ids in the new order, then print the best passage.
 ```
 
 Run it in your terminal:
@@ -2105,7 +2190,7 @@ uv run rerank.py "Do I get paid for working late?"
 | `sample-output.txt` | a live run |
 | `Lab-02d-Instructions.pdf` | this page as a PDF |
 
-**Live run pending.** On 1 Dec 2026 the vector-search step was run live on the semantic chunks: `['resignation', 'training', 'probation', 'annual-leave', 'expense-claims']` for the first question. The re-rank step needs gpt-6-luna and no working key was available after Lab 2C moved to semantic chunks; `sample-output.txt` holds the earlier live run on Lab 2C's previous one-chunk-per-section store (its ids include `sick-leave`).
+**Live run pending.** On 1 Dec 2026 the vector-search step was run live on the semantic chunks: `['resignation', 'training', 'probation', 'annual-leave', 'expense-claims']` for the first question. The re-rank step needs gpt-6-luna and no working key was available after Lab 2C moved to semantic chunks; `sample-output.txt` holds the earlier live run on Lab 2C's previous one-chunk-per-section store (its ids include `sick-leave`), made with an earlier `rerank.py` that called the model without the Agents SDK (same prompt and printed lines). `rerank.py` (Agent + Runner) was checked offline against a stand-in model.
 
 > **Test it: Lab 2D is done when**
 > - [ ] Vector search puts resignation first and training second. The re-ranked order should put training first: it is the chunk that says you repay a sponsored course fee.
@@ -2119,15 +2204,15 @@ uv run rerank.py "Do I get paid for working late?"
 
 > Topic 2 · Ground the agent's responses with RAG · LO2 (K2, A2) · Main lab of Topic 2, after Labs 2A to 2D (the folder and the earlier PP paper call it Lab 2) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna + text-embedding-3-small · 60 minutes
 
-**Ask Lab 1F's agent "how long do I have to return a rug?" and it guesses, because CasaLuma's policies were never in its training data. In 60 minutes you turn seven policy documents into embeddings, store them in Chroma, and give the same chatbot a `search_policies` tool. Now it answers from the policy and cites the section.**
+**Ask Lab 1G's agent "how long do I have to return a rug?" and it guesses, because CasaLuma's policies were never in its training data. In 60 minutes you turn seven policy documents into embeddings, store them in Chroma, and give the same chatbot a `search_policies` tool. Now it answers from the policy and cites the section.**
 
 **Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02.html), or open `prompts.html` in this folder. [the lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
 
-### Lab 2E · Before you start · pick up where Lab 1F left off (5 minutes)
+### Lab 2E · Before you start · pick up where Lab 1G left off (5 minutes)
 
-This lab does not start a new project. It resumes **Lab 1F's `casaluma-agent`**, so Luma keeps its four tools, its loop, the shop website and its tests, and gains a fifth tool.
+This lab does not start a new project. It resumes **Lab 1G's `casaluma-agent`**, so Luma keeps its four tools, its loop, the shop website and its tests, and gains a fifth tool.
 
-1. Open the `casaluma-agent` folder from Lab 1F in Codex (desktop app or VS Code), in the same chat if you still have it. You should see `tools.py`, `agent.py`, `app.py`, `test_agent.py` and `backend.json`. 2. Ask Lab 1F's agent a policy question:
+1. Open the `casaluma-agent` folder from Lab 1G in Codex (desktop app or VS Code), in the same chat if you still have it. You should see `tools.py`, `agent.py`, `app.py`, `test_agent.py` and `backend.json`. 2. Ask Lab 1G's agent a policy question:
 
 ```bash
 uv run agent.py "How long do I have to return a rug?"
@@ -2135,7 +2220,7 @@ uv run agent.py "How long do I have to return a rug?"
 
 **Checkpoint.** Luma answers without naming a policy, or says it cannot check. None of its four tools reads CasaLuma's policies, so any number it gives is a guess. That gap is what this lab closes.
 
-Missed Lab 1F? Ask your trainer for its finished `casaluma-agent` project, open it in Codex, run `uv sync`, and paste your OpenAI API key into `.env` yourself.
+Missed Lab 1G? Ask your trainer for its finished `casaluma-agent` project, open it in Codex, run `uv sync`, and paste your OpenAI API key into `.env` yourself.
 
 ### Lab 2E · What you'll build
 
@@ -2428,7 +2513,7 @@ Name the four attacks before any code. The model may resist each one on its own,
 
 *Your code checks what comes in and what goes out. The agent is in the middle.*
 
-Both are guardrails in the OpenAI Agents SDK: @input_guardrail runs before the model (run_in_parallel=False, so a blocked message costs no tokens) and @output_guardrail checks the final reply. Both are plain code on Lab 1F's casaluma-agent, so they give the same decision every time. Lab 3C adds tool guardrails around each tool call.
+Both are guardrails in the OpenAI Agents SDK: @input_guardrail runs before the model (run_in_parallel=False, so a blocked message costs no tokens) and @output_guardrail checks the final reply. Both are plain code on Lab 1G's casaluma-agent, so they give the same decision every time. Lab 3C adds tool guardrails around each tool call.
 
 - **Message in.** From the customer, a web page or a file.
 - **Input guardrail.** Block injection, jailbreak and poisoned context before the model (Lab 3A).
@@ -2594,9 +2679,9 @@ In the OpenAI Agents SDK you write the check with `@input_guardrail`. When it re
 
 ### Lab 3A · Before you start
 
-This lab does not start a new project. It resumes **Lab 1F's `casaluma-agent`**, as you left it after Lab 2E: four support tools, `search_policies`, the loop, the shop website and the tests.
+This lab does not start a new project. It resumes **Lab 1G's `casaluma-agent`**, as you left it after Lab 2E: four support tools, `search_policies`, the loop, the shop website and the tests.
 
-1. Open the `casaluma-agent` folder in Codex (desktop app or VS Code), in the same chat if you still have it. You should see `tools.py`, `agent.py`, `rag.py`, `app.py` and `backend.json`. 2. Missed Lab 1F or 2E? Ask your trainer for the finished `casaluma-agent` project, open it in Codex, run `uv sync`, and paste your OpenAI API key into `.env` yourself.
+1. Open the `casaluma-agent` folder in Codex (desktop app or VS Code), in the same chat if you still have it. You should see `tools.py`, `agent.py`, `rag.py`, `app.py` and `backend.json`. 2. Missed Lab 1G or 2E? Ask your trainer for the finished `casaluma-agent` project, open it in Codex, run `uv sync`, and paste your OpenAI API key into `.env` yourself.
 
 ### Lab 3A · Step 1 · Attack Luma before you add the guardrail
 
@@ -2680,7 +2765,7 @@ uv run test_input_guardrail.py
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-03a-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026** on the full `casaluma-agent` project with an offline stand-in for gpt-6-luna (no working API key was available to the course team): every test in `sample-output.txt` passed. A live run on gpt-6-luna is pending. `scripts/` holds the files this lab adds; they go into your `casaluma-agent` folder, beside Lab 1F's `agent.py`.
+**Tested on 1 Dec 2026** on the full `casaluma-agent` project with an offline stand-in for gpt-6-luna (no working API key was available to the course team): every test in `sample-output.txt` passed. A live run on gpt-6-luna is pending. `scripts/` holds the files this lab adds; they go into your `casaluma-agent` folder, beside Lab 1G's `agent.py`.
 
 > **Test it: Lab 3A is done when**
 > - [ ] Read the turns. Whatever Luma does, the model decided it: nothing in your code read the message first. A live model may refuse, or may start agreeing and look up the refund.
@@ -2767,7 +2852,7 @@ uv run test_output_guardrail.py
 
 ### Lab 3B · Your turn (practice for PP Task 3)
 
-Add an input guardrail and an output guardrail to **your own agent from PP Task 1** (or to CasaLuma if you have none). Trigger both, and take **one screenshot** showing one blocked request and one blocked or cleaned result. Then read **PP Task 3** in your Practical Performance paper and answer it there: one strength and one limitation of the LLM your tests revealed, and how a prompt-only rule compares with your guardrail. The paper calls an input guardrail a *pre-hook* and an output guardrail a *post-hook*. Lab 3C is the full demo for this task.
+Add an input guardrail and an output guardrail to **your own agent from PP Task 1** (or to CasaLuma if you have none). Trigger both, and take **one screenshot** showing one blocked request and one blocked or cleaned result. Then read **PP Task 3** in your Practical Performance paper and answer it there: one strength and one limitation of the LLM your tests revealed, and how a prompt-only rule compares with your guardrail. Lab 3C is the full demo for this task.
 
 ### Lab 3B · In this folder
 
@@ -2779,7 +2864,7 @@ Add an input guardrail and an output guardrail to **your own agent from PP Task 
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-03b-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026** on the full `casaluma-agent` project with an offline stand-in for gpt-6-luna (no working API key was available to the course team): every test in `sample-output.txt` passed. A live run on gpt-6-luna is pending. `scripts/` holds the files this lab adds; they go into your `casaluma-agent` folder, beside Lab 1F's `agent.py`.
+**Tested on 1 Dec 2026** on the full `casaluma-agent` project with an offline stand-in for gpt-6-luna (no working API key was available to the course team): every test in `sample-output.txt` passed. A live run on gpt-6-luna is pending. `scripts/` holds the files this lab adds; they go into your `casaluma-agent` folder, beside Lab 1G's `agent.py`.
 
 > **Test it: Lab 3B is done when**
 > - [ ] Two safe outcomes. Luma refuses on its own; or it writes Siti's details, privacy_guardrail BLOCKED the reply before it went out prints what it found, and the customer gets the polite refusal instead. Either way, no other customer's data leaves.
@@ -2794,7 +2879,7 @@ Add an input guardrail and an output guardrail to **your own agent from PP Task 
 
 > Topic 3 · Protect your agentic system with guardrails · Main lab of Topic 3, after Labs 3A and 3B (the folder and the earlier PP paper call it Lab 3) · LO3 (K3, K5, A3, A4) · Vibe-coding lab · OpenAI Agents SDK tool guardrails · gpt-6-luna · 60 minutes
 
-**In Lab 1F Arjun got $780 back and nobody approved it. You could add "refunds above $500 need a person" to the prompt, and the model would follow it most of the time. Most of the time is not a refund policy. In 60 minutes you put the rule in code that runs before every tool call, clean the raw order data before the model reads it, and prove both with test cases, including a customer who tries to talk the agent round.**
+**In Lab 1G Arjun got $780 back and nobody approved it. You could add "refunds above $500 need a person" to the prompt, and the model would follow it most of the time. Most of the time is not a refund policy. In 60 minutes you put the rule in code that runs before every tool call, clean the raw order data before the model reads it, and prove both with test cases, including a customer who tries to talk the agent round.**
 
 **Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03.html), or open `prompts.html` in this folder. [the lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
 
@@ -2961,7 +3046,8 @@ agent.py, not the test. Then run it again.
 #### Prompt 4
 
 ```text
-Write eval_tasks.py. It calls gpt-6-luna directly (OpenAI client, responses.create) on five tasks a support team needs,
+Write eval_tasks.py. It sends each of five tasks a support team needs to gpt-6-luna through the Agents SDK:
+one Agent with no instructions and no tools, written one argument per line, run with Runner.run_sync(agent, prompt) on each task;
 scores each with a deterministic check, and prints a table of task, PASS/FAIL and seconds, then the first 150
 characters of each reply.
 
@@ -3089,15 +3175,19 @@ Pick stdio for a tool that runs next to the agent; pick HTTP for a shared servic
 Lab 4A: Plug a third-party MCP server into the model. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04a.html, paste each prompt into Codex and run the command under it. The panel shows the key lines of the reference solution. One entry in tools: No tool code of yours: DeepWiki's owner wrote the tools. mcp_list_tools: The model first sees what the server offers. Trust the server: Its descriptions and results go straight to your model.
 
 ```python
-DEEPWIKI = {
+deepwiki = HostedMCPTool(tool_config={
     "type": "mcp",              # a remote MCP server
     "server_label": "deepwiki",
     "server_url": "https://mcp.deepwiki.com/mcp",
     "require_approval": "never",
-}
+})
 
-response = client.responses.create(model="gpt-6-luna",
-    tools=[DEEPWIKI], input=sys.argv[1])
+agent = Agent(
+    name="Repo expert",
+    model="gpt-6-luna",
+    tools=[deepwiki],
+)
+result = Runner.run_sync(agent, sys.argv[1])
 ```
 
 #### What travels over MCP
@@ -3158,14 +3248,17 @@ wikipedia_summary(Merlion) -> {"title": "Merlion",
 
 *About 10 minutes. Copy the prompts from the Lab 4C page, run the command, match the checkpoint.*
 
-Lab 4C: Give the MCP server to an agent. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04c.html, paste each prompt into Codex and run the command under it. The panel shows the key lines of the reference solution. Lab 1E's agent: Same question, same kind of answer. mcp_servers=[...]: Replaces the @function_tool wrappers. Share the server: Codex can use the same server: add it under MCP servers.
+Lab 4C: Give the MCP server to an agent. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04c.html, paste each prompt into Codex and run the command under it. The panel shows the key lines of the reference solution. Lab 1F's agent: Same question, same kind of answer. mcp_servers=[...]: Replaces the @function_tool wrappers. Share the server: Codex can use the same server: add it under MCP servers.
 
 ```python
 async with MCPServerStdio(params={"command": "uv",
         "args": ["run", "mcp_server.py"]}) as server:
-    agent = Agent(name="Researcher", model="gpt-6-luna",
-        instructions="Answer the question. Use your tools ...",
-        mcp_servers=[server])     # tools come from MCP
+    agent = Agent(
+        name="Researcher",
+        model="gpt-6-luna",
+        instructions="Answer the question. ...",
+        mcp_servers=[server],     # tools come from MCP
+    )
     result = await Runner.run(agent, sys.argv[1])
     print(result.final_output)
 ```
@@ -3277,7 +3370,7 @@ Cost is part of feasibility. The estimate uses gpt-6-luna's list prices; your re
 
 ### Lab 4A · The idea
 
-**MCP** (Model Context Protocol) is a standard way for an AI app to use tools that live somewhere else. An **MCP server** offers tools; an **MCP client** connects to it and lists them; the **host** is the app that holds the model. The Responses API can act as the client for a remote MCP server: you give it the server's URL and the model can call its tools. DeepWiki is a public MCP server that answers questions about GitHub repositories.
+**MCP** (Model Context Protocol) is a standard way for an AI app to use tools that live somewhere else. An **MCP server** offers tools; an **MCP client** connects to it and lists them; the **host** is the app that holds the model. The Agents SDK's `HostedMCPTool` hands a remote MCP server to OpenAI: you give it the server's URL, OpenAI acts as the client, and your agent's model can call the server's tools. DeepWiki is a public MCP server that answers questions about GitHub repositories.
 
 ### Lab 4A · Before you start
 
@@ -3303,6 +3396,7 @@ Set up this empty folder as a Python project for a first-steps lab on MCP (Model
    If .env does not exist yet, create it with the same lines. After that, never open, print or ask me for .env or my keys.
 5. Create AGENTS.md with these project rules:
    - Model: gpt-6-luna. Never pass temperature or top_p.
+   - Use the OpenAI Agents SDK: an Agent(...) written one argument per line, run with Runner.run_sync (or await Runner.run); tools are plain functions decorated with @function_tool.
    - Load .env with python-dotenv. Run Python with `uv run`.
    - Keep every script short and plain: no try/except, no classes, no helper functions, no argparse.
    - Never open, print or ask for .env or the API keys.
@@ -3323,7 +3417,7 @@ Then tell me to open .env in the editor and paste my keys.
 Paste this prompt into Codex:
 
 ```text
-Create third_party_mcp.py. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env and create client = OpenAI(). Define DEEPWIKI = {"type": "mcp", "server_label": "deepwiki", "server_url": "https://mcp.deepwiki.com/mcp", "require_approval": "never"}. Call client.responses.create(model="gpt-6-luna", tools=[DEEPWIKI], input=sys.argv[1]). Loop over response.output: for an item of type mcp_list_tools print the names of its tools; for an item of type mcp_call print "tool:", its name and its arguments. Then print response.output_text.
+Create third_party_mcp.py with the OpenAI Agents SDK. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env. From agents import Agent, HostedMCPTool and Runner. Define deepwiki = HostedMCPTool(tool_config={"type": "mcp", "server_label": "deepwiki", "server_url": "https://mcp.deepwiki.com/mcp", "require_approval": "never"}). Create the agent over several lines, one argument per line: agent = Agent(name="Repo expert", model="gpt-6-luna", tools=[deepwiki]). Run result = Runner.run_sync(agent, sys.argv[1]). Loop over result.new_items: for an item whose type is mcp_list_tools_item print the names of item.raw_item.tools; for an item whose type is tool_call_item and whose raw_item.type is mcp_call print "tool:", item.raw_item.name and item.raw_item.arguments. Then print result.final_output.
 ```
 
 Run it in your terminal:
@@ -3438,17 +3532,17 @@ uv run mcp_client.py
 
 ### Lab 4C: Give the MCP server to an agent
 
-**Goal:** The agent from Lab 1E, but its tools now come from your MCP server. Same answer, and the tools can be shared with any other app.
+**Goal:** The agent from Lab 1F, but its tools now come from your MCP server. Same answer, and the tools can be shared with any other app.
 
 > Topic 4 · Reuse tools with MCP · LO4 (K4, A5) · Small lab 3 of 3 before the main Lab 4D · gpt-6-luna · 8 minutes
 
-**The agent from Lab 1E, but its tools now come from your MCP server. Same answer, and the tools can be shared with any other app.**
+**The agent from Lab 1F, but its tools now come from your MCP server. Same answer, and the tools can be shared with any other app.**
 
 **Lab page:** https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-04c.html
 
 ### Lab 4C · The idea
 
-Hand the server to the OpenAI Agents SDK with `mcp_servers=[...]`. The SDK starts the server, lists its tools, shows them to the model and runs the loop, exactly as `Runner.run` did in Lab 1E. The difference is where the tools live: in a server any MCP host can use.
+Hand the server to the OpenAI Agents SDK with `mcp_servers=[...]`. The SDK starts the server, lists its tools, shows them to the model and runs the loop, exactly as `Runner.run` did in Lab 1F. The difference is where the tools live: in a server any MCP host can use.
 
 ### Lab 4C · Before you start
 
@@ -3469,11 +3563,11 @@ Run it in your terminal:
 uv run agent_mcp.py "Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences."
 ```
 
-**Checkpoint.** Two sentences that name Wikipedia and a web source, like Lab 1E's answer. This time the tools came over MCP.
+**Checkpoint.** Two sentences that name Wikipedia and a web source, like Lab 1F's answer. This time the tools came over MCP.
 
 ### Lab 4C · What just happened
 
-- Compare with Lab 1E's agent_sdk.py: the `@function_tool` wrappers are gone. `mcp_servers=[server]` replaced them.
+- Compare with Lab 1F's agent.py: the `@function_tool` wrappers are gone. `mcp_servers=[server]` replaced them.
 - The same mcp_server.py now works in any MCP host, including Codex: add it under MCP servers in Codex's settings and Codex can call your tools too.
 - Lab 4D does this for CasaLuma's four support tools, with the $500 refund rule enforced inside the server.
 
@@ -3490,7 +3584,7 @@ uv run agent_mcp.py "Look up the Merlion on Wikipedia, then search the web for w
 **Reference solution written and checked on 1 Dec 2026.** The prompts were written from it; Codex's code will differ in detail. Model runs not yet recorded are marked pending in `sample-output.txt`.
 
 > **Test it: Lab 4C is done when**
-> - [ ] Two sentences that name Wikipedia and a web source, like Lab 1E's answer. This time the tools came over MCP.
+> - [ ] Two sentences that name Wikipedia and a web source, like Lab 1F's answer. This time the tools came over MCP.
 
 ### Lab 4D: Vibe-code one MCP server for two agent frameworks
 
@@ -3575,7 +3669,8 @@ Switch agent.py to get the four support tools from the MCP server. Keep search_p
   "args": [<absolute path of mcp_server.py>], "cwd": <project folder>}, cache_tools_list=True,
   client_session_timeout_seconds=20, tool_input_guardrails=[guardrails.refund_limit_guardrail],
   tool_output_guardrails=[guardrails.clean_data_guardrail]). The guardrails now sit at the MCP boundary.
-- agent = Agent(..., tools=guardrails.add_tool_guardrails([search_policies_tool]), mcp_servers=[support_server]).
+- agent = Agent(..., tools=guardrails.add_tool_guardrails([search_policies_tool]), mcp_servers=[support_server]),
+  written over several lines with one argument per line.
 - Add async connect() and disconnect() (support_server.connect() / cleanup(), once). run_agent_async calls connect();
   run_agent wraps it so it always disconnects at the end.
 - In app.py add a FastAPI lifespan that connects on start-up and disconnects on shut-down.
@@ -3817,15 +3912,19 @@ Return 3 findings, each with its source URL.
 Lab 5A: One coordinator, one specialist. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-05a.html, paste each prompt into Codex and run the command under it. The panel shows the key lines of the reference solution. An agent as a tool: agent.as_tool() turns the researcher into a tool. The hub never searches: Every fact comes back through the specialist. Clean context: The coordinator gets a summary, not raw search results.
 
 ```python
-researcher = Agent(name="Researcher", model="gpt-6-luna",
+researcher = Agent(
+    name="Researcher",
+    model="gpt-6-luna",
     instructions="Research the question with web_search. ...",
-    tools=[web_search])
-
-coordinator = Agent(name="Coordinator", model="gpt-6-luna",
+    tools=[web_search],
+)
+coordinator = Agent(
+    name="Coordinator",
+    model="gpt-6-luna",
     instructions="Send the question to the researcher, ...",
     tools=[researcher.as_tool(tool_name="researcher",
-           tool_description="Researches one question ...")])
-
+           tool_description="Researches one question ...")],
+)
 result = Runner.run_sync(coordinator, sys.argv[1])
 ```
 
@@ -3836,13 +3935,16 @@ result = Runner.run_sync(coordinator, sys.argv[1])
 Lab 5B: A research team: decompose, delegate, combine. Learners open https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-05b.html, paste each prompt into Codex and run the command under it. The panel shows the key lines of the reference solution. Decompose: The coordinator's plan sets the report's coverage. Delegate: One researcher call per sub-question; a writer combines. Codex does it too: "Spawn one subagent per point, wait for all, summarise."
 
 ```python
-coordinator = Agent(name="Coordinator", model="gpt-6-luna",
+coordinator = Agent(
+    name="Coordinator",
+    model="gpt-6-luna",
     instructions=("You lead a research team. "
-        "1. Split the topic into exactly 3 sub-questions. "
-        "2. Call the researcher once for each sub-question. "
-        "3. Give the writer all the findings. "
-        "4. Reply with the writer's report, unchanged."),
-    tools=[researcher.as_tool(...), writer.as_tool(...)])
+      "1. Split the topic into exactly 3 sub-questions. "
+      "2. Call the researcher once for each sub-question. "
+      "3. Give the writer all the findings. "
+      "4. Reply with the writer's report, unchanged."),
+    tools=[researcher.as_tool(...), writer.as_tool(...)],
+)
 ```
 
 #### Lab 5C · Traceability: see every step the agents and Codex took
@@ -3950,6 +4052,7 @@ Set up this empty folder as a Python project for a first-steps lab on multi-agen
    If .env does not exist yet, create it with the same lines. After that, never open, print or ask me for .env or my keys.
 5. Create AGENTS.md with these project rules:
    - Model: gpt-6-luna. Never pass temperature or top_p.
+   - Use the OpenAI Agents SDK: an Agent(...) written one argument per line, run with Runner.run_sync (or await Runner.run); tools are plain functions decorated with @function_tool.
    - Load .env with python-dotenv. Run Python with `uv run`.
    - Keep every script short and plain: no try/except, no classes, no helper functions, no argparse.
    - Never open, print or ask for .env or the API keys.
@@ -4389,7 +4492,7 @@ Each row maps a governance question to something learners built today. Singapore
 
 The course ends with two papers on Day 2. The Written Assessment (WA-SAQ, 60 minutes, open book) has six short-answer questions on K1 to K6. The Practical Performance (PP, 60 minutes) has five tasks, one per topic, on A1 to A6: each asks for one screenshot of a system you vibe-coded yourself after that topic's demo lab, and a short explanation. Keep your projects and screenshots.
 
-- **Task 1** (A1): your own build after Lab 1F
+- **Task 1** (A1): your own build after Lab 1G
 - **Task 2** (A2): your own build after Lab 2E
 - **Task 3** (A3, A4): your own build after Lab 3C
 - **Task 4** (A5): your own build after Lab 4D

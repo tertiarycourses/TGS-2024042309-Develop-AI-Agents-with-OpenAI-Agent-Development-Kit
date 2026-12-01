@@ -1,6 +1,6 @@
 // Lab 2D · re-ranking. rerank.py in the browser.
 // Step 1, fast and rough: vector search fetches the 5 nearest of Lab 2C's semantic chunks (all-MiniLM-L6-v2 in your browser).
-// Step 2, slow and careful: one gpt-6-luna call reads the question with all five and returns their order as a JSON list.
+// Step 2, slow and careful: an Agent with no tools (the Re-ranker) reads the question with all five; Runner.run_sync returns their order as a JSON list.
 import { HR_POLICY, semanticChunks, semanticIds } from "./shared/hr_policy.js";
 import { collection } from "./shared/chroma.js";
 
@@ -22,10 +22,13 @@ export default {
     ["search", "ids, documents = results[\"ids\"][0], results[\"documents\"][0]"],
     ["search", "print(\"vector search order:\", ids)"],
     ["call", "numbered = \"\\n\\n\".join(f\"{number}: {document}\" for number, document in enumerate(documents))"],
-    ["call", "response = client.responses.create(                                    # step 2: slow and careful"],
-    ["call", "    model=\"gpt-6-luna\", instructions=INSTRUCTIONS,"],
-    ["call", "    input=f\"Question: {question}\\n\\n{numbered}\")"],
-    ["stop", "order = json.loads(response.output_text)"],
+    ["call", "ranker = Agent(                                                        # step 2: slow and careful"],
+    ["call", "    name=\"Re-ranker\","],
+    ["call", "    model=\"gpt-6-luna\","],
+    ["call", "    instructions=INSTRUCTIONS,"],
+    ["call", ")"],
+    ["call", "result = Runner.run_sync(ranker, f\"Question: {question}\\n\\n{numbered}\")   # no tools: one turn"],
+    ["stop", "order = json.loads(result.final_output)"],
     ["stop", "print(\"re-ranked order:    \", [ids[number] for number in order])"],
     ["stop", "print(\"\\nbest passage:\\n\" + documents[order[0]])"],
   ],

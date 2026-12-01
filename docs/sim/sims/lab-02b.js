@@ -1,4 +1,4 @@
-// Lab 2B · RAG as a tool. ask_hr.py in the browser: the loop from Lab 1E with one tool, search_policy.
+// Lab 2B · RAG as a tool. ask_hr.py in the browser: an Agent with one @function_tool, search_policy, run by Runner.run.
 // The model writes the query; your code searches the vector store (all-MiniLM-L6-v2 in your browser, collection hr_fixed);
 // the three nearest chunks go back as a function_call_output; the model answers and names the chunk ids.
 import { HR_POLICY, fixedChunks, fixedIds } from "./shared/hr_policy.js";
@@ -12,21 +12,28 @@ export default {
   codeCaption: "ask_hr.py, with the line executing now highlighted",
   code: [
     ["", "collection = chromadb.PersistentClient(path=\"chroma_db\").get_collection(\"hr_fixed\")"],
-    ["start", "items = [{\"role\": \"user\", \"content\": sys.argv[1]}]"],
-    ["", "while True:"],
-    ["call", "    response = client.responses.create(model=\"gpt-6-luna\", instructions=INSTRUCTIONS,"],
-    ["call", "                                       tools=TOOLS, input=items)"],
-    ["check", "    items += response.output"],
-    ["check", "    calls = [item for item in response.output if item.type == \"function_call\"]"],
-    ["stop", "    if not calls:"],
-    ["stop", "        break"],
-    ["tool", "    for call in calls:"],
-    ["tool", "        query = json.loads(call.arguments)[\"query\"]      # the model wrote this"],
-    ["tool", "        results = collection.query(query_texts=[query], n_results=3)"],
-    ["tool", "        found = [f\"[{chunk_id}] {document}\" for chunk_id, document in zip(...)]"],
-    ["append", "        items.append({\"type\": \"function_call_output\", \"call_id\": call.call_id,"],
-    ["append", "                      \"output\": \"\\n\\n\".join(found)})"],
-    ["stop", "print(response.output_text)"],
+    ["", ""],
+    ["tool", "@function_tool"],
+    ["tool", "def search_policy(query: str) -> str:"],
+    ["tool", "    \"\"\"Search the company HR policy. Use it for any question about leave, claims, remote work or other staff rules.\"\"\""],
+    ["tool", "    print(\"tool: search_policy\", query)                # the model wrote this query"],
+    ["tool", "    results = collection.query(query_texts=[query], n_results=3)"],
+    ["tool", "    found = [f\"[{chunk_id}] {document}\" for chunk_id, document in zip(...)]"],
+    ["tool", "    return \"\\n\\n\".join(found)"],
+    ["", ""],
+    ["", "agent = Agent("],
+    ["", "    name=\"HR assistant\","],
+    ["", "    model=\"gpt-6-luna\","],
+    ["", "    instructions=\"Answer staff questions from the HR policy only. Name the chunk id you used. ...\","],
+    ["", "    tools=[search_policy],"],
+    ["", ")"],
+    ["", ""],
+    ["start", "result = Runner.run_sync(agent, sys.argv[1], max_turns=10)    # Runner runs the loop"],
+    ["call", "#   Runner: call gpt-6-luna with the instructions, the tool schema and items"],
+    ["check", "#   Runner: any function_call in the output?"],
+    ["tool", "#   Runner: run search_policy with the query the model wrote"],
+    ["append", "#   Runner: append function_call_output (the 3 chunks), go round again"],
+    ["stop", "print(result.final_output)      # no function_call: the answer"],
   ],
   ask: {
     label: "The staff member's question (sys.argv[1])",
@@ -40,7 +47,7 @@ export default {
     title: "Retrieve, then generate",
     caption: "The model never sees the whole policy: only what search_policy returns.",
     lanes: [
-      { key: "rag", label: "ask_hr.py", sub: "the Lab 1E loop + one tool", stages: [
+      { key: "rag", label: "ask_hr.py", sub: "an Agent + one tool, Runner.run", stages: [
         { id: "q", icon: "❓", t: "The question", s: "a policy the model never read" },
         { id: "m", icon: "🤖", t: "gpt-6-luna", s: "writes a search query, then answers", model: true },
         { id: "search", icon: "🔎", t: "search_policy", s: "3 nearest chunks", tools: ["search_policy"] },
@@ -77,7 +84,8 @@ export default {
     };
     s.log(`$ uv run ask_hr.py "${question}"`, "note");
     s.show("q", E.short(question, 40), "done");
-    const res = await E.runAgent(s, { instructions: INSTRUCTIONS, input: question, tools });
+    await s.step("start");
+    const res = await E.runAgent(s, { instructions: INSTRUCTIONS, input: question, tools, maxTurns: 10 });   // Runner.run_sync(agent, ..., max_turns=10)
 
     const cited = [...new Set(res.text.match(/chunk-\d+/g) || [])];
     s.show("search", queries.length ? `query: ${E.short(queries[0], 40)}` : "never searched", queries.length ? "done" : "bad");
@@ -85,7 +93,7 @@ export default {
     const checks = [
       E.check("The model asked for search_policy", queries.length > 0),
       E.check("It wrote its own query, not your words", queries.some((q) => q.trim().toLowerCase() !== question.trim().toLowerCase())),
-      E.check("The loop ended on a message with no function_call", res.ended === "message"),
+      E.check("Runner.run ended on a message with no function_call", res.ended === "message"),
     ];
     if (s.case === "paternity") checks.push(E.check("It said the policy does not cover paternity leave, with no invented number", /(not|n't)\b[^.]{0,60}(say|cover|mention|include|specif)/i.test(res.text) && !/\b\d+\s+(days|weeks)\s+of\s+paternity/i.test(res.text)));
     else checks.push(E.check("The answer names the chunk ids it used", cited.length > 0));

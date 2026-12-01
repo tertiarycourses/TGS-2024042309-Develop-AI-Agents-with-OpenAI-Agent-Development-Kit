@@ -1,6 +1,6 @@
 // The live diagrams. Every box and arrow carries the id of the step the engine reports (s.step(id)),
 // so the box that is running lights up and the path taken this turn stays shaded (ui.js).
-//   full     - the agentic loop on the Responses API (Labs 1E, 1F, 2B, 2E)
+//   full     - the agentic loop: loop.py by hand (Lab 1E), Runner.run (Labs 1F, 1G, 2B, 2E)
 //   round    - the same loop, but the script goes round once only (Labs 1C, 1D): a second function_call has nowhere to go
 //   single   - one POST, one answer: no tools, no loop (Lab 1A)
 //   chat     - one POST per message, the whole list sent again each time (Lab 1B)

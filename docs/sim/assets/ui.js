@@ -21,8 +21,8 @@ export const getKey = () => localStorage.getItem(KEY) || "";
 export const getFcKey = () => localStorage.getItem(FCKEY) || "";
 const file = (id) => "lab-" + id.padStart(3, "0");          // "1a" -> lab-01a
 
-// The loop every tool-using lab runs (loop.py, Lab 1E). Each line's step id matches the step the engine reports.
-const LOOP = [
+// Lab 1E's loop.py: the agentic loop written by hand. Each line's step id matches the step the engine reports.
+export const LOOP_PY = [
   ["", "items = [{\"role\": \"user\", \"content\": message}]"],
   ["", "while True:"],
   ["call", "    response = client.responses.create("],
@@ -38,6 +38,37 @@ const LOOP = [
   ["append", "        items.append({\"type\": \"function_call_output\","],
   ["append", "                      \"call_id\": call.call_id, \"output\": result})"],
   ["stop", "print(response.output_text)"],
+];
+
+// Every tool-using lab from Lab 1F on: an Agent, and Runner.run running the loop. The commented lines under the Runner
+// call are what Runner does inside; they light up as the browser runs the same loop (runAgent in assets/engine.js).
+export const RUNNER_STEPS = [
+  ["start", "result = Runner.run_sync(agent, message, max_turns=10)"],
+  ["call", "#   Runner: call gpt-6-luna with the instructions, tool schemas and items"],
+  ["check", "#   Runner: any function_call in the output?"],
+  ["tool", "#   Runner: run the @function_tool it asked for"],
+  ["append", "#   Runner: append function_call_output, go round again"],
+  ["stop", "print(result.final_output)            # no function_call: the answer"],
+];
+// The CasaLuma demos (Labs 1G and up), as tools.py and agent.py write them: async Runner.run with hooks and a session.
+export const AGENT_RUNNER = [
+  ["", "# tools.py"],
+  ["tool", "@function_tool(name_override=\"lookup_order\")    # schema from the type hints and docstring"],
+  ["tool", "def lookup_order_tool(order_id: str, customer_id: str) -> str:"],
+  ["tool", "    \"\"\"Look up one order for a verified customer: item, amount, status, damage photo and ETA.\"\"\""],
+  ["tool", "    ...                                    # get_customer, process_refund, escalate_to_human alike"],
+  ["", ""],
+  ["", "# agent.py"],
+  ["", "agent = Agent("],
+  ["", "    name=\"CasaLuma support\","],
+  ["", "    instructions=INSTRUCTIONS,"],
+  ["", "    model=MODEL,"],
+  ["", "    tools=TOOLS,"],
+  ["", ")"],
+  ["", ""],
+  ["start", "result = await Runner.run(agent, message, hooks=hooks, max_turns=MAX_TURNS, session=session)"],
+  ...RUNNER_STEPS.slice(1, 5),
+  ["stop", "return result.final_output               # no function_call: Luma's reply"],
 ];
 
 async function data() {
@@ -70,7 +101,7 @@ function sidebar(D, here) {
     <div class="brand">TGS-2024042309 · Labs and simulators</div>
     <div class="course">Develop AI Agents with OpenAI Agent Development Kit</div>
     ${keyBox("oa", "OpenAI API key (every simulation calls gpt-6-luna)", "sk-...", "Saved only in this browser and sent only to OpenAI, straight from your browser. Labs 2A and 2C need no key.")}
-    ${keyBox("fc", "Firecrawl API key", "fc-...", "For web_search in Labs 1C-1E. Without it Firecrawl still answers, at a low rate limit. Sent only to Firecrawl.", true)}
+    ${keyBox("fc", "Firecrawl API key", "fc-...", "For web_search in Labs 1C-1F. Without it Firecrawl still answers, at a low rate limit. Sent only to Firecrawl.", true)}
     <details class="navd"${typeof innerWidth === "number" && innerWidth < 860 ? "" : " open"}><summary>Topics and labs</summary>
     <nav><h4>Start</h4><a href="index.html" class="${here === 0 ? "on" : ""}">All topics and labs</a>
     ${nav}
@@ -209,7 +240,7 @@ export async function lab() {
     engineSrc.slice(engineSrc.indexOf("// One Responses API call."), engineSrc.indexOf("export const short"));
   const mode = spec.loop || "full";
   const usesModel = spec.model !== false;
-  const code = spec.code || LOOP;
+  const code = spec.code === "loop.py" ? LOOP_PY : spec.code || AGENT_RUNNER;   // "loop.py": Lab 1E's hand-written loop
   const codeHTML = code.map(([sid, t]) => `<span data-step="${sid}">${esc(t)}</span>`).join("\n");
   const diagram = mode === "pipeline" ? pipelineSvg(spec.pipeline, spec.pipelineAria) : loopSvg(mode, spec.labels);
   const diagramTitle = { full: "The agentic loop: watch it go round", round: "One round of the loop, and no more", single: "One request, one answer: no tools, no loop", chat: "A chatbot: one call per message, the whole list every time", pipeline: spec.pipelineTitle || "The pipeline" }[mode];

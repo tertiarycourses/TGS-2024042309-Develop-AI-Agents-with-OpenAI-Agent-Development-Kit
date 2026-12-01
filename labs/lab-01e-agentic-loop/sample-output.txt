@@ -1,5 +1,5 @@
 Reference runs, 1 Dec 2026.
-loop.py and agent_sdk.py (the same instructions, tools and Tool: lines) were checked offline on 1 Dec 2026 against a stand-in API; a live run is pending (the course's OpenAI key was invalidated that day). Run it with your own key: your output is the reference.
+loop.py (instructions and Tool: lines) was checked offline on 1 Dec 2026 against a stand-in API; a live run is pending (the course's OpenAI key was invalidated that day). Run it with your own key: your output is the reference.
 Below: a live run of loop.py recorded earlier on 1 Dec 2026, before the INSTRUCTIONS line was added and tool: became Tool:.
 ----------------------------------------------------------------------------------------------------
 

@@ -43,17 +43,24 @@
    },
    {
     "label": "1E",
-    "title": "Build the agentic loop, then use Agent and Runner",
+    "title": "Build the agentic loop by hand",
     "prompts": "../lab-01e.html",
     "sim": "1e",
+    "status": "live"
+   },
+   {
+    "label": "1F",
+    "title": "Hand the loop to Agent and Runner",
+    "prompts": "../lab-01f.html",
+    "sim": "1f",
     "status": "live"
    }
   ],
   "demo": {
-   "label": "1F",
+   "label": "1G",
    "title": "Vibe-code a customer resolution agent and shop chatbot",
    "prompts": "../lab-01.html",
-   "sim": "1f",
+   "sim": "1g",
    "status": "live"
   },
   "pp": {

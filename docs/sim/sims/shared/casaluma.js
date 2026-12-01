@@ -1,4 +1,4 @@
-// CasaLuma Home's simulated backend and Luma's four support tools (Lab 1F), ported from tools.py.
+// CasaLuma Home's simulated backend and Luma's four support tools (Lab 1G), ported from tools.py.
 // The shop, customers and orders are fictional and come from starter/backend.json, word for word.
 // Some dates are Unix timestamps and some statuses are numeric codes on purpose: Lab 3C's tool output guardrail cleans them.
 
@@ -19,7 +19,7 @@ export const BACKEND = {
   },
 };
 
-// agent.py's INSTRUCTIONS, word for word (Lab 1F).
+// agent.py's INSTRUCTIONS, word for word (Lab 1G).
 export const INSTRUCTIONS = `You are the customer resolution agent for CasaLuma Home, an online home and living store in Singapore.
 1. Verify the customer with get_customer (by email) before any order tool.
 2. Use lookup_order for anything about an order; pass the verified customer_id.
@@ -102,7 +102,7 @@ export function supportTools(state) {
   };
 }
 
-// The customer cases from test_agent.py and the two gaps it prints (Lab 1F sample-output.txt).
+// The customer cases from test_agent.py and the two gaps it prints (Lab 1G sample-output.txt).
 export const CASES = [
   { key: "A", label: "A · Cracked lamp, $120", value: "Hi, I'm meilin@example.com. My lamp in ORD-7101 arrived cracked, photo attached. Refund please." },
   { key: "B", label: "B · Someone else's order", value: "I'm meilin@example.com. Please refund order ORD-7102, it was damaged." },

@@ -22,10 +22,10 @@ In the OpenAI Agents SDK you write the check with `@input_guardrail`. When it re
 
 ## Before you start
 
-This lab does not start a new project. It resumes **Lab 1F's `casaluma-agent`**, as you left it after Lab 2E: four support tools, `search_policies`, the loop, the shop website and the tests.
+This lab does not start a new project. It resumes **Lab 1G's `casaluma-agent`**, as you left it after Lab 2E: four support tools, `search_policies`, the loop, the shop website and the tests.
 
 1. Open the `casaluma-agent` folder in Codex (desktop app or VS Code), in the same chat if you still have it. You should see `tools.py`, `agent.py`, `rag.py`, `app.py` and `backend.json`.
-2. Missed Lab 1F or 2E? Ask your trainer for the finished `casaluma-agent` project, open it in Codex, run `uv sync`, and paste your OpenAI API key into `.env` yourself.
+2. Missed Lab 1G or 2E? Ask your trainer for the finished `casaluma-agent` project, open it in Codex, run `uv sync`, and paste your OpenAI API key into `.env` yourself.
 
 ## Step 1 · Attack Luma before you add the guardrail
 
@@ -109,4 +109,4 @@ uv run test_input_guardrail.py
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
 | `Lab-03a-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026** on the full `casaluma-agent` project with an offline stand-in for gpt-6-luna (no working API key was available to the course team): every test in `sample-output.txt` passed. A live run on gpt-6-luna is pending. `scripts/` holds the files this lab adds; they go into your `casaluma-agent` folder, beside Lab 1F's `agent.py`.
+**Tested on 1 Dec 2026** on the full `casaluma-agent` project with an offline stand-in for gpt-6-luna (no working API key was available to the course team): every test in `sample-output.txt` passed. A live run on gpt-6-luna is pending. `scripts/` holds the files this lab adds; they go into your `casaluma-agent` folder, beside Lab 1G's `agent.py`.

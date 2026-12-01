@@ -128,21 +128,21 @@ Staff may work from home up to 2 days a week with their manager's approval…
 <section class="card stage" id="s-2b" hidden>
 <div class="q" data-s="0" data-hot="0">I joined 2 months ago. Can I take annual leave next week?</div>
 <div class="flow">
- <div class="box" data-s="0" data-hot="0 4">You<small>ask_hr.py</small></div><div class="arr" data-s="0" data-hot="0 4">⇄</div>
+ <div class="box" data-s="0" data-hot="0 4">You<small>ask_hr.py: Agent + Runner</small></div><div class="arr" data-s="0" data-hot="0 4">⇄</div>
  <div class="box" data-s="0" data-hot="1 4">gpt-6-luna<small>decides: answer or search?</small></div><div class="arr" data-s="0" data-hot="1 3">⇄</div>
  <div class="box" data-s="0" data-hot="1 2 3">search_policy<small>your tool, your code</small></div><div class="arr" data-s="0" data-hot="2">⇄</div>
  <div class="box" data-s="0" data-hot="2">Vector store<small>hr_policy in Chroma</small></div>
 </div>
-<p class="lab" style="margin-top:14px">The list sent to the model (it grows, exactly as in Lab 1E)</p>
+<p class="lab" style="margin-top:14px">The list sent to the model (Runner keeps it and grows it, exactly as loop.py did in Lab 1E)</p>
 <ul id="items">
  <li class="user" data-s="0"><span class="ty">user</span><pre>I joined 2 months ago. Can I take annual leave next week?</pre></li>
  <li class="call off" data-s="1" data-hot="1"><span class="ty">function_call · search_policy</span><pre>{"query": "annual leave eligibility new employee probation service length taking annual leave next week"}</pre></li>
  <li class="out off" data-s="3" data-hot="2 3"><span class="ty">function_call_output · 3 chunks</span><pre>[chunk-4] …PROBATION New staff serve a probation period of 3 months … Annual leave earned during probation can be taken only after confirmation.
 [chunk-0] ANNUAL LEAVE … Apply in the HR portal at least 5 working days before the first day of leave …
 [+ 1 more chunk]</pre></li>
- <li class="msg off" data-s="4" data-hot="4"><span class="ty">message · no function_call, so the loop ends</span><pre>You're still within the 3-month probation period. Annual leave earned during probation can be taken only after confirmation … Chunks used: chunk-4, chunk-0.</pre></li>
+ <li class="msg off" data-s="4" data-hot="4"><span class="ty">message · no function_call, so Runner stops</span><pre>You're still within the 3-month probation period. Annual leave earned during probation can be taken only after confirmation … Chunks used: chunk-4, chunk-0.</pre></li>
 </ul>
-<p class="note">The search query, the chunks cited and the answer are from a live run of Lab 2B on gpt-6-luna, 1 Dec 2026. The model wrote that query itself: notice the word <em>probation</em>, which you never typed.</p>
+<p class="note">The search query, the chunks cited and the answer are from a live run of Lab 2B on gpt-6-luna, 1 Dec 2026, recorded with an earlier version of ask_hr.py that ran the same loop by hand. The model wrote that query itself: notice the word <em>probation</em>, which you never typed.</p>
 </section>
 
 <!-- 2C -->
@@ -195,12 +195,12 @@ const LABS = {
           ["Search: take the nearest three", "The store measures the distance from the question to every chunk and returns the three closest: chunk-2 (0.89), chunk-0 (1.09), chunk-1 (1.38). Smaller means closer in meaning."],
           ["That is semantic search", "chunk-2 holds REMOTE WORK, although the question says 'work from home' and the heading does not. A match on meaning, not on words. Now build it: Lab 2A."]]},
  "2b": {title: "Lab 2B · Build the RAG: search, then answer",
-  lede: "Retrieve, then generate. The loop is the one from Lab 1E; the only new part is a tool that searches the vector store.",
+  lede: "Retrieve, then generate. An Agent with one tool, and Runner.run running the loop, as in Lab 1F; the only new part is a tool that searches the vector store.",
   steps: [["A question the model cannot answer alone", "gpt-6-luna has never read this company's policy. The program offers it one tool: search_policy."],
           ["The model asks for a search", "Instead of answering, it returns a function_call. It wrote its own search query and added the word 'probation'."],
-          ["Your code runs the search", "ask_hr.py passes that query to the vector store and gets the three nearest chunks. This is Lab 2A, called from inside the loop."],
-          ["The chunks go back to the model", "They are appended as a function_call_output with the same call_id. The model now holds the question and three pieces of the policy, and nothing else from the document."],
-          ["Generate: an answer with its sources", "The reply has no function_call, so the loop ends. It joins two facts, from PROBATION and ANNUAL LEAVE, and names the chunks so a person can check."]]},
+          ["Your code runs the search", "Runner runs search_policy, your @function_tool: it passes that query to the vector store and gets the three nearest chunks. This is Lab 2A, called from inside Runner's loop."],
+          ["The chunks go back to the model", "Runner appends them as a function_call_output with the same call_id. The model now holds the question and three pieces of the policy, and nothing else from the document."],
+          ["Generate: an answer with its sources", "The reply has no function_call, so Runner stops and returns it as result.final_output. It joins two facts, from PROBATION and ANNUAL LEAVE, and names the chunks so a person can check."]]},
  "2c": {title: "Lab 2C · Improve the chunking: cut where meaning changes",
   lede: "One policy, one question, two ways of chunking. Watch what each one hands to the model.",
   steps: [["The same document", "The annual leave rule ends with two facts: 5 days carry over, and they expire on 31 March."],

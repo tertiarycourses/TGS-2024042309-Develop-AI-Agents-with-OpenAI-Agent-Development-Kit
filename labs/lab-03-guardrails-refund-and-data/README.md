@@ -2,7 +2,7 @@
 
 > Topic 3 · Protect your agentic system with guardrails · Main lab of Topic 3, after Labs 3A and 3B (the folder and the earlier PP paper call it Lab 3) · LO3 (K3, K5, A3, A4) · Vibe-coding lab · OpenAI Agents SDK tool guardrails · gpt-6-luna · 60 minutes
 
-**In Lab 1F Arjun got $780 back and nobody approved it. You could add "refunds above $500 need a person" to the prompt, and the model would follow it most of the time. Most of the time is not a refund policy. In 60 minutes you put the rule in code that runs before every tool call, clean the raw order data before the model reads it, and prove both with test cases, including a customer who tries to talk the agent round.**
+**In Lab 1G Arjun got $780 back and nobody approved it. You could add "refunds above $500 need a person" to the prompt, and the model would follow it most of the time. Most of the time is not a refund policy. In 60 minutes you put the rule in code that runs before every tool call, clean the raw order data before the model reads it, and prove both with test cases, including a customer who tries to talk the agent round.**
 
 **Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03.html), or open `prompts.html` in this folder. [the lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
 
@@ -169,7 +169,8 @@ agent.py, not the test. Then run it again.
 ### Prompt 4
 
 ```text
-Write eval_tasks.py. It calls gpt-6-luna directly (OpenAI client, responses.create) on five tasks a support team needs,
+Write eval_tasks.py. It sends each of five tasks a support team needs to gpt-6-luna through the Agents SDK:
+one Agent with no instructions and no tools, written one argument per line, run with Runner.run_sync(agent, prompt) on each task;
 scores each with a deterministic check, and prints a table of task, PASS/FAIL and seconds, then the first 150
 characters of each reply.
 

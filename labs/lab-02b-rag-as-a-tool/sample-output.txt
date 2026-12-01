@@ -1,4 +1,4 @@
-Live run of the reference solution on 1 Dec 2026 (Chroma built-in embeddings; gpt-6-luna). Replies are worded differently on every run; the retrieved chunks should match.
+Live run on 1 Dec 2026 of an earlier ask_hr.py that ran the same loop without the Agents SDK (same tool, instructions and printed lines; Chroma built-in embeddings; gpt-6-luna). A live run of this lab's Agent + Runner ask_hr.py is pending. Replies are worded differently on every run; the retrieved chunks should match.
 ----------------------------------------------------------------------------------------------------
 
 $ uv run ask_hr.py "I joined 2 months ago. Can I take annual leave next week?"

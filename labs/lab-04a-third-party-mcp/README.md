@@ -8,7 +8,7 @@
 
 ## The idea
 
-**MCP** (Model Context Protocol) is a standard way for an AI app to use tools that live somewhere else. An **MCP server** offers tools; an **MCP client** connects to it and lists them; the **host** is the app that holds the model. The Responses API can act as the client for a remote MCP server: you give it the server's URL and the model can call its tools. DeepWiki is a public MCP server that answers questions about GitHub repositories.
+**MCP** (Model Context Protocol) is a standard way for an AI app to use tools that live somewhere else. An **MCP server** offers tools; an **MCP client** connects to it and lists them; the **host** is the app that holds the model. The Agents SDK's `HostedMCPTool` hands a remote MCP server to OpenAI: you give it the server's URL, OpenAI acts as the client, and your agent's model can call the server's tools. DeepWiki is a public MCP server that answers questions about GitHub repositories.
 
 ## Before you start
 
@@ -34,6 +34,7 @@ Set up this empty folder as a Python project for a first-steps lab on MCP (Model
    If .env does not exist yet, create it with the same lines. After that, never open, print or ask me for .env or my keys.
 5. Create AGENTS.md with these project rules:
    - Model: gpt-6-luna. Never pass temperature or top_p.
+   - Use the OpenAI Agents SDK: an Agent(...) written one argument per line, run with Runner.run_sync (or await Runner.run); tools are plain functions decorated with @function_tool.
    - Load .env with python-dotenv. Run Python with `uv run`.
    - Keep every script short and plain: no try/except, no classes, no helper functions, no argparse.
    - Never open, print or ask for .env or the API keys.
@@ -54,7 +55,7 @@ Then tell me to open .env in the editor and paste my keys.
 Paste this prompt into Codex:
 
 ```text
-Create third_party_mcp.py. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env and create client = OpenAI(). Define DEEPWIKI = {"type": "mcp", "server_label": "deepwiki", "server_url": "https://mcp.deepwiki.com/mcp", "require_approval": "never"}. Call client.responses.create(model="gpt-6-luna", tools=[DEEPWIKI], input=sys.argv[1]). Loop over response.output: for an item of type mcp_list_tools print the names of its tools; for an item of type mcp_call print "tool:", its name and its arguments. Then print response.output_text.
+Create third_party_mcp.py with the OpenAI Agents SDK. Keep the code as plain as possible: no try/except, no classes, no helper functions, no argparse. Load .env. From agents import Agent, HostedMCPTool and Runner. Define deepwiki = HostedMCPTool(tool_config={"type": "mcp", "server_label": "deepwiki", "server_url": "https://mcp.deepwiki.com/mcp", "require_approval": "never"}). Create the agent over several lines, one argument per line: agent = Agent(name="Repo expert", model="gpt-6-luna", tools=[deepwiki]). Run result = Runner.run_sync(agent, sys.argv[1]). Loop over result.new_items: for an item whose type is mcp_list_tools_item print the names of item.raw_item.tools; for an item whose type is tool_call_item and whose raw_item.type is mcp_call print "tool:", item.raw_item.name and item.raw_item.arguments. Then print result.final_output.
 ```
 
 Run it in your terminal:

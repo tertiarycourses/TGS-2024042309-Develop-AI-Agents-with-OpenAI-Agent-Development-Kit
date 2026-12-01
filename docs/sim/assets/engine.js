@@ -4,7 +4,7 @@
 
 export const MODEL = "gpt-6-luna";
 export const API = "https://api.openai.com/v1/responses";
-const PRICE = { in: 0.10 / 1e6, out: 0.50 / 1e6 };   // gpt-6-luna, US$ per token (Lab 1F README)
+const PRICE = { in: 0.10 / 1e6, out: 0.50 / 1e6 };   // gpt-6-luna, US$ per token (Lab 1G README)
 
 export function makeSession(apiKey, log, opts = {}) {
   const out = log || ((l) => console.log(l));
@@ -76,7 +76,7 @@ export const short = (v, n = 150) => {
 };
 const parseArgs = (a) => { try { return JSON.parse(a || "{}"); } catch { return { _raw: a }; } };
 
-// The agentic loop (loop.py in Lab 1E, Runner.run in the Agents SDK).
+// The browser version of Runner.run (Agents SDK): the agentic loop. Lab 1E writes it by hand in loop.py.
 // tools: { name: { description, parameters, run(args, ctx) } }. run() may return a string or any JSON value.
 // Returns { items, text, calls, turns, ended } where ended is "message" | "max_turns" | a cut-off reason.
 export async function runAgent(s, o) {
@@ -136,7 +136,7 @@ export async function runAgent(s, o) {
   return { items, text, calls, turns: Math.min(turn, maxTurns), ended, resp };
 }
 
-// ---- The two real tools of Labs 1C-1E, called straight from your browser --------------------------------
+// ---- The two real tools of Labs 1C-1F, called straight from your browser --------------------------------
 
 // web_search: Firecrawl's search API. Your Firecrawl key is optional here: without one, Firecrawl answers at a low rate limit.
 export async function webSearch(s, query) {

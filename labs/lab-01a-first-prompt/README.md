@@ -1,6 +1,6 @@
 # Lab 1A: Send your first prompt to gpt-6-luna
 
-> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab A of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab A of 6 before the main Lab 1G · gpt-6-luna · 7 minutes
 
 **Type a prompt, get an answer back. The smallest program that talks to a large language model.**
 
@@ -36,7 +36,8 @@ Set up this empty folder as a Python project for a first-steps lab with the Open
    If .env does not exist yet, create it with the same three lines. After that, never open, print or ask me for .env or my keys.
 5. Create AGENTS.md with these project rules:
    - Model: gpt-6-luna, read from OPENAI_MODEL with that default.
-   - Use the official OpenAI Python SDK and its Responses API: client.responses.create(model=..., input=...). Read the text with response.output_text.
+   - Labs 1A to 1E use the official OpenAI Python SDK and its Responses API: client.responses.create(model=..., input=...). Read the text with response.output_text.
+   - From Lab 1F on, build agents with the OpenAI Agents SDK: an Agent(...) written one argument per line, run with Runner.run_sync; tools are plain functions decorated with @function_tool.
    - gpt-6-luna is a reasoning model: never pass temperature or top_p to it.
    - Load .env with python-dotenv. Run Python with `uv run`.
    - Keep every script short and plain: no try/except, no classes, no helper wrappers, no argparse, no async. A one-line docstring says how to run it.

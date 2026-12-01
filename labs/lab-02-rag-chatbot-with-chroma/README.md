@@ -2,16 +2,16 @@
 
 > Topic 2 · Ground the agent's responses with RAG · LO2 (K2, A2) · Main lab of Topic 2, after Labs 2A to 2D (the folder and the earlier PP paper call it Lab 2) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna + text-embedding-3-small · 60 minutes
 
-**Ask Lab 1F's agent "how long do I have to return a rug?" and it guesses, because CasaLuma's policies were never in its training data. In 60 minutes you turn seven policy documents into embeddings, store them in Chroma, and give the same chatbot a `search_policies` tool. Now it answers from the policy and cites the section.**
+**Ask Lab 1G's agent "how long do I have to return a rug?" and it guesses, because CasaLuma's policies were never in its training data. In 60 minutes you turn seven policy documents into embeddings, store them in Chroma, and give the same chatbot a `search_policies` tool. Now it answers from the policy and cites the section.**
 
 **Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-02.html), or open `prompts.html` in this folder. [the lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
 
-## Before you start · pick up where Lab 1F left off (5 minutes)
+## Before you start · pick up where Lab 1G left off (5 minutes)
 
-This lab does not start a new project. It resumes **Lab 1F's `casaluma-agent`**, so Luma keeps its four tools, its loop, the shop website and its tests, and gains a fifth tool.
+This lab does not start a new project. It resumes **Lab 1G's `casaluma-agent`**, so Luma keeps its four tools, its loop, the shop website and its tests, and gains a fifth tool.
 
-1. Open the `casaluma-agent` folder from Lab 1F in Codex (desktop app or VS Code), in the same chat if you still have it. You should see `tools.py`, `agent.py`, `app.py`, `test_agent.py` and `backend.json`.
-2. Ask Lab 1F's agent a policy question:
+1. Open the `casaluma-agent` folder from Lab 1G in Codex (desktop app or VS Code), in the same chat if you still have it. You should see `tools.py`, `agent.py`, `app.py`, `test_agent.py` and `backend.json`.
+2. Ask Lab 1G's agent a policy question:
 
 ```bash
 uv run agent.py "How long do I have to return a rug?"
@@ -19,7 +19,7 @@ uv run agent.py "How long do I have to return a rug?"
 
 **Checkpoint.** Luma answers without naming a policy, or says it cannot check. None of its four tools reads CasaLuma's policies, so any number it gives is a guess. That gap is what this lab closes.
 
-Missed Lab 1F? Ask your trainer for its finished `casaluma-agent` project, open it in Codex, run `uv sync`, and paste your OpenAI API key into `.env` yourself.
+Missed Lab 1G? Ask your trainer for its finished `casaluma-agent` project, open it in Codex, run `uv sync`, and paste your OpenAI API key into `.env` yourself.
 
 ## What you'll build
 

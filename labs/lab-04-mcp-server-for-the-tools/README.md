@@ -77,7 +77,8 @@ Switch agent.py to get the four support tools from the MCP server. Keep search_p
   "args": [<absolute path of mcp_server.py>], "cwd": <project folder>}, cache_tools_list=True,
   client_session_timeout_seconds=20, tool_input_guardrails=[guardrails.refund_limit_guardrail],
   tool_output_guardrails=[guardrails.clean_data_guardrail]). The guardrails now sit at the MCP boundary.
-- agent = Agent(..., tools=guardrails.add_tool_guardrails([search_policies_tool]), mcp_servers=[support_server]).
+- agent = Agent(..., tools=guardrails.add_tool_guardrails([search_policies_tool]), mcp_servers=[support_server]),
+  written over several lines with one argument per line.
 - Add async connect() and disconnect() (support_server.connect() / cleanup(), once). run_agent_async calls connect();
   run_agent wraps it so it always disconnects at the end.
 - In app.py add a FastAPI lifespan that connects on start-up and disconnects on shut-down.

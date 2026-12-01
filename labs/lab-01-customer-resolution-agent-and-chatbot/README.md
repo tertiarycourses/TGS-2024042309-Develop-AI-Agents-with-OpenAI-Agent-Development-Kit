@@ -1,4 +1,4 @@
-# Lab 1F: Vibe-code a customer resolution agent and shop chatbot
+# Lab 1G: Vibe-code a customer resolution agent and shop chatbot
 
 > Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Main lab of Topic 1 (the folder and the earlier PP paper call it Lab 1) · Vibe-coding lab · OpenAI Agents SDK · gpt-6-luna · 45 minutes
 
@@ -10,13 +10,13 @@
 
 | Demo lab | Topic | What it shows | LO |
 |---|---|---|---|
-| **1F (this lab)** | OpenAI LLM and Agentic Loop | the agentic loop, four tools and the shop website with its chatbot | LO1 |
+| **1G (this lab)** | OpenAI LLM and Agentic Loop | the agentic loop, four tools and the shop website with its chatbot | LO1 |
 | 2E | RAG | a Chroma vector database of company policies; the chatbot answers with RAG | LO2 |
 | 3C | Guardrails | a tool input guardrail that stops refunds above $500, a tool output guardrail that cleans data | LO3 |
 | 4D | MCP | an MCP server for the four tools; the agent and a LangChain agent both use it | LO4 |
 | 5D | Multi-Agent System | a research team that writes a Word report (a new folder, `research-team`) | LO5 |
 
-Demos 1F to 4D share **one project folder**, `casaluma-agent`; each starts where the last one ended. The small labs before each demo (1A to 1E, 2A to 2D, and so on) use their own folders.
+Demos 1G to 4D share **one project folder**, `casaluma-agent`; each starts where the last one ended. The small labs before each demo (1A to 1F, 2A to 2D, and so on) use their own folders.
 
 ## What you'll build
 
@@ -141,7 +141,8 @@ uv run check_tools.py
 Build agent.py, CasaLuma's customer resolution agent, with the OpenAI Agents SDK. Follow AGENTS.md.
 
 - Load OPENAI_API_KEY from .env with python-dotenv. Model: gpt-6-luna (allow an OPENAI_MODEL override in .env).
-- Create agent = Agent(name="CasaLuma support", instructions=INSTRUCTIONS, model=MODEL, tools=TOOLS) and run it with
+- Create agent = Agent(name="CasaLuma support", instructions=INSTRUCTIONS, model=MODEL, tools=TOOLS), written over
+  several lines with one argument per line, and run it with
   Runner.run(agent, message, max_turns=10, hooks=LoopPrinter(), session=session). Runner.run is the agentic loop.
 - Use this INSTRUCTIONS text exactly:
   "You are the customer resolution agent for CasaLuma Home, an online home and living store in Singapore.

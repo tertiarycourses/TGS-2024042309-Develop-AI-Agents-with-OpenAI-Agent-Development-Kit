@@ -1,4 +1,4 @@
-"""Lab 1E, part 1: the agentic loop, written by hand on the plain OpenAI API (no Agents SDK).
+"""Lab 1E: the agentic loop, written by hand on the plain OpenAI API (no Agents SDK).
 Keep calling the model until it answers with no tool call. Usage: uv run loop.py, then type your question."""
 import json
 

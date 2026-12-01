@@ -1,6 +1,6 @@
 # Lab 1D: A chatbot with two tools: web search and Wikipedia
 
-> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab D of 5 before the main Lab 1F · gpt-6-luna · 7 minutes
+> Topic 1 · Create your first agentic loop with the OpenAI SDK · LO1 (K1, A1) · Warm-up lab D of 6 before the main Lab 1G · gpt-6-luna · 7 minutes
 
 **Lab 1C's research chatbot gets a second tool, Wikipedia. Two tools, no if-statement: the model reads both descriptions and picks the one that fits each question.**
 
@@ -52,7 +52,7 @@ uv run ask_two.py
 ## What just happened
 
 - You wrote no rule for which tool to use. The model chose from the two descriptions.
-- These labs keep the code bare, so a failed request shows a Python error. Lab 1F shows how a real tool reports an error the model can read.
+- These labs keep the code bare, so a failed request shows a Python error. Lab 1G shows how a real tool reports an error the model can read.
 - With `auto` the model could answer from memory. The system prompt's rule (check every fact with a tool) makes it look things up, and its training data cannot know November 2026.
 - Still a chatbot: the history list carries the conversation, so a follow-up such as "When did he take office?" works and goes to the right tool.
 - Still one round per question. A question that needs both tools, one after the other, needs Lab 1E's loop.

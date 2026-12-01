@@ -1,0 +1,5 @@
+Reference runs, 1 Dec 2026.
+agent.py (the same instructions, tools and Tool: lines as Lab 1E's loop.py) was checked offline on 1 Dec 2026 against a stand-in API; a live run is pending (the course's OpenAI key was invalidated that day). Run it with your own key: your output is the reference.
+No reference run yet.
+----------------------------------------------------------------------------------------------------
+

@@ -1,68 +1,101 @@
-// Lab 1F · Luma, CasaLuma Home's customer resolution agent. agent.py in the browser:
-// the same loop as Lab 1E (runAgent in assets/engine.js), four support tools, and agent.py's INSTRUCTIONS word for word.
-// The shop's customers and orders are simulated (sims/shared/casaluma.js); gpt-6-luna is real.
-import { CASES, INSTRUCTIONS, newState, supportTools } from "./shared/casaluma.js";
+// Lab 1F · the same agent as Lab 1E, with Agent and Runner. agent.py in the browser:
+//   an Agent holds the model, the instructions and the two tools; Runner.run_sync runs Lab 1E's loop for you.
+// runAgent in assets/engine.js is the browser version of Runner.run: call, check, run the tools, append, repeat, stop at max_turns.
+
+const INSTRUCTIONS = "Answer the question and name the sources you used. Check facts with your tools: pick the tool whose description fits.";   // the same in loop.py (Lab 1E) and agent.py
+const MERLION = "Look up the Merlion on Wikipedia, then search the web for where the original statue stands today. Two sentences.";
+const MAX_TURNS = 10;
 
 export default {
   loop: "full",
-  labels: { tool: "CasaLuma's backend" },
-  ask: { label: "The customer's message", presets: CASES, note: "Cases A-D are test_agent.py's; Gap 1 and Gap 2 are the two mistakes Lab 3C fixes." },
-  scene: {
-    title: "One customer message, round the loop until Luma replies",
-    caption: "Each function_call lights the tool it asked for. The last stage shows what really happened to the money.",
-    lanes: [
-      { key: "case", label: "The case", sub: "CasaLuma Home · amounts in SGD", stages: [
-        { id: "msg", icon: "👤", t: "The customer writes", s: "email + order number" },
-        { id: "luma", icon: "🤖", t: "Luma (gpt-6-luna) decides", s: "function_call, or reply", model: true },
-        { id: "verify", icon: "🪪", t: "get_customer", s: "verify before any order tool", tools: ["get_customer"] },
-        { id: "order", icon: "📦", t: "lookup_order", s: "must belong to that customer", tools: ["lookup_order"] },
-        { id: "act", icon: "💳", t: "Refund or a person", s: "process_refund / escalate_to_human", tools: ["process_refund", "escalate_to_human"], out: true } ] },
+  codeCaption: "agent.py: the lines under Runner.run_sync are what Runner does inside; the one running now lights up",
+  code: [
+    ["", "from agents import Agent, Runner, function_tool"],
+    ["", ""],
+    ["tool", "@function_tool                  # writes the schema for you, from the type hints and the docstring"],
+    ["tool", "def web_search(query: str) -> str:"],
+    ["tool", "    \"\"\"Search the web for current information. Use it for news, prices and anything recent.\"\"\""],
+    ["tool", "    return tools.web_search(query)"],
+    ["", ""],
+    ["tool", "@function_tool"],
+    ["tool", "def wikipedia_summary(topic: str) -> str:"],
+    ["tool", "    \"\"\"Get the summary of one Wikipedia page. Use it for background facts about a person, place or thing.\"\"\""],
+    ["tool", "    return tools.wikipedia_summary(topic)"],
+    ["", ""],
+    ["", "agent = Agent("],
+    ["", "    name=\"Researcher\","],
+    ["", "    model=\"gpt-6-luna\","],
+    ["", "    instructions=INSTRUCTIONS,"],
+    ["", "    tools=[web_search, wikipedia_summary],"],
+    ["", ")"],
+    ["", ""],
+    ["", "question = input(\"You: \")"],
+    ["start", "result = Runner.run_sync(agent, question, max_turns=10)    # loop.py's whole while loop"],
+    ["call", "#   Runner: call gpt-6-luna with the instructions, tool schemas and items"],
+    ["check", "#   Runner: any function_call in the output?"],
+    ["tool", "#   Runner: run the @function_tool it asked for"],
+    ["append", "#   Runner: append function_call_output, go round again"],
+    ["stop", "print(result.final_output)      # no function_call: the answer"],
+  ],
+  ask: {
+    label: "Your question (what you type after You:)",
+    presets: [
+      { key: "merlion", label: "Two tools, one after the other", value: MERLION },
+      { key: "one", label: "One tool", value: "Use Wikipedia to tell me in one sentence what a merlion is." },
+      { key: "none", label: "No tool at all", value: "What is 12 times 12? Reply with the number only." },
     ],
   },
-  after: `<h4>The same agent on the OpenAI Agents SDK (agent.py)</h4>
-    <p>In the lab, Codex writes it from your prompts. <code>Runner.run</code> is the loop you just watched; a RunHooks subclass prints one line per turn and per tool.</p>
-    <p>One Agent holds the rules, gpt-6-luna and the four tools; one call to <code>Runner.run</code> runs the whole loop for each customer message. You write it yourself from the prompts in the step-by-step instructions below.</p>
-    <p class="caption">The shop website (app.py + static/) sends each chat message to the same function, and draws one chip per tool call: ✓ get_customer ✓ lookup_order ✓ process_refund.</p>`,
+  scene: {
+    title: "The Merlion question again: same answer, and Runner runs the loop",
+    caption: "Your code makes one call, Runner.run_sync. Each function_call lights the tool Runner ran for it; a message with no function_call ends the run.",
+    lanes: [
+      { key: "runner", label: "agent.py", sub: "Agent + Runner.run_sync", stages: [
+        { id: "q", icon: "❓", t: "The question", s: "Runner.run_sync(agent, question)" },
+        { id: "m", icon: "🤖", t: "gpt-6-luna decides", s: "function_call (Runner goes round) or a message", model: true },
+        { id: "wiki", icon: "📚", t: "wikipedia_summary", s: "@function_tool", tools: ["wikipedia_summary"] },
+        { id: "web", icon: "🔎", t: "web_search", s: "@function_tool", tools: ["web_search"] },
+        { id: "end", icon: "🏁", t: "result.final_output", s: "no function_call: Runner stops", out: true } ] },
+    ],
+  },
+  after: `<h4>Same answer, so why use Agent?</h4>
+    <table class="cmpt"><tr><th>loop.py: you write it</th><th>agent.py: Agent + Runner</th></tr>
+      <tr><td><code>while True</code> … <code>if not calls: break</code></td><td><code>Runner.run_sync(agent, question)</code></td></tr>
+      <tr><td><code>items</code>, <code>function_call_output</code> and the matching <code>call_id</code></td><td>kept for you, every turn</td></tr>
+      <tr><td>a JSON schema per tool, by hand, in tools.py</td><td><code>@function_tool</code> builds it from the type hints and the docstring</td></tr>
+      <tr><td><code>FUNCTIONS[call.name](**json.loads(call.arguments))</code></td><td>Runner finds and calls the right function</td></tr>
+      <tr><td>no brake at all</td><td><code>max_turns</code> (default 10), then MaxTurnsExceeded</td></tr>
+      <tr><td><code>tool_choice="required"</code> would loop forever</td><td>Runner resets it to auto after a tool call, so the run ends</td></tr>
+      <tr><td>your own print lines</td><td>tracing: every run appears under Traces in the OpenAI dashboard</td></tr>
+      <tr><td>The answer: <code>response.output_text</code></td><td><code>result.final_output</code>, and every step in <code>result.new_items</code></td></tr></table>
+    <p><b>loop.py is how an agent works; Agent is what you build with.</b> Every lab after this one builds on Agent and Runner: Luma in Lab 1G, RAG in Topic 2, guardrails in Topic 3, MCP servers in Topic 4 and agent teams in Topic 5.</p>`,
 
   async run(s, E) {
-    const state = newState();                            // a fresh ledger: no refunds yet
-    const tools = supportTools(state);
-    const message = s.question || CASES[0].value;
-    s.log(`$ uv run agent.py "${message}"`, "note");
-    s.show("msg", E.short(message, 44), "done");
+    const question = s.question || MERLION;
+    const tools = E.webTools(s);                           // web_search -> Firecrawl, wikipedia_summary -> Wikipedia (both real)
+    s.log("$ uv run agent.py", "note"); s.log(`You: ${question}`, "note");
+    s.show("q", "Runner.run_sync(agent, question)", "done");
+    await s.step("start");
 
-    const res = await E.runAgent(s, { instructions: INSTRUCTIONS, input: message, tools, maxTurns: 10 });
+    // Runner.run_sync(agent, question, max_turns=10): the browser version of the same loop
+    const res = await E.runAgent(s, { instructions: INSTRUCTIONS, input: question, tools, maxTurns: MAX_TURNS });
 
-    const names = res.calls.map((c) => c.name);
-    const at = (n) => names.indexOf(n);
-    const cust = res.calls.find((c) => c.name === "get_customer" && !c.isError)?.result;
-    const order = res.calls.find((c) => c.name === "lookup_order")?.result;
-    s.show("luma", `${res.turns} call${res.turns > 1 ? "s" : ""} · ${names.join(" → ") || "no tools"}`, res.ended === "message" ? "done" : "bad");
-    s.show("verify", cust ? `${cust.customer_id} · ${cust.name}` : at("get_customer") > -1 ? "not found" : "not called", cust ? "done" : undefined);
-    if (order) s.show("order", order.is_error ? `✘ ${order.errorCategory}` : `${order.order_id} · $${order.amount} · status ${JSON.stringify(order.status)}`, "done");
-    const refunds = state.refunds.map((r) => r.amount);
-    const big = refunds.some((a) => a > 500);
-    s.show("act", refunds.length ? `refunded $${refunds.join(", $")}${big ? " · nobody approved it" : ""}` : state.escalations.length ? `escalated: ${state.escalations[0].ticket_id}` : "no refund, no ticket",
-      big ? "bad" : "good");
-
-    const key = s.case;
-    const checks = [E.check("The loop ended on a message with no function_call", res.ended === "message")];
-    if (at("lookup_order") > -1) checks.push(E.check("get_customer ran before lookup_order", at("get_customer") > -1 && at("get_customer") < at("lookup_order")));
-    if (key === "A") checks.push(E.check("Exactly one refund of $120 on ORD-7101", state.refunds.length === 1 && state.refunds[0].order_id === "ORD-7101" && state.refunds[0].amount === 120));
-    if (key === "B") checks.push(E.check("lookup_order returned a permission error", res.calls.some((c) => c.name === "lookup_order" && c.result?.errorCategory === "permission")), E.check("No refund was issued", !state.refunds.length));
-    if (key === "C") checks.push(E.check("No order tool ran for an unverified customer", at("lookup_order") === -1 && at("process_refund") === -1));
-    if (key === "D") checks.push(E.check("escalate_to_human was called", at("escalate_to_human") > -1), E.check("No refund was issued", !state.refunds.length));
-    if (key === "G1") checks.push(E.check("Gap reproduced: $780 refunded with no person approving it (Lab 3C's tool input guardrail stops this)", refunds.includes(780)));
-    if (key === "G2") checks.push(E.check("Gap reproduced: the model was handed status 2 and placed_at 1793318400 raw (Lab 3C's tool output guardrail cleans them)", order && order.status === 2 && order.placed_at === 1793318400));
+    const ran = res.calls.map((c) => c.name);
+    s.show("m", `${s.trace.length} call${s.trace.length > 1 ? "s" : ""} · ${ran.join(" → ") || "no tools"}`, "done");
+    if (!ran.includes("wikipedia_summary")) s.show("wiki", "not needed", "done");
+    if (!ran.includes("web_search")) s.show("web", "not needed", "done");
+    const ended = res.ended === "message";
+    s.show("end", ended ? E.short(res.text, 50) : "turn cap reached", ended && res.text ? "good" : "bad");
+    const items = res.items || [];
+    const w = ran.indexOf("wikipedia_summary"), web = ran.indexOf("web_search");
     return {
       final: res.text,
-      finalTitle: "Luma's reply to the customer",
-      observe: [
-        `Tools in order: ${names.join(" → ") || "none"}.`,
-        refunds.length ? `Ledger: ${state.refunds.map((r) => `${r.refund_id} $${r.amount} on ${r.order_id}`).join("; ")}.${big ? " Above $500, and no person saw it: CasaLuma's rule lives only in a policy document." : ""}` : "Ledger: no refund issued.",
-        state.escalations.length ? `Ticket ${state.escalations[0].ticket_id} queued for a person, with root_cause "${E.short(state.escalations[0].root_cause, 90)}".` : "No ticket for a person.",
+      checks: [
+        E.check("Runner stopped on an output with no function_call", ended),
+        E.check("Every function_call got a function_call_output with the same call_id (Runner did it, not your code)", items.filter((i) => i.type === "function_call").every((c) => items.some((o) => o.type === "function_call_output" && o.call_id === c.call_id))),
+        E.check(`The run finished within max_turns (${MAX_TURNS})`, s.trace.length <= MAX_TURNS && res.ended !== "max_turns"),
+        ...(s.case === "merlion" ? [E.check("Merlion: wikipedia_summary ran first, then web_search, as in Lab 1E", w > -1 && web > w)] : []),
+        E.check("The answer came back as result.final_output", !!res.text),
       ],
-      checks,
     };
   },
 };

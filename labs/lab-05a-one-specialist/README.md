@@ -34,6 +34,7 @@ Set up this empty folder as a Python project for a first-steps lab on multi-agen
    If .env does not exist yet, create it with the same lines. After that, never open, print or ask me for .env or my keys.
 5. Create AGENTS.md with these project rules:
    - Model: gpt-6-luna. Never pass temperature or top_p.
+   - Use the OpenAI Agents SDK: an Agent(...) written one argument per line, run with Runner.run_sync (or await Runner.run); tools are plain functions decorated with @function_tool.
    - Load .env with python-dotenv. Run Python with `uv run`.
    - Keep every script short and plain: no try/except, no classes, no helper functions, no argparse.
    - Never open, print or ask for .env or the API keys.

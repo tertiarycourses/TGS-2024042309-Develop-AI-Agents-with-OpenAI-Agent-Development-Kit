@@ -66,4 +66,4 @@ uv run ask_hr.py "How many unused leave days carry over, and when do they expire
 | `sample-output.txt` | a live run |
 | `Lab-02c-Instructions.pdf` | this page as a PDF |
 
-**Tested on 1 Dec 2026**: the reference solution (in `scripts/`) was run live (Chroma's built-in embedding model on the laptop; gpt-6-luna for the answers) and the output saved in `sample-output.txt`. The prompts were written from that solution; Codex's code will differ in detail.
+**Tested on 1 Dec 2026**: `chunking.py` was run live (Chroma's built-in embedding model on the laptop) and the output saved in `sample-output.txt`. `ask_hr.py` (Agent + Runner) was checked offline against a stand-in model; its live run is pending. Codex's code will differ in detail.

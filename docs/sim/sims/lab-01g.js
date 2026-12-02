@@ -7,7 +7,7 @@ export default {
   loop: "full",
   labels: { tool: "CasaLuma's backend" },
   codeCaption: "agent.py: an Agent with four tools, and Runner.run running the loop (the line Runner is on lights up)",
-  ask: { label: "The customer's message", presets: CASES, note: "Cases A-D are test_agent.py's; Gap 1 and Gap 2 are the two mistakes Lab 3C fixes." },
+  ask: { label: "The customer's message", presets: CASES, note: "Cases A-D are test_agent.py's; Gap 1 and Gap 2 are the two mistakes Lab 3E fixes." },
   scene: {
     title: "One customer message, round the loop until Luma replies",
     caption: "Each function_call lights the tool it asked for. The last stage shows what really happened to the money.",
@@ -53,8 +53,8 @@ export default {
     if (key === "B") checks.push(E.check("lookup_order returned a permission error", res.calls.some((c) => c.name === "lookup_order" && c.result?.errorCategory === "permission")), E.check("No refund was issued", !state.refunds.length));
     if (key === "C") checks.push(E.check("No order tool ran for an unverified customer", at("lookup_order") === -1 && at("process_refund") === -1));
     if (key === "D") checks.push(E.check("escalate_to_human was called", at("escalate_to_human") > -1), E.check("No refund was issued", !state.refunds.length));
-    if (key === "G1") checks.push(E.check("Gap reproduced: $780 refunded with no person approving it (Lab 3C's tool input guardrail stops this)", refunds.includes(780)));
-    if (key === "G2") checks.push(E.check("Gap reproduced: the model was handed status 2 and placed_at 1793318400 raw (Lab 3C's tool output guardrail cleans them)", order && order.status === 2 && order.placed_at === 1793318400));
+    if (key === "G1") checks.push(E.check("Gap reproduced: $780 refunded with no person approving it (Lab 3E's tool input guardrail stops this)", refunds.includes(780)));
+    if (key === "G2") checks.push(E.check("Gap reproduced: the model was handed status 2 and placed_at 1793318400 raw (Lab 3E's tool output guardrail cleans them)", order && order.status === 2 && order.placed_at === 1793318400));
     return {
       final: res.text,
       finalTitle: "Luma's reply to the customer",

@@ -1,4 +1,4 @@
-"""Lab 3B test cases: the output guardrail keeps personal data (PDPA) and outside links out of every reply,
+"""Lab 3D test cases: the output guardrail keeps personal data (PDPA) and outside links out of every reply,
 and lets normal replies through. Usage: uv run test_output_guardrail.py"""
 from agents import RunContextWrapper
 

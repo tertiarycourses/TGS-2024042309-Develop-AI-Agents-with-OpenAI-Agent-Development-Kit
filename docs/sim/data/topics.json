@@ -128,7 +128,7 @@
  {
   "n": 3,
   "name": "Protect your agentic system with guardrails",
-  "lede": "Put the rules in code: stop prompt injection before a tool runs and a data leak before a reply goes out.",
+  "lede": "Watch prompt injection, a jailbreak and a data leak land, then put the rules in code: input and output guardrails, then guardrails on every tool call.",
   "sim": {
    "title": "Guardrails: the failures and the fix",
    "pitch": "Prompt injection, a jailbreak and a PDPA data leak, then the input and output guardrails that stop them.",
@@ -138,21 +138,35 @@
   "small": [
    {
     "label": "3A",
-    "title": "Add an input guardrail that blocks prompt injection",
+    "title": "Prompt injection and a jailbreak: watch them land, then block them with an input guardrail",
     "prompts": "../lab-03a.html",
     "sim": null,
     "status": "soon"
    },
    {
     "label": "3B",
-    "title": "Add an output guardrail that stops PII leaks",
+    "title": "A data leak: watch it happen, then stop it with an output guardrail",
     "prompts": "../lab-03b.html",
+    "sim": null,
+    "status": "soon"
+   },
+   {
+    "label": "3C",
+    "title": "Block prompt injection on Luma with a phrase-list input guardrail",
+    "prompts": "../lab-03c.html",
+    "sim": null,
+    "status": "soon"
+   },
+   {
+    "label": "3D",
+    "title": "Stop PII leaks from Luma with a pattern-matching output guardrail",
+    "prompts": "../lab-03d.html",
     "sim": null,
     "status": "soon"
    }
   ],
   "demo": {
-   "label": "3C",
+   "label": "3E",
    "title": "Vibe-code guardrails that stop the $780 refund",
    "prompts": "../lab-03.html",
    "sim": null,

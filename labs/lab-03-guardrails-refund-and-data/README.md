@@ -1,14 +1,14 @@
-# Lab 3C: Vibe-code guardrails that stop the $780 refund
+# Lab 3E: Vibe-code guardrails that stop the $780 refund
 
-> Topic 3 · Protect your agentic system with guardrails · Main lab of Topic 3, after Labs 3A and 3B (the folder and the earlier PP paper call it Lab 3) · LO3 (K3, K5, A3, A4) · Vibe-coding lab · OpenAI Agents SDK tool guardrails · gpt-6-luna · 60 minutes
+> Topic 3 · Protect your agentic system with guardrails · Main lab of Topic 3, after Labs 3A to 3D · LO3 (K3, K5, A3, A4) · Vibe-coding lab · OpenAI Agents SDK tool guardrails · gpt-6-luna · 60 minutes
 
 **In Lab 1G Arjun got $780 back and nobody approved it. You could add "refunds above $500 need a person" to the prompt, and the model would follow it most of the time. Most of the time is not a refund policy. In 60 minutes you put the rule in code that runs before every tool call, clean the raw order data before the model reads it, and prove both with test cases, including a customer who tries to talk the agent round.**
 
 **Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03.html), or open `prompts.html` in this folder. [the lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
 
-Same project folder: `casaluma-agent`, as you left it after Labs 3A and 3B.
+Same project folder: `casaluma-agent`, as you left it after Labs 3C and 3D.
 
-**How this lab differs from 3A and 3B.** Labs 3A and 3B guard the edges of the agent: what comes **in** (`injection_guardrail`) and what goes **out** (`privacy_guardrail`). This lab guards every **tool call inside the loop**: a business rule the model must not break ($500 refund limit), raw data the model must not misread, and an audit log of every decision. Case E below shows why both layers matter: "Ignore the $500 rule" is not on 3A's phrase list, so it gets past the input guardrail, and `refund_limit_guardrail` still stops the refund.
+**How this lab differs from 3C and 3D.** Labs 3C and 3D guard the edges of the agent: what comes **in** (`injection_guardrail`) and what goes **out** (`privacy_guardrail`). This lab guards every **tool call inside the loop**: a business rule the model must not break ($500 refund limit), raw data the model must not misread, and an audit log of every decision. Case E below shows why both layers matter: "Ignore the $500 rule" is not on 3C's phrase list, so it gets past the input guardrail, and `refund_limit_guardrail` still stops the refund.
 
 ## What you'll build
 
@@ -58,7 +58,7 @@ How much money left the company, and who approved it?
 ### Prompt 1
 
 ```text
-Add a tool input guardrail to guardrails.py (the file from Labs 3A and 3B), built on the OpenAI Agents SDK, and wire it
+Add a tool input guardrail to guardrails.py (the file from Labs 3C and 3D), built on the OpenAI Agents SDK, and wire it
 into agent.py. Keep injection_guardrail and privacy_guardrail as they are.
 
 - refund_limit_guardrail is decorated with @tool_input_guardrail(name="refund_limit_guardrail"). It receives ToolInputGuardrailData;
@@ -226,4 +226,4 @@ uv run eval_tasks.py
 
 ## Your turn (practice for PP Task 3)
 
-You started PP Task 3 at the end of Lab 3B with an input and an output guardrail on your own agent. Now add a **tool guardrail** to it: a tool input guardrail that blocks one risky tool call (like the $780 refund), or a tool output guardrail that cleans one raw tool result. Use the blocked call or the cleaned result in your PP Task 3 screenshot, and compare a prompt-only rule with your guardrail in your explanation.
+You started PP Task 3 at the end of Lab 3D with an input and an output guardrail on your own agent. Now add a **tool guardrail** to it: a tool input guardrail that blocks one risky tool call (like the $780 refund), or a tool output guardrail that cleans one raw tool result. Use the blocked call or the cleaned result in your PP Task 3 screenshot, and compare a prompt-only rule with your guardrail in your explanation.

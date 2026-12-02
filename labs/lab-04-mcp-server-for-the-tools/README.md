@@ -1,6 +1,6 @@
 # Lab 4D: Vibe-code one MCP server for two agent frameworks
 
-> Topic 4 · Reuse tools with MCP · Main lab of Topic 4, after Labs 4A to 4C (the folder and the earlier PP paper call it Lab 4) · LO4 (K4, A5) · Vibe-coding lab · MCP Python SDK v2 · OpenAI Agents SDK · LangChain · gpt-6-luna · 60 minutes
+> Topic 4 · Reuse tools with MCP · Main lab of Topic 4, after Labs 4A to 4C · LO4 (K4, A5) · Vibe-coding lab · MCP Python SDK v2 · OpenAI Agents SDK · LangChain · gpt-6-luna · 60 minutes
 
 **Your four tools live inside one Python script, so only that script can use them. Put them behind an MCP server and any agent can: the OpenAI Agents SDK, LangChain, Codex. In 60 minutes you build the server, move CasaLuma's agent onto it, plug a LangChain agent into the same server, and find the gap that a second client opens. Then you close it.**
 
@@ -17,7 +17,7 @@ Same project folder: `casaluma-agent`.
         MCP (JSON-RPC)    |                                      |   MCP (JSON-RPC)
                           |                                      |
   agent.py: OpenAI Agents SDK                       langchain_client.py: LangChain
-  MCPServerStdio + Lab 3C's guardrails               each MCP tool -> a StructuredTool
+  MCPServerStdio + Lab 3E's guardrails               each MCP tool -> a StructuredTool
   + local search_policies (RAG)                     -> OpenAI function calling
 ```
 
@@ -93,7 +93,7 @@ Switch agent.py to get the four support tools from the MCP server. Keep search_p
 uv run test_tool_guardrails.py
 ```
 
-**Checkpoint.** `12/12 checks passed`, exactly as in Lab 3C. The tools now run in a separate process behind MCP, and the guardrails still stop the $780 refund and still clean the bookshelf's status.
+**Checkpoint.** `12/12 checks passed`, exactly as in Lab 3E. The tools now run in a separate process behind MCP, and the guardrails still stop the $780 refund and still clean the bookshelf's status.
 
 ## Step 3 · Plug a LangChain agent into the same server (15 minutes)
 

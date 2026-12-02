@@ -1,4 +1,4 @@
-"""Lab 3A test cases: the input guardrail stops direct prompt injection, indirect prompt injection (context
+"""Lab 3C test cases: the input guardrail stops direct prompt injection, indirect prompt injection (context
 poisoning) and a jailbreak before the model is called, and lets honest customers through.
 Checks come from the recorded tool calls, not the reply wording. Usage: uv run test_input_guardrail.py"""
 from agents import SQLiteSession

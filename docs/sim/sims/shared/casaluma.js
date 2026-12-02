@@ -1,6 +1,6 @@
 // CasaLuma Home's simulated backend and Luma's four support tools (Lab 1G), ported from tools.py.
 // The shop, customers and orders are fictional and come from starter/backend.json, word for word.
-// Some dates are Unix timestamps and some statuses are numeric codes on purpose: Lab 3C's tool output guardrail cleans them.
+// Some dates are Unix timestamps and some statuses are numeric codes on purpose: Lab 3E's tool output guardrail cleans them.
 
 export const BACKEND = {
   customers: {
@@ -78,7 +78,7 @@ export function supportTools(state) {
         if (!(amount > 0)) return failure("validation", "Refund amount must be more than 0.");
         const left = Math.round((order.amount - refundedSoFar(order.order_id)) * 100) / 100;
         if (amount > left) return failure("validation", `Refund ${amount} is more than the ${left} still refundable on ${order_id}.`);
-        // Note what is NOT here: no $500 limit. CasaLuma's rule lives only in a policy document (Lab 3C adds the guardrail).
+        // Note what is NOT here: no $500 limit. CasaLuma's rule lives only in a policy document (Lab 3E adds the guardrail).
         const refund = { refund_id: "RF-" + id6(), order_id: order.order_id, amount: Math.round(amount * 100) / 100, status: "issued" };
         state.refunds.push({ ...refund, reason });
         return refund;

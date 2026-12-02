@@ -1,10 +1,10 @@
-# Lab 3B: Add an output guardrail that stops PII leaks
+# Lab 3D: Stop PII leaks from Luma with a pattern-matching output guardrail
 
-> Topic 3 · Protect your agentic system with guardrails · LO3 (K3, K5, A3, A4) · Small lab 2 of 2 before the main Lab 3C · gpt-6-luna · 15 minutes
+> Topic 3 · Protect your agentic system with guardrails · LO3 (K3, K5, A3, A4) · Small lab 4 of 4 before the main Lab 3E · gpt-6-luna · 10 minutes
 
 **A well-behaved model can still be talked into reading out someone else's data. An output guardrail checks every reply before it leaves.**
 
-**Lab page:** https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03b.html
+**Lab page:** https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-03d.html
 
 ## The idea
 
@@ -12,9 +12,9 @@ An **output guardrail** runs on the agent's final reply, **before** it goes out.
 
 ## Before you start
 
-Keep working in the `casaluma-agent` folder from Lab 3A, in the same Codex chat (desktop app or VS Code).
+Keep working in the `casaluma-agent` folder from Lab 3C, in the same Codex chat (desktop app or VS Code).
 
-Behind? Copy `guardrails.py` and `test_input_guardrail.py` from Lab 3A's `scripts/` folder into your project and make the Lab 3A change to `agent.py`.
+Behind? Copy `guardrails.py` and `test_input_guardrail.py` from Lab 3C's `scripts/` folder into your project and make the Lab 3C change to `agent.py`.
 
 ## Step 1 · Write the output guardrail
 
@@ -71,11 +71,11 @@ uv run test_output_guardrail.py
 - The output guardrail does not ask the model to behave: it reads the reply and stops it. What never leaves cannot leak.
 - It lets through what the customer typed in this message, so Luma can still say "Thanks, arjun@example.com". Everything else that looks like personal data is blocked.
 - Patterns catch formats you know. A name and an address in plain words would pass: real systems add a PII classifier model as a second layer.
-- Labs 3A and 3B guard the edges: what comes in and what goes out. Lab 3C guards each tool call inside the loop, where the $500 refund rule lives.
+- Labs 3C and 3D guard Luma's edges: what comes in and what goes out. Lab 3E guards each tool call inside the loop, where the $500 refund rule lives.
 
 ## Your turn (practice for PP Task 3)
 
-Add an input guardrail and an output guardrail to **your own agent from PP Task 1** (or to CasaLuma if you have none). Trigger both, and take **one screenshot** showing one blocked request and one blocked or cleaned result. Then read **PP Task 3** in your Practical Performance paper and answer it there: one strength and one limitation of the LLM your tests revealed, and how a prompt-only rule compares with your guardrail. Lab 3C is the full demo for this task.
+Add an input guardrail and an output guardrail to **your own agent from PP Task 1** (or to CasaLuma if you have none). Trigger both, and take **one screenshot** showing one blocked request and one blocked or cleaned result. Then read **PP Task 3** in your Practical Performance paper and answer it there: one strength and one limitation of the LLM your tests revealed, and how a prompt-only rule compares with your guardrail. Lab 3E is the full demo for this task.
 
 ## In this folder
 
@@ -85,6 +85,6 @@ Add an input guardrail and an output guardrail to **your own agent from PP Task 
 | `scripts/` | the finished code of this lab: compare it with what Codex wrote, or copy it if you fall behind |
 | `prompts.html` | the prompts with Copy buttons |
 | `sample-output.txt` | runs of the reference solution (model runs marked pending until recorded) |
-| `Lab-03b-Instructions.pdf` | this page as a PDF |
+| `Lab-03d-Instructions.pdf` | this page as a PDF |
 
 **Tested on 1 Dec 2026** on the full `casaluma-agent` project with an offline stand-in for gpt-6-luna (no working API key was available to the course team): every test in `sample-output.txt` passed. A live run on gpt-6-luna is pending. `scripts/` holds the files this lab adds; they go into your `casaluma-agent` folder, beside Lab 1G's `agent.py`.

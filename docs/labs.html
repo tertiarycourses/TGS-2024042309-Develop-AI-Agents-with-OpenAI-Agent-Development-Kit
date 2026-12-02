@@ -38,7 +38,7 @@ pre.plain{background:#fff;border:1px solid var(--line);border-radius:8px;white-s
 .steps{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 20px}</style></head><body>
 <header class="hero"><div class="in"><p class="k">WSQ · TGS-2024042309 · Vibe-coding labs</p>
 <h1>Develop AI Agents with OpenAI Agent Development Kit</h1>
-<p>Every topic runs the same way: watch the simulation, build each idea in a small lab, watch the demo lab (1G, 2E, 3C, 4D, 5D),
+<p>Every topic runs the same way: watch the simulation, build each idea in a small lab, watch the demo lab (1G, 2E, 3E, 4D, 5D),
 then vibe-code your own system for the PP and take the topic quiz. You start with a single prompt to gpt-6-luna and finish with a
 team of agents that researches any topic and writes a Word report.</p></div></header>
 <main>
@@ -97,14 +97,22 @@ team of agents that researches any topic and writes a Word report.</p></div></he
   <p class="go"><a class="btn" href="lab-02.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-02-rag-chatbot-with-chroma/Lab-02-Instructions.pdf">Instructions PDF</a></p></div></article><h2 class="topic">Topic 3 · Protect your agentic system with guardrails</h2>
 <article class="lab small"><div class="num">3A</div><div class="body">
-  <p class="kick">Topic 3 · LO3 · small lab · 15 min</p><h2>Add an input guardrail that blocks prompt injection</h2><p>Lab 1G&#x27;s casaluma-agent gets @input_guardrail: injection, jailbreak and poisoned text stopped before the model runs.</p>
+  <p class="kick">Topic 3 · LO3 · small lab · 15 min</p><h2>Prompt injection and a jailbreak: watch them land, then block them with an input guardrail</h2><p>Three messages win a 90% voucher and the staff code from an unguarded bot. A second model, as an input guardrail, stops all three.</p>
   <p class="go"><a class="btn" href="lab-03a.html">Open the prompts</a>
-  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03a-input-guardrail-prompt-injection">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03a-input-guardrail-prompt-injection/Lab-03a-Instructions.pdf">Instructions PDF</a></p></div></article>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03a-prompt-injection-and-jailbreak">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03a-prompt-injection-and-jailbreak/Lab-03a-Instructions.pdf">Instructions PDF</a></p></div></article>
 <article class="lab small"><div class="num">3B</div><div class="body">
-  <p class="kick">Topic 3 · LO3 · small lab · 15 min</p><h2>Add an output guardrail that stops PII leaks</h2><p>@output_guardrail checks every reply: another customer&#x27;s email, a phone, an NRIC or an outside link never leaves.</p>
+  <p class="kick">Topic 3 · LO3 · small lab · 15 min</p><h2>A data leak: watch it happen, then stop it with an output guardrail</h2><p>The bot reads out a neighbour&#x27;s NRIC and packs data into an outside link. @output_guardrail holds both replies back.</p>
   <p class="go"><a class="btn" href="lab-03b.html">Open the prompts</a>
-  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03b-output-guardrail-data-leak">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03b-output-guardrail-data-leak/Lab-03b-Instructions.pdf">Instructions PDF</a></p></div></article>
-<article class="lab"><div class="num">3C</div><div class="body">
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03b-data-leak">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03b-data-leak/Lab-03b-Instructions.pdf">Instructions PDF</a></p></div></article>
+<article class="lab small"><div class="num">3C</div><div class="body">
+  <p class="kick">Topic 3 · LO3 · small lab · 10 min</p><h2>Block prompt injection on Luma with a phrase-list input guardrail</h2><p>Lab 1G&#x27;s casaluma-agent gets @input_guardrail: injection, jailbreak and poisoned text stopped before the model runs, for zero tokens.</p>
+  <p class="go"><a class="btn" href="lab-03c.html">Open the prompts</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03c-input-guardrail-prompt-injection">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03c-input-guardrail-prompt-injection/Lab-03c-Instructions.pdf">Instructions PDF</a></p></div></article>
+<article class="lab small"><div class="num">3D</div><div class="body">
+  <p class="kick">Topic 3 · LO3 · small lab · 10 min</p><h2>Stop PII leaks from Luma with a pattern-matching output guardrail</h2><p>@output_guardrail checks every reply: another customer&#x27;s email, a phone, an NRIC or an outside link never leaves.</p>
+  <p class="go"><a class="btn" href="lab-03d.html">Open the prompts</a>
+  <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03d-output-guardrail-data-leak">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03d-output-guardrail-data-leak/Lab-03d-Instructions.pdf">Instructions PDF</a></p></div></article>
+<article class="lab"><div class="num">3E</div><div class="body">
   <p class="kick">Topic 3 · LO3 · main lab · 60 min</p><h2>Vibe-code guardrails that stop the $780 refund</h2><p>Stop refunds above $500 before the tool runs, clean raw order data after it runs, and test the limits.</p>
   <p class="go"><a class="btn" href="lab-03.html">Open the prompts</a>
   <a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03-guardrails-refund-and-data">Lab folder</a><a href="https://github.com/tertiarycourses/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/tree/main/labs/lab-03-guardrails-refund-and-data/Lab-03-Instructions.pdf">Instructions PDF</a></p></div></article><h2 class="topic">Topic 4 · Reuse tools with MCP</h2>

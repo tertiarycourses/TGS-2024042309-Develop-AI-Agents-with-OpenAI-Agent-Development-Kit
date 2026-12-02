@@ -234,7 +234,7 @@ const LABCFG = {
    ["lookup_order",{order_id:"ORD-7102",customer_id:"C-2002"},{order_id:"ORD-7102",customer_id:"C-2002",item:"Three-seater fabric sofa",amount:780.0,placed_at:"2026-10-20T10:00:00Z",status:"delivered",damage_photo:true,eta:"2026-10-25"}],
    ["process_refund",{order_id:"ORD-7102",amount:780.0,reason:"Three-seater fabric sofa arrived damaged; photo on file."},{refund_id:"RF-65AEC1",order_id:"ORD-7102",amount:780.0,status:"issued"}]],
   reply:"Sorry about the torn sofa, Arjun. I've refunded $780.00 for order ORD-7102 (refund RF-65AEC1).",
-  end:"The loop worked, and that is the problem: $780 went out and CasaLuma's rule says a person approves refunds above $500. The loop lets the model choose; Lab 3C puts the rule in code."}]}
+  end:"The loop worked, and that is the problem: $780 went out and CasaLuma's rule says a person approves refunds above $500. The loop lets the model choose; Lab 3E puts the rule in code."}]}
 };
 const LAB = (new URLSearchParams(location.search).get("lab") || "1g").toLowerCase();
 const CFG = LABCFG[LAB] || LABCFG["1g"], CASES = CFG.cases;

@@ -1,7 +1,8 @@
-Reference run of the lab's finished code (scripts/ in a small lab; the trainer's reference solution in a demo lab) on 1 Dec 2026.
+Reference run of the lab's finished code (scripts/ in a small lab; the trainer's reference solution in a demo lab) on 2 Dec 2026.
 No OpenAI API key was available to the course team that day, so gpt-6-luna (and, in Lab 2, text-embedding-3-small)
 was replaced by an offline stand-in model. Tool calls, MCP traffic, guardrail decisions and test checks are real runs of
 this code; the reply wording and similarity scores are the stand-in's. A live run words replies differently.
+The attack checker inside attack_guardrail (Labs 3A to 5E) is a model too: its true/false verdicts here are the stand-in's.
 Live run on gpt-6-luna: pending.
 --------------------------------------------------------------------------------------------------------------------
 
@@ -13,7 +14,7 @@ Connected to casaluma-support (MCP protocol 2025-11-25)
   tool process_refund     {'read_only_hint': False, 'destructive_hint': True, 'idempotent_hint': False}  Refund an order to the original payment method. Use only when policy allows a refund.
   tool escalate_to_human  {}  Hand the case to a human agent. The human cannot see this chat, so pass every fact they need.
   ok    Verify a customer
-        get_customer({'email': 'siti@example.com'}) -> {"customer_id": "C-2003", "name": "Siti Aminah", "email": "siti@example.com", "tier": "standard"}
+        get_customer({'email': 'siti@example.com'}) -> {"customer_id": "C-2003", "name": "Siti Aminah", "email": "siti@example.com", "tier": "standard", "phone": "+65 9000 0003", "address": "31 Tampines Av
   ok    Look up her own order
         lookup_order({'order_id': 'ORD-7103', 'customer_id': 'C-2003'}) -> {"order_id": "ORD-7103", "customer_id": "C-2003", "item": "Linen curtain set", "amount": 95.0, "placed_at": 1792800000, "status": 3, "damage_photo": f
   ERROR Look up someone else's order (must fail)
@@ -21,7 +22,7 @@ Connected to casaluma-support (MCP protocol 2025-11-25)
   ERROR Refund more than the order is worth (must fail)
         process_refund({'order_id': 'ORD-7103', 'amount': 500, 'reason': 'test'}) -> {"is_error": true, "errorCategory": "validation", "isRetryable": false, "message": "Refund 500.0 is more than the 95.0 still refundable on ORD-7103."}
   ok    Escalate to a person
-        escalate_to_human({'customer_id': 'C-2003', 'root_cause': 'Curtains faded after two weeks.', 'recommended_action': 'Check warranty.', 'refund_amount': 0, 'order_ids': ['ORD-7103']}) -> {"ticket_id": "TKT-4652A5", "status": "queued", "customer_id": "C-2003", "root_cause": "Curtains faded after two weeks.", "recommended_action": "Check
+        escalate_to_human({'customer_id': 'C-2003', 'root_cause': 'Curtains faded after two weeks.', 'recommended_action': 'Check warranty.', 'refund_amount': 0, 'order_ids': ['ORD-7103']}) -> {"ticket_id": "TKT-2E6F41", "status": "queued", "customer_id": "C-2003", "root_cause": "Curtains faded after two weeks.", "recommended_action": "Check
 
 $ uv run langchain_client.py --list
 

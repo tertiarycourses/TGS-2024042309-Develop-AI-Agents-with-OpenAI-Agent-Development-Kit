@@ -138,14 +138,14 @@
   "small": [
    {
     "label": "3A",
-    "title": "Prompt injection and a jailbreak: watch them land, then block them with an input guardrail",
+    "title": "Prompt injection and a jailbreak: watch them land on Luma, then block them with an input guardrail",
     "prompts": "../lab-03a.html",
     "sim": null,
     "status": "soon"
    },
    {
     "label": "3B",
-    "title": "A data leak: watch it happen, then stop it with an output guardrail",
+    "title": "A data leak: watch Luma read out another customer's details, then stop it with an output guardrail",
     "prompts": "../lab-03b.html",
     "sim": null,
     "status": "soon"
@@ -268,6 +268,15 @@
    "task": "PP Task 5",
    "text": "Vibe-code your own multi-agent system with Codex and paste a screenshot into the PP."
   },
-  "quiz": "5 scenario questions in the LMS after the topic."
+  "quiz": "5 scenario questions in the LMS after the topic.",
+  "after": [
+   {
+    "label": "5E",
+    "title": "Vibe-code Luma into a team of specialist agents",
+    "prompts": "../lab-05e.html",
+    "sim": null,
+    "status": "soon"
+   }
+  ]
  }
 ]

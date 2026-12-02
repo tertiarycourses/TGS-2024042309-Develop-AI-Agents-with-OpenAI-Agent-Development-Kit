@@ -6,17 +6,18 @@
 
 **Lab page:** copy every prompt from [this lab's prompt page](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/lab-01.html) (one Copy button per prompt), or open `prompts.html` in this folder. [the lab pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/).
 
-## Five demo labs, built up from small ones
+## Six demo labs, built up from small ones
 
 | Demo lab | Topic | What it shows | LO |
 |---|---|---|---|
 | **1G (this lab)** | OpenAI LLM and Agentic Loop | the agentic loop, four tools and the shop website with its chatbot | LO1 |
 | 2E | RAG | a Chroma vector database of company policies; the chatbot answers with RAG | LO2 |
 | 3E | Guardrails | a tool input guardrail that stops refunds above $500, a tool output guardrail that cleans data | LO3 |
-| 4D | MCP | an MCP server for the four tools; the agent and a LangChain agent both use it | LO4 |
+| 4D | MCP | an MCP server for the four tools; the agent, the website chatbot and a LangChain agent all use it | LO4 |
 | 5D | Multi-Agent System | a research team that writes a Word report (a new folder, `research-team`) | LO5 |
+| 5E | Multi-Agent System | Luma becomes a team: it hands each case to an Orders, Refunds or Policies agent, on the website | LO5 |
 
-Demos 1G to 4D share **one project folder**, `casaluma-agent`; each starts where the last one ended. The small labs before each demo (1A to 1F, 2A to 2D, and so on) use their own folders.
+Every CasaLuma lab (1G, 2E, 3A to 3E, 4D and 5E) works in **one project folder**, `casaluma-agent`; each starts where the last one ended. The other small labs (1A to 1F, 2A to 2D, 4A to 4C, 5A to 5C) use their own first-steps folders, and Lab 5D its own `research-team`.
 
 ## What you'll build
 

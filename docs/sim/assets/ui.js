@@ -96,7 +96,8 @@ function sidebar(D, here) {
   PAGES = Object.fromEntries(D.labs.map((x) => [x.label, x.id]));
   const nav = D.topics.map((t) => `<div class="topic" style="--c:${COL[t.n]}">Topic ${t.n}: ${esc(t.name)}</div>` +
     (t.sim?.sim ? `<a class="task ${here === t.sim.sim && false ? "on" : ""}" href="lab.html?lab=${t.sim.sim}"><b>▶</b> Simulation, no code</a>` : `<span class="task" style="display:block;padding:3px 8px 3px 18px;opacity:.55"><b>▶</b> Simulation · soon</span>`) +
-    t.small.map((r) => rowLink(r, here)).join("") + rowLink({ ...t.demo, title: "Demo: " + t.demo.title }, here)).join("");
+    t.small.map((r) => rowLink(r, here)).join("") + rowLink({ ...t.demo, title: "Demo: " + t.demo.title }, here) +
+    (t.after || []).map((r) => rowLink({ ...r, title: "Demo: " + r.title }, here)).join("")).join("");
   $("aside").innerHTML = `
     <div class="brand">TGS-2024042309 · Labs and simulators</div>
     <div class="course">Develop AI Agents with OpenAI Agent Development Kit</div>
@@ -166,6 +167,7 @@ export async function home() {
           .replace("<td><span class=\"caption\">—</span></td>", t.sim.alt ? `<td><a href="${t.sim.alt.href}">${esc(t.sim.alt.title)} ↗</a></td>` : `<td><span class="caption">${t.sim.status === "soon" ? "coming soon" : ""}</span></td>`)}
         ${t.small.map((r) => row("2 · Small lab, plain code", r.label, r.title, D.labs.find((x) => x.label === r.label)?.pitch || "", r)).join("")}
         ${row("3 · Demo of the PP task: the main lab, vibe-coded", t.demo.label, t.demo.title, D.labs.find((x) => x.label === t.demo.label)?.pitch || "", t.demo)}
+        ${(t.after || []).map((r) => row("3 · A second demo, vibe-coded on the CasaLuma project", r.label, r.title, D.labs.find((x) => x.label === r.label)?.pitch || "", r)).join("")}
         <tr><td class="n">✎</td><td><span class="caption">4 · Your turn · <b>${esc(t.pp.task)}</b></span><br><b>${esc(t.pp.text)}</b></td><td></td><td></td></tr>
         <tr><td class="n">?</td><td><span class="caption">5 · Quiz</span><br>${esc(t.quiz)}</td><td></td><td></td></tr>
       </table>`).join("")}
@@ -203,7 +205,7 @@ export async function lab() {
   const topic = D.topics.find((t) => t.n === l.topic);
   // Previous/next follow the course order in topics.json (every topic's small labs, then its demo), across
   // labs with and without a simulator: every lab has a page here, so 2E's "Next lab" opens Lab 3A.
-  const seq = D.topics.flatMap((t) => [...t.small, t.demo]);
+  const seq = D.topics.flatMap((t) => [...t.small, t.demo, ...(t.after || [])]);
   const at = seq.findIndex((e) => e.label === l.label);
   const nav = (e) => {
     if (!e) return null;

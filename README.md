@@ -7,7 +7,7 @@ Start with one prompt to gpt-6-luna and finish with a team of agents that resear
 | Course code | `TGS-2024042309` |
 | Programme | WSQ |
 | Duration | 2 days / 16 hours (14 hours of training, 2 hours of assessment) |
-| Courseware release | Trainer slides v9.0, Lesson Plan v9.0, Learner Guide v9.0 (2 Dec 2026) |
+| Courseware release | Trainer slides v9.1, Lesson Plan v9.1, Learner Guide v9.1 (2 Dec 2026) |
 | Labs and simulators | [One page for every topic: simulation, small labs, demo, your turn, quiz. Topic 1 and 2 simulations run live on gpt-6-luna with your own key; Topics 3 to 5 have their step-by-step pages, simulators to follow](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/sim/) |
 | Lab prompt pages | [All 26 labs with copy-ready prompts](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/labs.html) |
 | Registration | [View course details and register](https://www.tertiarycourses.com.sg/wsq-develop-ai-agents-with-openai-agent-development-kit.html) |
@@ -69,9 +69,9 @@ Every lab folder holds `README.md` (the instructions), `Lab-…-Instructions.pdf
 
 ## In this repository
 
-- [Trainer slides, PowerPoint](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v9.0.pptx) and [PDF](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v9.0.pdf)
-- [Lesson Plan, Word](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v9.0.docx) and [PDF](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v9.0.pdf)
-- [Learner Guide, Word](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v9.0.docx) and [PDF](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v9.0.pdf)
+- [Trainer slides, PowerPoint](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v9.1.pptx) and [PDF](courseware/PPT-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v9.1.pdf)
+- [Lesson Plan, Word](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v9.1.docx) and [PDF](courseware/LP-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v9.1.pdf)
+- [Learner Guide, Word](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v9.1.docx) and [PDF](courseware/LG-Develop%20AI%20Agents%20with%20OpenAI%20Agent%20Development%20Kit-v9.1.pdf)
 - [`labs/`](labs/): one folder per lab, 26 in all
 - [`docs/`](docs/): the source of the [lab prompt pages](https://tertiarycourses.github.io/TGS-2024042309-Develop-AI-Agents-with-OpenAI-Agent-Development-Kit/) (GitHub Pages)
 
